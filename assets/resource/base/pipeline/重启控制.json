@@ -37,6 +37,7 @@
             "[JumpBack]领取物资",
             "[JumpBack]关闭页面1",
             "[JumpBack]关闭周历",
+            "[JumpBack]关闭超值礼包",
             "[JumpBack]KinnaraFinishBatttle",
             "[JumpBack]重试",
             "[JumpBack]BattleEndReturn",
@@ -194,6 +195,20 @@
         "action": "Click",
         "post_delay": 800
     },
+    "点主页菜单": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 800,
+        "timeout": 5000
+    },
     "退出": {
         "recognition": "TemplateMatch",
         "template": "StartUp/退出.png",
@@ -231,6 +246,15 @@
         "recognition": "TemplateMatch",
         "template": "StartUp/关闭周历.png",
         "roi" : [1108,18,75,66],
+        "timeout": 3000,
+        "action": "Click",
+        "post_delay": 800
+    },
+    "关闭超值礼包": {
+        "recognition": "TemplateMatch",
+        "template": "StartUp/关闭超值礼包.png",
+        "roi": [1130, 20, 75, 75],
+        "threshold": 0.8,
         "timeout": 3000,
         "action": "Click",
         "post_delay": 800
@@ -336,6 +360,7 @@
     },
     "ReturnMain": {
         "next": [
+            "[JumpBack]关闭超值礼包",
             "MainFlag",
             "[JumpBack]ReturnMainButton",
             "[JumpBack]取消",

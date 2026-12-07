@@ -6,8 +6,7 @@
             "xdr识别进入房间1",
             "[JumpBack]ReturnMain"
         ],
-        "timeout": 3000,
-        "on_error": ["stopapp"]
+        "timeout": 3000
     },
     "加入战斗": {
         "recognition": "OCR",
@@ -29,7 +28,9 @@
             "加入战斗"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "切换到中途模式": {
         "recognition": "OCR",
@@ -41,9 +42,13 @@
             74
         ],
         "action": "Click",
-        "next": ["加入战斗"],
+        "next": [
+            "加入战斗"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击自动战斗": {
         "recognition": "OCR",
@@ -60,17 +65,33 @@
         ],
         "next": [
             "打开off",
+            "设置计划模式",
+            "设置自动创建战斗",
+            "设置战败不终止",
+            "设置自动吃药",
+            "设置小瓶精力药水",
+            "设置大瓶精力药水",
+            "设置全员自动撤退",
             "点击连战次数",
+            "计划模式跳过连战次数",
             "点击自动战斗"
         ],
         "post_delay": 500,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "打开off": {
         "recognition": "TemplateMatch",
         "template": "Common/off.png",
         "action": "Click",
+        "target_offset": [
+            15,
+            8,
+            -30,
+            -16
+        ],
         "roi": [
             147,
             94,
@@ -79,10 +100,243 @@
         ],
         "next": [
             "打开off",
-            "点击连战次数"
+            "设置计划模式",
+            "设置自动创建战斗",
+            "设置战败不终止",
+            "设置自动吃药",
+            "设置小瓶精力药水",
+            "设置大瓶精力药水",
+            "设置全员自动撤退",
+            "点击连战次数",
+            "计划模式跳过连战次数"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "设置计划模式": {
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "Common/off.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "target_offset": [
+            15,
+            8,
+            -30,
+            -16
+        ],
+        "roi": [
+            160,
+            140,
+            100,
+            46
+        ],
+        "post_delay": 200,
+        "next": [
+            "设置自动创建战斗",
+            "设置战败不终止",
+            "设置自动吃药",
+            "设置小瓶精力药水",
+            "设置大瓶精力药水",
+            "设置全员自动撤退",
+            "点击连战次数",
+            "计划模式跳过连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "设置自动创建战斗": {
+        "recognition": "TemplateMatch",
+        "template": "Common/off.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "target_offset": [
+            15,
+            8,
+            -30,
+            -16
+        ],
+        "roi": [
+            160,
+            183,
+            100,
+            46
+        ],
+        "post_delay": 200,
+        "next": [
+            "设置战败不终止",
+            "设置自动吃药",
+            "设置小瓶精力药水",
+            "设置大瓶精力药水",
+            "设置全员自动撤退",
+            "点击连战次数",
+            "计划模式跳过连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "设置战败不终止": {
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "Common/off.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "target_offset": [
+            15,
+            8,
+            -30,
+            -16
+        ],
+        "roi": [
+            160,
+            484,
+            100,
+            46
+        ],
+        "post_delay": 200,
+        "next": [
+            "设置自动吃药",
+            "设置小瓶精力药水",
+            "设置大瓶精力药水",
+            "设置全员自动撤退",
+            "点击连战次数",
+            "计划模式跳过连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "设置自动吃药": {
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "Common/off.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "target_offset": [
+            15,
+            8,
+            -30,
+            -16
+        ],
+        "roi": [
+            160,
+            527,
+            100,
+            46
+        ],
+        "post_delay": 200,
+        "next": [
+            "设置小瓶精力药水",
+            "设置大瓶精力药水",
+            "设置全员自动撤退",
+            "点击连战次数",
+            "计划模式跳过连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "设置小瓶精力药水": {
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "Common/unchecked.png",
+        "threshold": 0.85,
+        "action": "Click",
+        "roi": [
+            685,
+            488,
+            55,
+            50
+        ],
+        "post_delay": 200,
+        "next": [
+            "设置大瓶精力药水",
+            "设置全员自动撤退",
+            "点击连战次数",
+            "计划模式跳过连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "设置大瓶精力药水": {
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "Common/unchecked.png",
+        "threshold": 0.85,
+        "action": "Click",
+        "roi": [
+            685,
+            556,
+            55,
+            50
+        ],
+        "post_delay": 200,
+        "next": [
+            "设置全员自动撤退",
+            "点击连战次数",
+            "计划模式跳过连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "设置全员自动撤退": {
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "Common/off.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "target_offset": [
+            15,
+            8,
+            -30,
+            -16
+        ],
+        "roi": [
+            160,
+            570,
+            100,
+            46
+        ],
+        "post_delay": 200,
+        "next": [
+            "点击连战次数",
+            "计划模式跳过连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "计划模式跳过连战次数": {
+        "recognition": "TemplateMatch",
+        "template": "Common/on.png",
+        "threshold": 0.7,
+        "roi": [
+            160,
+            140,
+            100,
+            46
+        ],
+        "action": "DoNothing",
+        "next": [
+            "点击一次"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击连战次数": {
         "recognition": "OCR",
@@ -98,28 +352,36 @@
             "删除前连战次数1"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "删除前连战次数1": {
         "action": "ClickKey",
         "key": 67,
         "post_delay": 50,
         "pre_delay": 10,
-        "next": ["删除前连战次数2"]
+        "next": [
+            "删除前连战次数2"
+        ]
     },
     "删除前连战次数2": {
         "action": "Key",
         "key": 67,
         "post_delay": 50,
         "pre_delay": 10,
-        "next": ["删除前连战次数3"]
+        "next": [
+            "删除前连战次数3"
+        ]
     },
     "删除前连战次数3": {
         "action": "Key",
         "key": 67,
         "post_delay": 50,
         "pre_delay": 10,
-        "next": ["输入连战次数"]
+        "next": [
+            "输入连战次数"
+        ]
     },
     "输入连战次数": {
         "action": "InputText",
@@ -128,22 +390,20 @@
             "点击一次"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击一次": {
-        "action": "Click",
-        "roi": [
-            964,
-            150,
-            61,
-            45
-        ],
+        "action": "DoNothing",
         "next": [
             "检测已选中任务1-是",
             "检测已选中任务1-否"
         ],
-        "timeout": 15000,
-        "on_error": ["stopapp"]
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务1-是": {
         "recognition": "TemplateMatch",
@@ -161,7 +421,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务1-否": {
         "recognition": "TemplateMatch",
@@ -179,7 +441,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务2-是": {
         "recognition": "TemplateMatch",
@@ -197,7 +461,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务2-否": {
         "recognition": "TemplateMatch",
@@ -215,7 +481,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务3-是": {
         "recognition": "TemplateMatch",
@@ -233,7 +501,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务3-否": {
         "recognition": "TemplateMatch",
@@ -251,7 +521,9 @@
             "清空关卡选择"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务4-是": {
         "recognition": "TemplateMatch",
@@ -268,7 +540,9 @@
             "点击开始自动战斗"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测已选中任务4-否": {
         "recognition": "TemplateMatch",
@@ -286,7 +560,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "清空关卡选择": {
         "recognition": "OCR",
@@ -302,7 +578,9 @@
             "检测是否清空关卡选择"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "检测是否清空关卡选择": {
         "recognition": "TemplateMatch",
@@ -320,7 +598,9 @@
         ],
         "post_delay": 1000,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "dr向下滑动": {
         "recognition": "OCR",
@@ -374,7 +654,6 @@
         "pre_delay": 10,
         "duration": 1700
     },
-
     "选择关卡1_0": {
         "recognition": "OCR",
         "expected": "特异点讨伐战\\[真源",
@@ -387,8 +666,12 @@
         "post_delay": 10,
         "pre_delay": 10,
         "timeout": 3000,
-        "next": ["选择关卡1_1"],
-        "on_error": ["stopapp"]
+        "next": [
+            "选择关卡1_1"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡1_1": {
         "recognition": "TemplateMatch",
@@ -404,14 +687,22 @@
         "threshold": 0.87,
         "post_delay": 200,
         "pre_delay": 200,
-        "next": ["选择关卡2_-2"],
+        "next": [
+            "选择关卡2_-2"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡2_-2": {
-        "next": ["选择关卡2_-1"],
+        "next": [
+            "选择关卡2_-1"
+        ],
         "timeout": 300,
-        "on_error": ["选择关卡2_0_上滑0"]
+        "on_error": [
+            "选择关卡2_0_上滑0"
+        ]
     },
     "选择关卡2_-1": {
         "recognition": "OCR",
@@ -438,7 +729,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡2_0_下滑0": {
         "next": [
@@ -448,7 +741,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡2_0_上滑0": {
         "next": [
@@ -458,7 +753,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡2_0_上滑": {
         "recognition": "OCR",
@@ -479,7 +776,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡2_0_下滑": {
         "recognition": "OCR",
@@ -500,7 +799,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡2_1_上滑": {
         "recognition": "TemplateMatch",
@@ -516,9 +817,13 @@
         "threshold": 0.87,
         "post_delay": 200,
         "pre_delay": 200,
-        "next": ["选择关卡3_-2"],
+        "next": [
+            "选择关卡3_-2"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡2_1_下滑": {
         "recognition": "TemplateMatch",
@@ -534,14 +839,22 @@
         "threshold": 0.87,
         "post_delay": 200,
         "pre_delay": 200,
-        "next": ["选择关卡3_-2"],
+        "next": [
+            "选择关卡3_-2"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡3_-2": {
-        "next": ["选择关卡3_-1"],
+        "next": [
+            "选择关卡3_-1"
+        ],
         "timeout": 300,
-        "on_error": ["选择关卡3_0_上滑0"]
+        "on_error": [
+            "选择关卡3_0_上滑0"
+        ]
     },
     "选择关卡3_-1": {
         "recognition": "OCR",
@@ -567,7 +880,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡3_0_下滑0": {
         "next": [
@@ -577,7 +892,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡3_0_上滑0": {
         "next": [
@@ -587,7 +904,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡3_0_上滑": {
         "recognition": "OCR",
@@ -608,7 +927,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡3_0_下滑": {
         "recognition": "OCR",
@@ -629,7 +950,9 @@
         "pre_delay": 10,
         "post_delay": 10,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡3_1_上滑": {
         "recognition": "TemplateMatch",
@@ -646,8 +969,12 @@
         "post_delay": 200,
         "pre_delay": 200,
         "timeout": 3000,
-        "next": ["dr确定_开始前"],
-        "on_error": ["stopapp"]
+        "next": [
+            "dr确定_开始前"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择关卡3_1_下滑": {
         "recognition": "TemplateMatch",
@@ -663,9 +990,13 @@
         "threshold": 0.87,
         "post_delay": 200,
         "pre_delay": 200,
-        "next": ["dr确定_开始前"],
+        "next": [
+            "dr确定_开始前"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "dr确定_开始前": {
         "recognition": "OCR",
@@ -673,9 +1004,13 @@
         "action": "Click",
         "post_delay": 200,
         "pre_delay": 200,
-        "next": ["点击开始自动战斗"],
+        "next": [
+            "点击开始自动战斗"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击开始自动战斗": {
         "recognition": "OCR",
@@ -691,7 +1026,9 @@
             "xdr识别进入房间1",
             "搜索中"
         ],
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "xdr识别进入房间": {
         "recognition": "TemplateMatch",
@@ -710,7 +1047,9 @@
             "战斗胜利"
         ],
         "rate_limit": 1000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "xdr识别进入房间1": {
         "recognition": "TemplateMatch",
@@ -728,7 +1067,9 @@
             "搜索中"
         ],
         "rate_limit": 1500,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "识别是否到达限定次数": {
         "recognition": "OCR",
@@ -745,7 +1086,9 @@
             "限次_战斗胜利"
         ],
         "timeout": 120000,
-        "on_error": ["停止"]
+        "on_error": [
+            "停止"
+        ]
     },
     "限次_战斗胜利": {
         "recognition": "TemplateMatch",
@@ -761,7 +1104,9 @@
         "next": [
             "限次_战斗确认"
         ],
-        "on_error": ["停止"]
+        "on_error": [
+            "停止"
+        ]
     },
     "限次_战斗确认": {
         "recognition": "TemplateMatch",
@@ -798,7 +1143,9 @@
             "xdr超时跳车4",
             "搜索中"
         ],
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "战斗胜利": {
         "recognition": "TemplateMatch",
@@ -819,19 +1166,9 @@
             "房间已满",
             "搜索中"
         ],
-        "on_error": ["stopapp"]
-    },
-    "xdr战斗超时综合识别": {
-        "timeout": 10000,
-        "next": [
-            "xdr超时跳车0",
-            "xdr识别进入房间1",
-            "xdr战斗确认",
-            "战斗未找到",
-            "房间已满",
-            "搜索中"
-        ],
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "xdr战斗确认": {
         "recognition": "TemplateMatch",
@@ -853,20 +1190,9 @@
             "返回主页检测",
             "[JumpBack]xdr战斗确认"
         ],
-        "on_error": ["stopapp"]
-    },
-    "返回主页检测_次数限制专用": {
-        "recognition": "TemplateMatch",
-        "template": "StartUp/返回主页.png",
-        "action": "Click",
-        "roi": [
-            0,
-            0,
-            245,
-            74
-        ],
-        "next": ["停止"],
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "搜索中": {
         "recognition": "TemplateMatch",
@@ -889,7 +1215,9 @@
             "房间未找到"
         ],
         "timeout": 35000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "房间未找到": {
         "recognition": "OCR",
@@ -907,7 +1235,9 @@
             "xdr识别进入房间1"
         ],
         "timeout": 35000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "战斗未找到": {
         "recognition": "TemplateMatch",
@@ -925,7 +1255,9 @@
             "xdr识别进入房间1"
         ],
         "timeout": 35000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "房间已满": {
         "recognition": "OCR",
@@ -943,84 +1275,9 @@
             "xdr识别进入房间1"
         ],
         "timeout": 35000,
-        "on_error": ["stopapp"]
-    },
-    "xdr超时跳车0": {
-        "recognition": "TemplateMatch",
-        "template": "Common/AUTO.png",
-        "roi": [
-            1141,
-            0,
-            138,
-            104
-        ],
-        "timeout": 15000,
-        "action": "Click",
-        "next": [
-            "xdr战斗确认"
-        ],
-        "on_error": ["stopapp"]
-    },
-    "xdr超时跳车1": {
-        "recognition": "TemplateMatch",
-        "template": "Multi/设置.png",
-        "timeout": 4000,
-        "roi": [
-            1141,
-            0,
-            138,
-            104
-        ],
-        "action": "Click",
-        "next": [
-            "xdr超时跳车2",
-            "xdr超时跳车1"
-        ],
-        "on_error": ["stopapp"]
-    },
-    "xdr超时跳车2": {
-        "recognition": "TemplateMatch",
-        "template": "Multi/战斗撤退.png",
-        "roi": [
-            399,
-            419,
-            508,
-            116
-        ],
-        "timeout": 4000,
-        "action": "Click",
-        "next": [
-            "xdr超时跳车3",
-            "xdr超时跳车2",
-            "xdr超时跳车1"
-        ],
-        "on_error": ["stopapp"]
-    },
-    "xdr超时跳车3": {
-        "recognition": "OCR",
-        "expected": "确定",
-        "timeout": 5000,
-        "roi": [
-            380,
-            441,
-            500,
-            81
-        ],
-        "post_delay": 1000,
-        "action": "Click",
-        "next": [
-            "xdr超时跳车4",
-            "搜索中",
-            "xdr识别进入房间1",
-            "xdr战斗确认",
-            "战斗胜利",
-            "战斗未找到",
-            "房间已满",
-            "xdr超时跳车3",
-            "xdr超时跳车2",
-            "xdr超时跳车1"
-        ],
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "xdr超时跳车4": {
         "recognition": "OCR",
@@ -1042,6 +1299,8 @@
             "房间已满",
             "战斗胜利"
         ],
-        "on_error": ["开始多人战-9.25新版"]
+        "on_error": [
+            "开始多人战-9.25新版"
+        ]
     }
 }

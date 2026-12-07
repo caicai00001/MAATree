@@ -1,0 +1,91 @@
+{
+    "Supply": {
+        "next": [
+            "SupplyMain",
+            "ClickSupply",
+            "[JumpBack]ReturnMain"
+        ]
+    },
+    "ClickSupply": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1095,
+                    368,
+                    175,
+                    70
+                ],
+                "expected": "手记"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "SupplyMain",
+            "ClickSupply"
+        ]
+    },
+    "SupplyMain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    404,
+                    30,
+                    850,
+                    100
+                ],
+                "expected": [
+                    "探求",
+                    "手记",
+                    "一键领取",
+                    "领取"
+                ]
+            }
+        },
+        "next": [
+            "SupplyNotGain",
+            "[JumpBack]SupplyGain",
+            "[JumpBack]点击空白处关闭"
+        ]
+    },
+    "SupplyGain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    925,
+                    21,
+                    305,
+                    108
+                ],
+                "expected": [
+                    "一键",
+                    "领取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "SupplyNotGain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    468,
+                    309,
+                    373,
+                    99
+                ],
+                "expected": [
+                    "暂无",
+                    "可领取"
+                ]
+            }
+        }
+    }
+}

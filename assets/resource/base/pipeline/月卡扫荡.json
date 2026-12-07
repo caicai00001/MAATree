@@ -1,0 +1,102 @@
+{
+    "开始月卡扫荡": {
+        "next": [
+            "确认是否在主页_月卡",
+            "[JumpBack]月卡_返回主页"
+        ],
+        "timeout": 20000,
+        "on_error": ["ReturnMain"]
+    },
+    "月卡_返回主页": {
+        "recognition": "TemplateMatch",
+        "template": "StartUp/返回主页.png",
+        "roi": [0, 0, 245, 74],
+        "action": "Click",
+        "post_delay": 2000,
+        "timeout": 8000
+    },
+    "确认是否在主页_月卡": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [1201, 30, 65, 58],
+        "pre_delay": 10,
+        "post_delay": 10,
+        "next": [
+            "点击月卡入口"
+        ],
+        "timeout": 3000,
+        "on_error": ["ReturnMain"]
+    },
+    "点击月卡入口": {
+        "recognition": "OCR",
+        "expected": "月卡",
+        "roi": [10, 240, 90, 70],
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 1500,
+        "next": [
+            "点击特许月卡"
+        ],
+        "timeout": 5000,
+        "on_error": ["ReturnMain"]
+    },
+    "点击特许月卡": {
+        "recognition": "TemplateMatch",
+        "template": "MonthlyCard/特许月卡tab.png",
+        "roi": [10, 195, 200, 85],
+        "threshold": 0.7,
+        "action": "Click",
+        "target_offset": [15, 10, -30, -20],
+        "post_delay": 1500,
+        "next": [
+            "点击一键扫荡",
+            "检查今日次数",
+            "点击特许月卡"
+        ],
+        "timeout": 15000,
+        "on_error": ["ReturnMain"]
+    },
+    "点击一键扫荡": {
+        "recognition": "TemplateMatch",
+        "template": "MonthlyCard/一键扫荡按钮.png",
+        "roi": [950, 540, 240, 100],
+        "threshold": 0.9,
+        "action": "Click",
+        "post_delay": 2000,
+        "next": [
+            "等待扫荡确认"
+        ],
+        "timeout": 60000,
+        "on_error": ["检查今日次数"]
+    },
+    "等待扫荡确认": {
+        "recognition": "OCR",
+        "expected": "确认",
+        "roi": [744, 591, 524, 118],
+        "action": "Click",
+        "timeout": 45000,
+        "post_delay": 2000,
+        "next": [
+            "扫荡完成返回主页"
+        ],
+        "on_error": ["检查今日次数"]
+    },
+    "检查今日次数": {
+        "recognition": "TemplateMatch",
+        "template": "MonthlyCard/今日次数用完.png",
+        "roi": [200, 540, 400, 100],
+        "threshold": 0.7,
+        "next": [
+            "扫荡完成返回主页"
+        ],
+        "timeout": 5000,
+        "on_error": ["ReturnMain"]
+    },
+    "扫荡完成返回主页": {
+        "next": [
+            "MainFlag",
+            "[JumpBack]ReturnMainButton",
+            "[JumpBack]点击空白处关闭"
+        ]
+    }
+}

@@ -26,19 +26,27 @@
             "[JumpBack]退出"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "确认是否在主页_自动神眠": {
         "recognition": "TemplateMatch",
-        "template": "Common/主页出击.png",
-        "roi" : [847,299,415,346],
-        "action": "Click",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
         "next": [
-            "点击神眠之地",
-            "点击挑战"
+            "[JumpBack]点主页菜单",
+            "点击神眠之地"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击挑战": {
         "recognition": "OCR",
@@ -56,26 +64,33 @@
             "[JumpBack]sm向右滑动"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击神眠之地": {
-        "recognition": "TemplateMatch",
-        "template": "GoldSleep/神眠之地.png",
-        "roi": [
-            4,
-            190,
-            1059,
-            475
+        "recognition": "OCR",
+        "expected": [
+            "神眠之地",
+            "神眠"
         ],
-        "pre_delay": 600,
-        "post_delay": 2000,
+        "roi": [
+            780,
+            340,
+            155,
+            50
+        ],
+        "pre_delay": 300,
+        "post_delay": 1500,
         "action": "Click",
         "next": [
             "选择要打的属性_神眠",
             "点击神眠之地"
         ],
-        "timeout": 3000,
-        "on_error": ["stopapp"]
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择要打的属性_神眠": {
         "recognition": "OCR",
@@ -100,7 +115,9 @@
             "选择要打的属性_神眠"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "左滑_神眠之地": {
         "recognition": "OCR",
@@ -132,18 +149,29 @@
             "罪人_天使"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "懊悔的新生": {
         "recognition": "TemplateMatch",
         "template": "GoldSleep/懊悔的新生.png",
-        "roi" : [21,132,1213,495],
+        "roi": [
+            21,
+            132,
+            1213,
+            495
+        ],
         "action": "Click",
         "enabled": false,
         "post_delay": 500,
-        "next": ["选择难度90级_新生"],
+        "next": [
+            "选择难度90级_新生"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度90级_新生": {
         "recognition": "OCR",
@@ -168,7 +196,9 @@
             "选择难度90级_新生"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度90级_新生_确认": {
         "recognition": "TemplateMatch",
@@ -181,9 +211,13 @@
             43
         ],
         "post_delay": 300,
-        "next": ["扫荡_神眠"],
+        "next": [
+            "扫荡_神眠"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度90级_新生_确认_2": {
         "recognition": "ColorMatch",
@@ -204,9 +238,13 @@
             18
         ],
         "post_delay": 300,
-        "next": ["扫荡_神眠"],
+        "next": [
+            "扫荡_神眠"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "扫荡_神眠": {
         "recognition": "OCR",
@@ -224,7 +262,9 @@
             "所需材料不足"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "所需材料不足": {
         "recognition": "OCR",
@@ -235,9 +275,13 @@
             259,
             76
         ],
-        "next": ["补充sap_点加号"],
+        "next": [
+            "补充sap_点加号"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "补充sap_点加号": {
         "recognition": "TemplateMatch",
@@ -249,9 +293,13 @@
             86
         ],
         "action": "Click",
-        "next": ["补充sap_进入补充界面"],
+        "next": [
+            "补充sap_进入补充界面"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "补充sap_进入补充界面": {
         "recognition": "OCR",
@@ -264,9 +312,13 @@
         ],
         "pre_delay": 20,
         "post_delay": 20,
-        "next": ["补充sap_补充60"],
+        "next": [
+            "补充sap_补充60"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "补充sap_补充60": {
         "recognition": "OCR",
@@ -317,9 +369,13 @@
         ],
         "action": "Click",
         "post_delay": 300,
-        "next": ["扫荡_神眠_等待完成"],
+        "next": [
+            "扫荡_神眠_等待完成"
+        ],
         "timeout": 80000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "扫荡_神眠_等待完成": {
         "recognition": "OCR",
@@ -333,14 +389,23 @@
         "action": "Click",
         "pre_delay": 400,
         "post_delay": 1000,
-        "next": ["停止"],
+        "next": [
+            "停止"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "褪色的罪人": {
         "recognition": "TemplateMatch",
         "template": "GoldSleep/褪色的罪人.png",
-        "roi" : [67,233,1082,384],
+        "roi": [
+            67,
+            233,
+            1082,
+            384
+        ],
         "action": "Click",
         "enabled": false,
         "next": [
@@ -350,13 +415,11 @@
         "pre_delay": 400,
         "post_delay": 400,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度_褪色的罪人": {
-        // 100级 "target" : [796,124,42,60]
-        // 120级"target" : [800,234,36,56]
-        // 150级 "target" : [800,349,36,45]
-        // 160级 "target" : [801,457,35,55]
         "recognition": "OCR",
         "expected": "扫荡",
         "roi": [
@@ -366,7 +429,12 @@
             114
         ],
         "doc": "160级",
-        "target": [801,457,35,55],
+        "target": [
+            801,
+            457,
+            35,
+            55
+        ],
         "action": "Click",
         "next": [
             "选择难度_褪色的罪人_确认_2",
@@ -376,7 +444,9 @@
         "pre_delay": 400,
         "post_delay": 400,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度_褪色的罪人_确认": {
         "recognition": "TemplateMatch",
@@ -388,11 +458,15 @@
             107,
             43
         ],
-        "next": ["扫荡_褪色的罪人"],
+        "next": [
+            "扫荡_褪色的罪人"
+        ],
         "pre_delay": 400,
         "post_delay": 400,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度_褪色的罪人_确认_2": {
         "recognition": "ColorMatch",
@@ -412,11 +486,15 @@
             107,
             43
         ],
-        "next": ["扫荡_褪色的罪人"],
+        "next": [
+            "扫荡_褪色的罪人"
+        ],
         "pre_delay": 400,
         "post_delay": 400,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "扫荡_褪色的罪人": {
         "recognition": "OCR",
@@ -434,7 +512,9 @@
             "所需材料不足_褪色的罪人"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "扫荡_褪色的罪人_确定": {
         "recognition": "OCR",
@@ -447,9 +527,13 @@
         ],
         "action": "Click",
         "post_delay": 300,
-        "next": ["扫荡_褪色的罪人_等待完成"],
+        "next": [
+            "扫荡_褪色的罪人_等待完成"
+        ],
         "timeout": 80000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "扫荡_褪色的罪人_等待完成": {
         "recognition": "OCR",
@@ -463,9 +547,13 @@
         "action": "Click",
         "pre_delay": 400,
         "post_delay": 1000,
-        "next": ["停止"],
+        "next": [
+            "停止"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "所需材料不足_褪色的罪人": {
         "recognition": "OCR",
@@ -476,9 +564,13 @@
             259,
             76
         ],
-        "next": ["懊悔的新生"],
+        "next": [
+            "懊悔的新生"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "罪人_天使": {
         "recognition": "OCR",
@@ -498,9 +590,13 @@
         ],
         "enabled": false,
         "post_delay": 500,
-        "next": ["选择难度"],
+        "next": [
+            "选择难度"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度": {
         "recognition": "OCR",
@@ -525,7 +621,9 @@
             "选择难度"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度_确认": {
         "recognition": "TemplateMatch",
@@ -538,9 +636,13 @@
             43
         ],
         "post_delay": 300,
-        "next": ["出击_神眠"],
+        "next": [
+            "出击_神眠"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "选择难度_确认_2": {
         "recognition": "ColorMatch",
@@ -561,9 +663,13 @@
             43
         ],
         "post_delay": 300,
-        "next": ["出击_神眠"],
+        "next": [
+            "出击_神眠"
+        ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "出击_神眠": {
         "recognition": "OCR",
@@ -582,7 +688,9 @@
             "识别进入房间_神眠",
             "邀请函不足"
         ],
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "邀请函不足": {
         "recognition": "OCR",
@@ -606,7 +714,9 @@
             "点击连战设置_神眠"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击连战设置_神眠": {
         "recognition": "TemplateMatch",
@@ -622,7 +732,9 @@
             "点击连战次数_神眠"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击连战次数_神眠": {
         "recognition": "TemplateMatch",
@@ -644,7 +756,9 @@
             "输入连战次数_神眠"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "输入连战次数_神眠": {
         "action": "InputText",
@@ -653,7 +767,9 @@
             "点击一次_神眠"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击一次_神眠": {
         "action": "Click",
@@ -668,7 +784,9 @@
             "点击确定_神眠"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "关闭自动再战_神眠": {
         "recognition": "TemplateMatch",
@@ -699,7 +817,9 @@
             "点击确定_神眠"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "识别进入房间_神眠": {
         "recognition": "TemplateMatch",
@@ -715,7 +835,9 @@
             "识别进入房间1_神眠"
         ],
         "rate_limit": 1000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "识别进入房间1_神眠": {
         "recognition": "OCR",
@@ -770,7 +892,9 @@
         ],
         "post_delay": 1000,
         "action": "Click",
-        "next": ["停止"]
+        "next": [
+            "停止"
+        ]
     },
     "战斗胜利_神眠": {
         "recognition": "TemplateMatch",
@@ -787,7 +911,9 @@
             "邀请函不足"
         ],
         "timeout": 20000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "识别是否在关卡中": {
         "recognition": "OCR",
@@ -808,7 +934,9 @@
             "邀请函不足"
         ],
         "timeout": 5000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "识别是否在连战中": {
         "recognition": "OCR",
@@ -826,7 +954,9 @@
             "邀请函不足"
         ],
         "timeout": 8000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "已完成连战目标_神眠": {
         "recognition": "OCR",
@@ -843,7 +973,9 @@
         ],
         "post_delay": 500,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "识别到返回__神眠_结束": {
         "recognition": "OCR",
@@ -860,5 +992,852 @@
             "识别到返回__神眠_结束",
             "停止"
         ]
+    },
+    "创建房间": {
+        "recognition": "OCR",
+        "expected": "创建房间",
+        "action": "Click",
+        "timeout": 4000,
+        "next": [
+            "确定"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "确定": {
+        "recognition": "OCR",
+        "expected": "确定",
+        "action": "Click",
+        "timeout": 4000,
+        "pre_delay": 500,
+        "post_delay": 1400,
+        "next": [
+            "出击"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "出击": {
+        "recognition": "OCR",
+        "expected": "出击",
+        "action": "Click",
+        "roi": [
+            1032,
+            619,
+            247,
+            100
+        ],
+        "timeout": 25000,
+        "pre_delay": 500,
+        "post_delay": 20,
+        "next": [
+            "等待助战界面",
+            "识别进入房间",
+            "[JumpBack]大蓝瓶",
+            "[JumpBack]小蓝瓶"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "识别进入房间": {
+        "recognition": "TemplateMatch",
+        "template": "Common/加载界面.png",
+        "roi": [
+            373,
+            155,
+            544,
+            413
+        ],
+        "timeout": 15000,
+        "next": [
+            "识别进入房间1"
+        ],
+        "rate_limit": 1000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "识别进入房间1": {
+        "recognition": "OCR",
+        "expected": "回合",
+        "roi": [
+            0,
+            6,
+            237,
+            44
+        ],
+        "timeout": 300000,
+        "next": [
+            "离开战斗界面",
+            "阵亡"
+        ],
+        "rate_limit": 2000,
+        "on_error": [
+            "战斗超时综合识别"
+        ]
+    },
+    "离开战斗界面": {
+        "recognition": "OCR",
+        "expected": "回合",
+        "roi": [
+            0,
+            6,
+            237,
+            44
+        ],
+        "inverse": true,
+        "timeout": 10000,
+        "next": [
+            "识别进入房间1",
+            "战斗确认",
+            "阵亡"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "战斗超时综合识别": {
+        "timeout": 4000,
+        "next": [
+            "阵亡",
+            "超时跳车0"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "阵亡": {
+        "recognition": "TemplateMatch",
+        "template": "Common/取消.png",
+        "timeout": 60000,
+        "action": "Click",
+        "next": [
+            "战斗确认"
+        ],
+        "on_error": [
+            "战斗超时综合识别"
+        ]
+    },
+    "战斗确认": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            938,
+            621,
+            341,
+            98
+        ],
+        "timeout": 8000,
+        "action": "Click",
+        "pre_delay": 300,
+        "post_delay": 1000,
+        "next": [
+            "创建房间",
+            "出击",
+            "[JumpBack]战斗确认"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "超时跳车0": {
+        "recognition": "TemplateMatch",
+        "template": "Common/AUTO.png",
+        "roi": [
+            1141,
+            0,
+            138,
+            104
+        ],
+        "timeout": 15000,
+        "action": "Click",
+        "next": [
+            "超时跳车1"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "超时跳车1": {
+        "recognition": "TemplateMatch",
+        "template": "Multi/设置.png",
+        "timeout": 4000,
+        "roi": [
+            1141,
+            0,
+            138,
+            104
+        ],
+        "action": "Click",
+        "next": [
+            "超时跳车2",
+            "超时跳车0"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "超时跳车2": {
+        "recognition": "TemplateMatch",
+        "template": "Multi/战斗撤退.png",
+        "roi": [
+            399,
+            419,
+            508,
+            116
+        ],
+        "timeout": 4000,
+        "action": "Click",
+        "next": [
+            "超时跳车3",
+            "超时跳车0"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "超时跳车3": {
+        "recognition": "OCR",
+        "expected": "确定",
+        "timeout": 4000,
+        "roi": [
+            380,
+            441,
+            500,
+            81
+        ],
+        "post_delay": 1000,
+        "action": "Click",
+        "next": [
+            "超时跳车4",
+            "超时跳车0"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "超时跳车4": {
+        "recognition": "OCR",
+        "expected": "点击",
+        "roi": [
+            521,
+            606,
+            238,
+            105
+        ],
+        "timeout": 4000,
+        "post_delay": 2500,
+        "action": "Click",
+        "next": [
+            "加入房间"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "等待助战界面": {
+        "recognition": "OCR",
+        "expected": "虚数体",
+        "roi": [
+            565,
+            37,
+            231,
+            76
+        ],
+        "pre_delay": 100,
+        "post_delay": 20,
+        "next": [
+            "属性选择"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "属性选择": {
+        "recognition": "TemplateMatch",
+        "template": "Team/暗.png",
+        "action": "Click",
+        "roi": [
+            38,
+            118,
+            102,
+            443
+        ],
+        "pre_delay": 100,
+        "timeout": 4000,
+        "post_delay": 100,
+        "next": [
+            "编队选择",
+            "助战选择"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "编队选择": {
+        "recognition": "OCR",
+        "expected": "总战力",
+        "roi": [
+            189,
+            81,
+            76,
+            38
+        ],
+        "action": "Click",
+        "target": [
+            1148,
+            177,
+            24,
+            24
+        ],
+        "post_delay": 10,
+        "pre_delay": 100,
+        "timeout": 4000,
+        "next": [
+            "编队选择后的识别(差分任务用)"
+        ]
+    },
+    "编队选择后的识别(差分任务用)": {
+        "next": [
+            "自动战斗",
+            "准备"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ],
+        "post_delay": 10,
+        "pre_delay": 10
+    },
+    "自动战斗": {
+        "recognition": "TemplateMatch",
+        "template": "Multi/未自动战斗.png",
+        "action": "Click",
+        "pre_delay": 100,
+        "target": [
+            474,
+            611,
+            44,
+            8
+        ],
+        "post_delay": 100,
+        "timeout": 4000,
+        "next": [
+            "准备"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "准备": {
+        "recognition": "OCR",
+        "expected": "准备",
+        "roi": [
+            1121,
+            574,
+            136,
+            63
+        ],
+        "action": "Click",
+        "timeout": 8000,
+        "pre_delay": 100,
+        "post_delay": 200,
+        "next": [
+            "出击",
+            "识别进入房间"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "助战选择": {
+        "recognition": "OCR",
+        "expected": "15",
+        "roi": [
+            175,
+            386,
+            1009,
+            52
+        ],
+        "action": "Click",
+        "post_delay": 20,
+        "timeout": 4000,
+        "next": [
+            "等待阵容界面"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "等待阵容界面": {
+        "recognition": "OCR",
+        "expected": "总战力",
+        "roi": [
+            190,
+            75,
+            151,
+            53
+        ],
+        "post_delay": 10,
+        "timeout": 4000,
+        "next": [
+            "属性选择"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "大蓝瓶": {
+        "recognition": "TemplateMatch",
+        "template": "Common/大蓝瓶.png",
+        "action": "Swipe",
+        "begin": [
+            613,
+            285,
+            1,
+            1
+        ],
+        "end": [
+            613,
+            285,
+            1,
+            1
+        ],
+        "duration": 3000,
+        "timeout": 5000,
+        "next": [
+            "使用"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "小蓝瓶": {
+        "recognition": "TemplateMatch",
+        "template": "Common/小蓝瓶.png",
+        "action": "Swipe",
+        "begin": [
+            666,
+            275,
+            1,
+            1
+        ],
+        "end": [
+            666,
+            275,
+            1,
+            1
+        ],
+        "duration": 3000,
+        "timeout": 5000,
+        "next": [
+            "使用"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "使用": {
+        "recognition": "OCR",
+        "expected": "使用",
+        "action": "Click",
+        "timeout": 4000,
+        "next": [
+            "点击"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "点击": {
+        "recognition": "TemplateMatch",
+        "template": "Common/补体力点击.png",
+        "roi": [
+            617,
+            303,
+            60,
+            47
+        ],
+        "pre_delay": 700,
+        "action": "Click",
+        "timeout": 4000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "加入房间": {
+        "recognition": "TemplateMatch",
+        "template": "Multi/加入房间.png",
+        "roi": [
+            1062,
+            561,
+            216,
+            122
+        ],
+        "action": "Click",
+        "timeout": 65000,
+        "next": [
+            "加入房间_准备",
+            "未找到_计数1"
+        ],
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数1": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数2"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数2": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数3"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数3": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数4"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数4": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数5"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数5": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数6"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数6": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数7"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数7": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数8"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数8": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "加入房间_准备",
+            "未找到_计数9"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "未找到_计数9": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            380,
+            443,
+            506,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "停止"
+        ],
+        "timeout": 65000,
+        "on_error": "ReturnMain"
+    },
+    "加入房间_准备": {
+        "recognition": "OCR",
+        "expected": "准备",
+        "roi": [
+            1032,
+            619,
+            247,
+            100
+        ],
+        "next": [
+            "等待助战界面",
+            "cc大蓝瓶",
+            "cc小蓝瓶",
+            "识别发车",
+            "加入房间"
+        ],
+        "action": "Click",
+        "pre_delay": 500,
+        "post_delay": 300,
+        "timeout": 5000,
+        "on_error": "ReturnMain"
+    },
+    "识别发车": {
+        "recognition": "OCR",
+        "expected": "取消准备",
+        "timeout": 25000,
+        "roi": [
+            1047,
+            643,
+            219,
+            53
+        ],
+        "next": [
+            "识别发车1"
+        ],
+        "on_error": "识别准备_跳车"
+    },
+    "识别发车1": {
+        "recognition": "OCR",
+        "expected": "取消准备",
+        "timeout": 25000,
+        "roi": [
+            1047,
+            643,
+            219,
+            53
+        ],
+        "inverse": true,
+        "next": [
+            "识别进入房间"
+        ],
+        "on_error": "ReturnMain"
+    },
+    "识别准备_跳车": {
+        "recognition": "OCR",
+        "expected": "取消准备",
+        "roi": [
+            1024,
+            620,
+            256,
+            99
+        ],
+        "action": "Click",
+        "timeout": 4000,
+        "next": [
+            "不再加入0"
+        ],
+        "on_error": "ReturnMain"
+    },
+    "不再加入0": {
+        "recognition": "TemplateMatch",
+        "template": "Common/不再自动加入.png",
+        "roi": [
+            204,
+            563,
+            424,
+            154
+        ],
+        "action": "Click",
+        "timeout": 4000,
+        "post_delay": 0,
+        "next": [
+            "不再加入"
+        ],
+        "on_error": "ReturnMain"
+    },
+    "不再加入": {
+        "recognition": "TemplateMatch",
+        "template": "Common/不再自动加入.png",
+        "roi": [
+            204,
+            563,
+            424,
+            154
+        ],
+        "action": "Click",
+        "timeout": 4000,
+        "post_delay": 300,
+        "next": [
+            "退出房间0"
+        ],
+        "on_error": "ReturnMain"
+    },
+    "退出房间0": {
+        "recognition": "TemplateMatch",
+        "template": "StartUp/退出.png",
+        "roi": [
+            0,
+            0,
+            232,
+            65
+        ],
+        "action": "Click",
+        "timeout": 4000,
+        "next": [
+            "退出房间"
+        ],
+        "on_error": "ReturnMain"
+    },
+    "退出房间": {
+        "recognition": "OCR",
+        "expected": "退出",
+        "roi": [
+            348,
+            414,
+            596,
+            132
+        ],
+        "action": "Click",
+        "timeout": 4000,
+        "post_delay": 1800,
+        "next": [
+            "加入房间"
+        ],
+        "on_error": "ReturnMain"
+    },
+    "cc大蓝瓶": {
+        "recognition": "TemplateMatch",
+        "template": "Common/大蓝瓶.png",
+        "action": "Swipe",
+        "begin": [
+            613,
+            285,
+            1,
+            1
+        ],
+        "end": [
+            613,
+            285,
+            1,
+            1
+        ],
+        "duration": 3000,
+        "timeout": 5000,
+        "next": "cc使用",
+        "on_error": "ReturnMain"
+    },
+    "cc小蓝瓶": {
+        "recognition": "TemplateMatch",
+        "template": "Common/小蓝瓶.png",
+        "action": "Swipe",
+        "begin": [
+            666,
+            275,
+            1,
+            1
+        ],
+        "end": [
+            666,
+            275,
+            1,
+            1
+        ],
+        "duration": 3000,
+        "timeout": 5000,
+        "next": "cc使用",
+        "on_error": "ReturnMain"
+    },
+    "cc使用": {
+        "recognition": "OCR",
+        "expected": "使用",
+        "action": "Click",
+        "timeout": 4000,
+        "next": "cc点击",
+        "on_error": "ReturnMain"
+    },
+    "cc点击": {
+        "recognition": "TemplateMatch",
+        "template": "Common/补体力点击.png",
+        "roi": [
+            617,
+            303,
+            60,
+            47
+        ],
+        "pre_delay": 200,
+        "action": "Click",
+        "post_delay": 500,
+        "next": "加入房间_准备",
+        "timeout": 4000,
+        "on_error": "ReturnMain"
     }
 }

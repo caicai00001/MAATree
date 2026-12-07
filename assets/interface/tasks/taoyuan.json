@@ -1,0 +1,302 @@
+{
+    "task": [
+        {
+            "name": "自动桃园乡",
+            "entry": "startAutoTaoyuanTownship",
+            "option": [
+                "神狱桃源乡属性",
+                "神狱之主等级",
+                "无限再次扫荡"
+            ],
+            "pipeline_override": {
+                "等待进入": {
+                    "next": "主页检测"
+                },
+                "礼包检测": {
+                    "next": "startAutoTaoyuanTownship"
+                }
+            },
+            "doc": "[color:blue][size:20]扫荡[/size][/color][color:blue][size:20][u]桃园乡[/u][/size][/color][color:blue][size:20]时sap不足会自动补充sap(请确保金币足够)[/size][/color]",
+            "repeatable": true,
+            "repeat_count": 1
+        }
+    ],
+    "option": {
+        "神狱桃源乡属性": {
+            "cases": [
+                {
+                    "name": "火",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "expected": "朱雀"
+                        },
+                        "LostThings": {
+                            "template": "GoldAbyss/遗落之物-火.png"
+                        },
+                        "theMasterOfTaoyuan": {
+                            "template": "GoldAbyss/朱雀.png"
+                        }
+                    }
+                },
+                {
+                    "name": "水",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "expected": "玄武"
+                        },
+                        "LostThings": {
+                            "template": "GoldAbyss/遗落之物-水.png"
+                        },
+                        "theMasterOfTaoyuan": {
+                            "template": "GoldAbyss/玄武.png"
+                        }
+                    }
+                },
+                {
+                    "name": "土",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "expected": "白虎"
+                        },
+                        "LostThings": {
+                            "template": "GoldAbyss/遗落之物-地.png"
+                        },
+                        "theMasterOfTaoyuan": {
+                            "template": "GoldAbyss/白虎.png"
+                        }
+                    }
+                },
+                {
+                    "name": "风",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "expected": "青龙"
+                        },
+                        "LostThings": {
+                            "template": "GoldAbyss/遗落之物-风.png"
+                        },
+                        "theMasterOfTaoyuan": {
+                            "template": "GoldAbyss/青龙.png"
+                        }
+                    }
+                },
+                {
+                    "name": "光",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "expected": "勾陈"
+                        },
+                        "LostThings": {
+                            "template": "GoldAbyss/遗落之物-光.png"
+                        },
+                        "theMasterOfTaoyuan": {
+                            "template": "GoldAbyss/勾陈.png"
+                        }
+                    }
+                },
+                {
+                    "name": "暗",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "expected": "腾蛇"
+                        },
+                        "LostThings": {
+                            "template": "GoldAbyss/遗落之物-暗.png"
+                        },
+                        "theMasterOfTaoyuan": {
+                            "template": "GoldAbyss/腾蛇.png"
+                        }
+                    }
+                }
+            ]
+        },
+        "神狱之主等级": {
+            "cases": [
+                {
+                    "name": "60级(迷失之物)",
+                    "pipeline_override": {
+                        "lostItem": {
+                            "expected": "迷失"
+                        },
+                        "startAutoTaoyuanTownship": {
+                            "next": [
+                                "lostItem",
+                                "detectionHome",
+                                "返回主页检测"
+                            ]
+                        },
+                        "moppingLostItem_waitForCompletion": {
+                            "next": []
+                        }
+                    }
+                },
+                {
+                    "name": "80级(遗落之物)",
+                    "pipeline_override": {
+                        "lostItem_2": {
+                            "expected": "80"
+                        },
+                        "lostItem": {
+                            "expected": "遗落"
+                        },
+                        "startAutoTaoyuanTownship": {
+                            "next": [
+                                "LostThings",
+                                "detectionHome",
+                                "返回主页检测"
+                            ]
+                        },
+                        "moppingLostThings_waitForCompletion": {
+                            "next": []
+                        }
+                    }
+                },
+                {
+                    "name": "100级",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "next": [
+                                "theMasterOfTaoyuan"
+                            ]
+                        },
+                        "theMasterOfTaoyuan_Difficulty": {
+                            "target": [
+                                794,
+                                123,
+                                46,
+                                65
+                            ],
+                            "enabled": true
+                        },
+                        "startAutoTaoyuanTownship": {
+                            "next": [
+                                "theMasterOfTaoyuan",
+                                "detectionHome",
+                                "返回主页检测"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "120级",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "next": [
+                                "theMasterOfTaoyuan"
+                            ]
+                        },
+                        "theMasterOfTaoyuan_Difficulty": {
+                            "target": [
+                                801,
+                                226,
+                                34,
+                                68
+                            ],
+                            "enabled": true
+                        },
+                        "startAutoTaoyuanTownship": {
+                            "next": [
+                                "theMasterOfTaoyuan",
+                                "detectionHome",
+                                "返回主页检测"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "150级",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "next": [
+                                "theMasterOfTaoyuan"
+                            ]
+                        },
+                        "theMasterOfTaoyuan_Difficulty": {
+                            "target": [
+                                801,
+                                339,
+                                29,
+                                62
+                            ],
+                            "enabled": true
+                        },
+                        "startAutoTaoyuanTownship": {
+                            "next": [
+                                "theMasterOfTaoyuan",
+                                "detectionHome",
+                                "返回主页检测"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "175级",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "next": [
+                                "theMasterOfTaoyuan"
+                            ]
+                        },
+                        "theMasterOfTaoyuan_Difficulty": {
+                            "target": [
+                                800,
+                                448,
+                                35,
+                                66
+                            ],
+                            "enabled": true
+                        },
+                        "startAutoTaoyuanTownship": {
+                            "next": [
+                                "theMasterOfTaoyuan",
+                                "detectionHome",
+                                "返回主页检测"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "200级",
+                    "pipeline_override": {
+                        "selectTaoyuanAttribute": {
+                            "next": [
+                                "theMasterOfTaoyuan"
+                            ]
+                        },
+                        "theMasterOfTaoyuan_Difficulty": {
+                            "target": [
+                                800,
+                                559,
+                                38,
+                                60
+                            ],
+                            "enabled": true
+                        },
+                        "startAutoTaoyuanTownship": {
+                            "next": [
+                                "theMasterOfTaoyuan",
+                                "detectionHome",
+                                "返回主页检测"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "无限再次扫荡": {
+            "cases": [
+                {
+                    "name": "yes",
+                    "pipeline_override": {
+                        "moppingLostItem_again": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "no"
+                }
+            ]
+        }
+    }
+}

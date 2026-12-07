@@ -18,8 +18,8 @@ on:
   workflow_dispatch:
 
 env:
-  MAA_FRAMEWORK_VERSION: "v5.9.0"
-  MFAA_VERSION: "v2.10.9"
+  MAA_FRAMEWORK_VERSION: "v6.0.0"
+  MFAA_VERSION: "v2.16.6"
 
 permissions:
   contents: write
@@ -97,7 +97,7 @@ jobs:
         id: download_mfa
         uses: robinraju/release-downloader@v1
         with:
-          repository: SweetSmellFox/MFAAvalonia
+          repository: MaaXYZ/MFAAvalonia
           fileName: "MFAAvalonia-*-win-${{ matrix.arch == 'x86_64' && 'x64' || 'arm64' }}*"
           tag: ${{ env.MFAA_VERSION }}
           out-file-path: "MFA"

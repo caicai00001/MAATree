@@ -51,6 +51,12 @@ def install_resource():
         working_dir / "assets" / "interface.json",
         install_path,
     )
+    if (working_dir / "assets" / "interface").exists():
+        shutil.copytree(
+            working_dir / "assets" / "interface",
+            install_path / "interface",
+            dirs_exist_ok=True,
+        )
 
     with open(install_path / "interface.json", "r", encoding="utf-8") as f:
         interface = json.load(f)
@@ -71,7 +77,7 @@ def install_chores():
         working_dir / "docs",
         install_path / "docs",
         dirs_exist_ok=True,
-        ignore=shutil.ignore_patterns("*.yaml"),
+        ignore=shutil.ignore_patterns("*.yaml", "local"),
     )
 
 

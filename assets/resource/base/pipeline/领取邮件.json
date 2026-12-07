@@ -6,12 +6,12 @@
             "[JumpBack]退出"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "确认是否在主页_邮件": {
         "recognition": "TemplateMatch",
-        "template": "Common/主页出击.png",
-        "roi" : [847,299,415,346],
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi" : [1201,30,65,58],
         "pre_delay": 10,
         "post_delay": 10,
         "next": [
@@ -19,7 +19,7 @@
             "停止"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "判断是否需领取": {
         "recognition": "ColorMatch",
@@ -31,7 +31,7 @@
         "pre_delay": 10,
         "next": ["点击邮件"],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "点击邮件": {
         "recognition": "TemplateMatch",
@@ -44,7 +44,7 @@
             "一键领取_邮件"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "一键领取_邮件": {
         "recognition": "TemplateMatch",
@@ -61,7 +61,7 @@
             "暂无可收取的附件"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "暂无可收取的附件": {
         "recognition": "OCR",

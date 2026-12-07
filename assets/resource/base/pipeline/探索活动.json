@@ -3,43 +3,50 @@
         "next": [
             "探索活动领取",
             "[JumpBack]ReturnMain"
-        ],
-        "on_error": ["stopapp"]
+        ]
     },
     "探索活动领取": {
         "recognition": "TemplateMatch",
-        "template": "Common/主页出击.png",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
         "roi": [
-            847,
-            299,
-            415,
-            346
+            1201,
+            30,
+            65,
+            58
         ],
         "pre_delay": 100,
         "post_delay": 100,
         "next": [
-            "点击探索活动",
+            "点击探求者之书_主页",
             "停止"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
-    "点击探索活动": {
-        "recognition": "TemplateMatch",
-        "template": "Task/探索活动.png",
-        "roi": [
-            624,
-            57,
-            637,
-            89
+    "点击探求者之书_主页": {
+        "recognition": "OCR",
+        "expected": [
+            "探求者之书",
+            "探求"
         ],
-        "threshold": 0.9,
+        "roi": [
+            10,
+            320,
+            95,
+            70
+        ],
         "action": "Click",
-        "next": ["点击探求者之书"],
+        "next": [
+            "点击探求者之书"
+        ],
         "pre_delay": 350,
-        "post_delay": 350,
+        "post_delay": 800,
         "timeout": 5000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击探求者之书": {
         "recognition": "OCR",
@@ -51,12 +58,16 @@
             101
         ],
         "action": "Click",
-        "next": ["探求者之书_任务_点击"],
+        "next": [
+            "探求者之书_任务_点击"
+        ],
         "pre_delay": 150,
         "post_delay": 150,
         "post_wait_freezes": 300,
         "timeout": 8000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "探求者之书_任务_点击": {
         "recognition": "OCR",
@@ -74,7 +85,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 800,
-        "on_error": ["探求者之书_任务_本周_切换"]
+        "on_error": [
+            "探求者之书_任务_本周_切换"
+        ]
     },
     "一键领取_探索者之书_日常任务奖励": {
         "recognition": "OCR",
@@ -94,7 +107,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 800,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "探求者之书_任务_本周_切换": {
         "recognition": "OCR",
@@ -106,11 +121,15 @@
             52
         ],
         "action": "Click",
-        "next": ["一键领取_探索者之书_本周任务奖励"],
+        "next": [
+            "一键领取_探索者之书_本周任务奖励"
+        ],
         "pre_delay": 100,
         "post_delay": 100,
         "timeout": 800,
-        "on_error": ["探求者之书_奖励"]
+        "on_error": [
+            "探求者之书_奖励"
+        ]
     },
     "一键领取_探索者之书_本周任务奖励": {
         "recognition": "OCR",
@@ -136,7 +155,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "探求者之书_奖励": {
         "recognition": "OCR",
@@ -148,11 +169,15 @@
             53
         ],
         "action": "Click",
-        "next": ["探求者之书_奖励_一键领取"],
+        "next": [
+            "探求者之书_奖励_一键领取"
+        ],
         "pre_delay": 100,
         "post_delay": 100,
         "timeout": 800,
-        "on_error": ["探求者之书_奖励_器灵讨伐书"]
+        "on_error": [
+            "探求者之书_奖励_器灵讨伐书"
+        ]
     },
     "探求者之书_奖励_一键领取": {
         "recognition": "OCR",
@@ -173,7 +198,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 2000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "探求者之书_奖励_器灵讨伐书": {
         "recognition": "OCR",
@@ -184,12 +211,16 @@
             224,
             106
         ],
-        "next": ["器灵讨伐书_任务_点击"],
+        "next": [
+            "器灵讨伐书_任务_点击"
+        ],
         "action": "Click",
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 800,
-        "on_error": ["停止"]
+        "on_error": [
+            "停止"
+        ]
     },
     "器灵讨伐书_任务_点击": {
         "recognition": "OCR",
@@ -207,7 +238,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 800,
-        "on_error": ["器灵讨伐书_任务_本周_切换"]
+        "on_error": [
+            "器灵讨伐书_任务_本周_切换"
+        ]
     },
     "一键领取_器灵讨伐书_日常任务奖励": {
         "recognition": "OCR",
@@ -227,7 +260,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 800,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "器灵讨伐书_任务_本周_切换": {
         "recognition": "OCR",
@@ -239,11 +274,15 @@
             52
         ],
         "action": "Click",
-        "next": ["一键领取_器灵讨伐书_本周任务奖励"],
+        "next": [
+            "一键领取_器灵讨伐书_本周任务奖励"
+        ],
         "pre_delay": 100,
         "post_delay": 100,
         "timeout": 800,
-        "on_error": ["器灵讨伐书_奖励"]
+        "on_error": [
+            "器灵讨伐书_奖励"
+        ]
     },
     "一键领取_器灵讨伐书_本周任务奖励": {
         "recognition": "OCR",
@@ -269,7 +308,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "器灵讨伐书_奖励": {
         "recognition": "OCR",
@@ -281,11 +322,15 @@
             53
         ],
         "action": "Click",
-        "next": ["器灵书_奖励界面"],
+        "next": [
+            "器灵书_奖励界面"
+        ],
         "pre_delay": 100,
         "post_delay": 100,
         "timeout": 800,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "器灵讨伐书_奖励_一键领取": {
         "recognition": "OCR",
@@ -304,7 +349,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 2000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "ts点击空白处2": {
         "recognition": "OCR",
@@ -316,7 +363,9 @@
             164,
             71
         ],
-        "next": ["停止"]
+        "next": [
+            "停止"
+        ]
     },
     "ts点击空白处": {
         "recognition": "OCR",
@@ -340,7 +389,9 @@
         ],
         "action": "Click",
         "timeout": 2000,
-        "next": ["探求者之书_任务_本周_切换"]
+        "next": [
+            "探求者之书_任务_本周_切换"
+        ]
     },
     "器灵书_暂无可领取奖励": {
         "recognition": "OCR",
@@ -353,7 +404,9 @@
         ],
         "action": "Click",
         "timeout": 2000,
-        "next": ["器灵讨伐书_任务_本周_切换"]
+        "next": [
+            "器灵讨伐书_任务_本周_切换"
+        ]
     },
     "器灵书_奖励界面": {
         "recognition": "OCR",
@@ -370,7 +423,9 @@
             "器灵讨伐书_奖励_一键领取",
             "点击探求者之书_2"
         ],
-        "on_error": ["停止"]
+        "on_error": [
+            "停止"
+        ]
     },
     "点击探求者之书_2": {
         "recognition": "OCR",
@@ -382,7 +437,9 @@
             101
         ],
         "action": "Click",
-        "next": ["探求者之书_任务_点击_2"],
+        "next": [
+            "探求者之书_任务_点击_2"
+        ],
         "pre_delay": 150,
         "post_delay": 150,
         "post_wait_freezes": 300,
@@ -404,7 +461,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 800,
-        "on_error": ["探求者之书_任务_本周_切换_2"]
+        "on_error": [
+            "探求者之书_任务_本周_切换_2"
+        ]
     },
     "一键领取_探索者之书_日常任务奖励_2": {
         "recognition": "OCR",
@@ -424,7 +483,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 800,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "探求者之书_任务_本周_切换_2": {
         "recognition": "OCR",
@@ -436,11 +497,15 @@
             52
         ],
         "action": "Click",
-        "next": ["一键领取_探索者之书_本周任务奖励_2"],
+        "next": [
+            "一键领取_探索者之书_本周任务奖励_2"
+        ],
         "pre_delay": 100,
         "post_delay": 100,
         "timeout": 800,
-        "on_error": ["探求者之书_奖励_2"]
+        "on_error": [
+            "探求者之书_奖励_2"
+        ]
     },
     "一键领取_探索者之书_本周任务奖励_2": {
         "recognition": "OCR",
@@ -466,7 +531,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "探求者之书_奖励_2": {
         "recognition": "OCR",
@@ -478,11 +545,15 @@
             53
         ],
         "action": "Click",
-        "next": ["探求者之书_奖励_一键领取_2"],
+        "next": [
+            "探求者之书_奖励_一键领取_2"
+        ],
         "pre_delay": 100,
         "post_delay": 100,
         "timeout": 800,
-        "on_error": ["停止"]
+        "on_error": [
+            "停止"
+        ]
     },
     "探求者之书_奖励_一键领取_2": {
         "recognition": "OCR",
@@ -503,7 +574,9 @@
         "pre_delay": 150,
         "post_delay": 150,
         "timeout": 2000,
-        "on_error": ["stopapp"]
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "探索书_暂无可领取奖励_2": {
         "recognition": "OCR",
@@ -516,62 +589,8 @@
         ],
         "action": "Click",
         "timeout": 2000,
-        "next": ["探求者之书_任务_本周_切换_2"]
-    },
-    "DailyTask": {
         "next": [
-            "ClickTask",
-            "[JumpBack]ReturnMain"
-        ]
-    },
-    "ClickTask": {
-        "recognition": "OCR",
-        "expected": "任务",
-        "roi": [
-            36,
-            640,
-            594,
-            55
-        ],
-        "action": "Click",
-        "next": [
-            "TaskAllGain",
-            "ClickTask"
-        ]
-    },
-    "TaskAllGain": {
-        "recognition": "OCR",
-        "expected": [
-            "一键",
-            "领取"
-        ],
-        "roi": [
-            885,
-            12,
-            169,
-            53
-        ],
-        "action": "Click",
-        "next": [
-            "TaskNoGain",
-            "TaskAllGain",
-            "[JumpBack]点击空白处关闭"
-        ]
-    },
-    "TaskNoGain": {
-        "recognition": "OCR",
-        "expected": [
-            "暂无",
-            "可领取"
-        ],
-        "roi": [
-            525,
-            335,
-            228,
-            44
-        ],
-        "next": [
-            "探索活动领取-3.10版本"
+            "探求者之书_任务_本周_切换_2"
         ]
     }
 }

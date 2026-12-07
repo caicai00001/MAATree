@@ -5,39 +5,38 @@
             "返回主页检测"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "确认是否在主页_捐赠": {
         "recognition": "TemplateMatch",
-        "template": "Common/主页出击.png",
-        "roi" : [847,299,415,346],
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi" : [1201,30,65,58],
         "pre_delay": 10,
         "post_delay": 10,
         "next": [
-            "点击行会",
-            "停止"
+            "[JumpBack]点主页菜单",
+            "点击行会"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "点击行会": {
         "recognition": "OCR",
-        "expected": "工会",
+        "expected": "行会",
         "roi": [
-            36,
-            640,
-            594,
-            55
+            1070,
+            284,
+            80,
+            48
         ],
         "action": "Click",
         "pre_delay": 100,
         "post_delay": 800,
         "next": [
-            "等待进入行会",
-            "点击行会"
+            "等待进入行会"
         ],
-        "timeout": 3000,
-        "on_error": ["stopapp"]
+        "timeout": 5000,
+        "on_error": ["ReturnMain"]
     },
     "等待进入行会": {
         "recognition": "TemplateMatch",
@@ -72,7 +71,7 @@
             "[JumpBack]点击空白处关闭"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "判断是否需捐赠_行会页面内": {
         "recognition": "TemplateMatch",
@@ -95,7 +94,7 @@
             "点击捐赠_捐赠页面"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "点击捐赠_捐赠页面": {
         "recognition": "OCR",
@@ -109,7 +108,7 @@
         "action": "Click",
         "next": ["点两次加_1"],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "点两次加_1": {
         "recognition": "OCR",
@@ -131,7 +130,7 @@
         "post_delay": 100,
         "next": ["点两次加_2"],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "点两次加_2": {
         "recognition": "OCR",
@@ -153,7 +152,7 @@
         "post_delay": 100,
         "next": ["点两次加_3"],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "点两次加_3": {
         "recognition": "OCR",
@@ -175,7 +174,7 @@
         "post_delay": 100,
         "next": ["点击确定_捐赠"],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     },
     "点击确定_捐赠": {
         "recognition": "OCR",
@@ -193,6 +192,6 @@
             "[JumpBack]点击空白处关闭"
         ],
         "timeout": 3000,
-        "on_error": ["stopapp"]
+        "on_error": ["ReturnMain"]
     }
 }

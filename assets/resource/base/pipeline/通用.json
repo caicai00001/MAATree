@@ -1,0 +1,1529 @@
+{
+    "EnterDungeonMain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1145,
+                    100,
+                    80,
+                    45
+                ],
+                "expected": "出击"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "EnterActMain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1112,
+                    168,
+                    161,
+                    58
+                ],
+                "expected": "活动"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "Sweep": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    919,
+                    630,
+                    61,
+                    34
+                ],
+                "template": "Common/扫荡按钮__919_630_61_34__869_580_161_134.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "SweepCount",
+            "Sweep"
+        ]
+    },
+    "SweepCount": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    548,
+                    140,
+                    189,
+                    38
+                ],
+                "expected": [
+                    "扫荡",
+                    "次数"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "SweepCountMax"
+        ]
+    },
+    "SweepCountMax": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    787,
+                    327,
+                    52,
+                    27
+                ],
+                "expected": [
+                    "MAX",
+                    "M"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "SweepConfirm"
+        ]
+    },
+    "SweepConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    610,
+                    465,
+                    56,
+                    35
+                ],
+                "expected": "确定"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "SweepFinish",
+            "[JumpBack]Sweeping"
+        ]
+    },
+    "Sweeping": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    584,
+                    19,
+                    112,
+                    35
+                ],
+                "expected": "扫荡结果"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500
+    },
+    "SweepFinish": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    867,
+                    658,
+                    60,
+                    35
+                ],
+                "expected": "确认"
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "AddBPButton": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1223,
+                    33,
+                    31,
+                    29
+                ],
+                "template": "Common/加bp按钮__1223_33_31_29__1173_0_107_112.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "CheckBPON",
+            "CheckBPOFF"
+        ]
+    },
+    "CheckBPON": {
+        "recognition": "OCR",
+        "expected": "^([4-9]\\d{2})$",
+        "roi": [
+            499,
+            405,
+            66,
+            38
+        ],
+        "next": [
+            "AddBPClose"
+        ]
+    },
+    "CheckBPOFF": {
+        "recognition": "OCR",
+        "expected": "^([0-9]|[1-9]\\d|[1-3]\\d{2})$",
+        "roi": [
+            499,
+            405,
+            66,
+            38
+        ],
+        "next": [
+            "SmallBP",
+            "BigBP"
+        ]
+    },
+    "CheckAddBPON": {
+        "recognition": "OCR",
+        "expected": "^([4-9]\\d{2})$",
+        "roi": [
+            612,
+            401,
+            69,
+            43
+        ],
+        "next": [
+            "AddBPConfirm"
+        ]
+    },
+    "CheckAddBPOFF": {
+        "recognition": "OCR",
+        "expected": "^([0-9]|[1-9]\\d|[1-3]\\d{2})$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "next": [
+            "AddBPConfirm"
+        ]
+    },
+    "AddBPClose": {
+        "recognition": "TemplateMatch",
+        "template": "Common/BP界面关闭按钮__1181_81_31_32__1131_31_131_132.png",
+        "roi": [
+            1181,
+            81,
+            31,
+            32
+        ],
+        "action": "Click"
+    },
+    "AddBPClose1": {
+        "recognition": "TemplateMatch",
+        "template": "Common/BP界面关闭按钮__1181_81_31_32__1131_31_131_132.png",
+        "roi": [
+            1181,
+            81,
+            31,
+            32
+        ],
+        "action": "Click"
+    },
+    "AddBPConfirm": {
+        "recognition": "TemplateMatch",
+        "template": "Common/BP使用按钮__775_407_58_34__725_357_158_134.png",
+        "roi": [
+            775,
+            407,
+            58,
+            34
+        ],
+        "action": "Click"
+    },
+    "SmallBP": {
+        "recognition": "TemplateMatch",
+        "template": "Common/小BP药__659_272_85_52__609_222_185_152.png",
+        "roi": [
+            522,
+            232,
+            232,
+            124
+        ],
+        "action": "Click",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_0",
+            "SmallBP_100",
+            "SmallBP_200",
+            "SmallBP_300",
+            "SmallBP_400",
+            "SmallBP_500",
+            "SmallBP_600",
+            "SmallBP_700",
+            "SmallBP_800",
+            "SmallBP_900"
+        ]
+    },
+    "SmallBP_0": {
+        "recognition": "OCR",
+        "expected": "^([0-9]|[1-9]\\d)$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_0_1",
+            "SmallBP_100"
+        ]
+    },
+    "SmallBP_0_1": {
+        "recognition": "OCR",
+        "expected": "^([0-9]|[1-9]\\d)$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_100",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_100": {
+        "recognition": "OCR",
+        "expected": "^1\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_100_1",
+            "SmallBP_200"
+        ]
+    },
+    "SmallBP_100_1": {
+        "recognition": "OCR",
+        "expected": "^1\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_200",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_200": {
+        "recognition": "OCR",
+        "expected": "^2\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_200_1",
+            "SmallBP_300"
+        ]
+    },
+    "SmallBP_200_1": {
+        "recognition": "OCR",
+        "expected": "^2\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_300",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_300": {
+        "recognition": "OCR",
+        "expected": "^3\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_300_1",
+            "SmallBP_400"
+        ]
+    },
+    "SmallBP_300_1": {
+        "recognition": "OCR",
+        "expected": "^3\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_400",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_400": {
+        "recognition": "OCR",
+        "expected": "^4\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_400_1",
+            "SmallBP_500"
+        ]
+    },
+    "SmallBP_400_1": {
+        "recognition": "OCR",
+        "expected": "^4\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_500",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_500": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_500_1",
+            "SmallBP_600"
+        ]
+    },
+    "SmallBP_500_1": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_600",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_600": {
+        "recognition": "OCR",
+        "expected": "^6\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_600_1",
+            "SmallBP_700"
+        ]
+    },
+    "SmallBP_600_1": {
+        "recognition": "OCR",
+        "expected": "^6\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_700",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_700": {
+        "recognition": "OCR",
+        "expected": "^7\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_700_1",
+            "SmallBP_800"
+        ]
+    },
+    "SmallBP_700_1": {
+        "recognition": "OCR",
+        "expected": "^7\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_800",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_800": {
+        "recognition": "OCR",
+        "expected": "^8\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_800_1",
+            "SmallBP_900"
+        ]
+    },
+    "SmallBP_800_1": {
+        "recognition": "OCR",
+        "expected": "^8\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "SmallBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_900",
+            "CheckAddBPOFF"
+        ]
+    },
+    "SmallBP_900": {
+        "recognition": "OCR",
+        "expected": "^9\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "next": [
+            "CheckAddBPON"
+        ]
+    },
+    "BigBP": {
+        "recognition": "TemplateMatch",
+        "template": "Common/大BP药__536_271_84_52__486_221_184_152.png",
+        "roi": [
+            522,
+            232,
+            232,
+            124
+        ],
+        "action": "Click",
+        "next": [
+            "BigBP_0",
+            "BigBP_100",
+            "BigBP_200",
+            "BigBP_300",
+            "BigBP_400",
+            "BigBP_500",
+            "BigBP_600",
+            "BigBP_700",
+            "BigBP_800",
+            "BigBP_900"
+        ]
+    },
+    "BigBP_0": {
+        "recognition": "OCR",
+        "expected": "^([0-9]|[1-9]\\d)$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_100",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_100": {
+        "recognition": "OCR",
+        "expected": "^1\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_200",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_200": {
+        "recognition": "OCR",
+        "expected": "^2\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_300",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_300": {
+        "recognition": "OCR",
+        "expected": "^3\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_400",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_400": {
+        "recognition": "OCR",
+        "expected": "^4\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_500",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_500": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_600",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_600": {
+        "recognition": "OCR",
+        "expected": "^6\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_700",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_700": {
+        "recognition": "OCR",
+        "expected": "^7\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_800",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_800": {
+        "recognition": "OCR",
+        "expected": "^8\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "action": "Click",
+        "target": "BigBP",
+        "next": [
+            "CheckAddBPON",
+            "SmallBP_900",
+            "CheckAddBPOFF"
+        ]
+    },
+    "BigBP_900": {
+        "recognition": "OCR",
+        "expected": "^9\\d{2}$",
+        "roi": [
+            605,
+            399,
+            85,
+            48
+        ],
+        "next": [
+            "CheckAddBPON"
+        ]
+    },
+    "AddAPMain": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    586,
+                    51,
+                    107,
+                    40
+                ],
+                "expected": [
+                    "回复",
+                    "AP"
+                ]
+            }
+        },
+        "next": [
+            "AddAPClick"
+        ]
+    },
+    "AddAPClick": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    761,
+                    403,
+                    79,
+                    42
+                ],
+                "expected": [
+                    "使用"
+                ]
+            }
+        },
+        "action": "Click"
+    },
+    "检测补体0": {
+        "recognition": "TemplateMatch",
+        "template": "Common/补体力按钮.png",
+        "roi": [
+            1219,
+            23,
+            46,
+            49
+        ],
+        "next": [
+            "zx进入补体页面",
+            "检测补体0"
+        ],
+        "action": "Click",
+        "timeout": 3000,
+        "on_error": [
+            "停止_扫荡主线"
+        ]
+    },
+    "zx进入补体页面": {
+        "recognition": "OCR",
+        "expected": "道具回复",
+        "roi": [
+            563,
+            581,
+            153,
+            39
+        ],
+        "next": [
+            "检测体力是否为两位数_否",
+            "检测体力是否为两位数_是"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "检测体力是否为两位数_是": {
+        "recognition": "OCR",
+        "expected": "^([1-9]|[1-9]\\\\d|[1-4]\\\\d{2})$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "inverse": true,
+        "next": [
+            "小红瓶",
+            "大红瓶"
+        ],
+        "post_wait_freezes": 150,
+        "post_delay": 200,
+        "timeout": 3000,
+        "on_error": [
+            "停止_扫荡主线"
+        ]
+    },
+    "检测体力是否为两位数_否": {
+        "recognition": "OCR",
+        "expected": "^[5-9]\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "post_wait_freezes": 150,
+        "next": [
+            "检测补体1(使用)",
+            "检测补体2(超出)",
+            "小红瓶",
+            "大红瓶"
+        ],
+        "pre_delay": 10,
+        "post_delay": 10,
+        "timeout": 3000,
+        "on_error": [
+            "停止_扫荡主线"
+        ]
+    },
+    "大红瓶": {
+        "recognition": "TemplateMatch",
+        "template": "Common/大红瓶.png",
+        "roi": [
+            513,
+            235,
+            172,
+            92
+        ],
+        "next": [
+            "补体2"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "停止"
+        ]
+    },
+    "小红瓶": {
+        "recognition": "TemplateMatch",
+        "template": "Common/小红瓶.png",
+        "roi": [
+            600,
+            235,
+            151,
+            92
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "next": [
+            "小红瓶补体1"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "停止"
+        ]
+    },
+    "补体2": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            584,
+            262,
+            36,
+            63
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "补体3"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "补体3": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            584,
+            262,
+            36,
+            63
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "补体4"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "补体4": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            584,
+            262,
+            36,
+            63
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "补体5"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "补体5": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            584,
+            262,
+            36,
+            63
+        ],
+        "action": "Click",
+        "timeout": 800,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 300,
+        "next": [
+            "检测补体1(使用)"
+        ],
+        "on_error": [
+            "检测补体(未达)"
+        ]
+    },
+    "小红瓶补体1": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "小红瓶补体2"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体2": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "小红瓶补体3"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体3": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "小红瓶补体4"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体4": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "小红瓶补体5"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体5": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "小红瓶补体6"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体6": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "小红瓶补体7"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体7": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 100,
+        "next": [
+            "小红瓶补体8"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体8": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 500,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 300,
+        "next": [
+            "小红瓶补体9"
+        ],
+        "on_error": [
+            "检测补体1(使用)"
+        ]
+    },
+    "小红瓶补体9": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "target": [
+            656,
+            263,
+            31,
+            62
+        ],
+        "action": "Click",
+        "timeout": 800,
+        "inverse": true,
+        "pre_delay": 100,
+        "post_delay": 300,
+        "next": [
+            "检测补体1(使用)"
+        ],
+        "on_error": [
+            "检测补体(未达)"
+        ]
+    },
+    "检测补体(未达)": {
+        "next": [
+            "补体力后的点击"
+        ],
+        "action": "Click",
+        "target": [
+            781,
+            408,
+            40,
+            28
+        ],
+        "post_delay": 200,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "检测补体1(使用)": {
+        "recognition": "OCR",
+        "expected": "^5\\d{2}$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "next": [
+            "补体力后的点击"
+        ],
+        "action": "Click",
+        "target": [
+            781,
+            408,
+            40,
+            28
+        ],
+        "post_delay": 200,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "检测补体2(超出)": {
+        "recognition": "OCR",
+        "expected": "^([6-9]\\d{2})$",
+        "roi": [
+            606,
+            395,
+            81,
+            58
+        ],
+        "next": [
+            "zx一键扫荡"
+        ],
+        "action": "Click",
+        "target": [
+            1187,
+            111,
+            19,
+            14
+        ],
+        "post_delay": 500,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "补体力后的点击": {
+        "recognition": "TemplateMatch",
+        "template": "Common/补体力点击.png",
+        "roi": [
+            617,
+            303,
+            60,
+            47
+        ],
+        "post_delay": 700,
+        "action": "Click",
+        "next": [
+            "zx一键扫荡"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "zx一键扫荡": {
+        "recognition": "OCR",
+        "expected": "扫荡",
+        "roi": [
+            1132,
+            615,
+            131,
+            68
+        ],
+        "next": [
+            "检测是否为全部完成",
+            "zx扫荡"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "检测是否为全部完成": {
+        "recognition": "ColorMatch",
+        "upper": [
+            133,
+            133,
+            133
+        ],
+        "lower": [
+            129,
+            129,
+            129
+        ],
+        "roi": [
+            1057,
+            584,
+            29,
+            29
+        ],
+        "next": [
+            "zx叉"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "zx扫荡": {
+        "recognition": "OCR",
+        "expected": "扫荡",
+        "roi": [
+            963,
+            564,
+            102,
+            72
+        ],
+        "next": [
+            "zx扫荡完成"
+        ],
+        "action": "Click",
+        "timeout": 25000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "zx叉": {
+        "recognition": "TemplateMatch",
+        "template": "StartUp/X.png",
+        "next": [
+            "zx识别结束",
+            "zx下一章"
+        ],
+        "action": "Click",
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "zx扫荡完成": {
+        "recognition": "OCR",
+        "expected": "确",
+        "roi": [
+            817,
+            637,
+            153,
+            76
+        ],
+        "next": [
+            "zx识别结束",
+            "zx下一章"
+        ],
+        "post_delay": 500,
+        "pre_delay": 800,
+        "action": "Click",
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "zx识别结束": {
+        "recognition": "OCR",
+        "expected": "第十章",
+        "roi": [
+            555,
+            618,
+            168,
+            62
+        ],
+        "next": [
+            "停止"
+        ],
+        "timeout": 3000
+    },
+    "zx下一章": {
+        "recognition": "TemplateMatch",
+        "template": "Story/主线下一章.png",
+        "next": [
+            "检测补体0"
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "停止_扫荡主线": {
+        "action": "DoNothing",
+        "focus": true,
+        "focus_tip_color": "Blue",
+        "focus_tip": "未找到体力药"
+    }
+}

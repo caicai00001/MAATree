@@ -1,0 +1,88 @@
+{
+    "DailyTask": {
+        "next": [
+            "每日任务_主页确认",
+            "[JumpBack]ReturnMain"
+        ]
+    },
+    "每日任务_主页确认": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "next": [
+            "[JumpBack]点主页菜单",
+            "ClickTask"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "ClickTask": {
+        "recognition": "OCR",
+        "expected": "任务",
+        "roi": [
+            1065,
+            115,
+            100,
+            55
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "TaskAllGain",
+            "ClickTask"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "TaskAllGain": {
+        "recognition": "OCR",
+        "expected": [
+            "一键",
+            "领取"
+        ],
+        "roi": [
+            885,
+            25,
+            175,
+            65
+        ],
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "TaskNoGain",
+            "TaskAllGain",
+            "[JumpBack]点击空白处关闭"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "TaskNoGain": {
+        "recognition": "OCR",
+        "expected": [
+            "暂无",
+            "可领取",
+            "已领取"
+        ],
+        "roi": [
+            450,
+            315,
+            380,
+            80
+        ],
+        "next": [
+            "ReturnMain"
+        ],
+        "timeout": 3000
+    }
+}

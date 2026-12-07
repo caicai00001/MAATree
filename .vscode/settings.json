@@ -18,6 +18,12 @@
         },
         {
             "fileMatch": [
+                "/assets/interface/tasks/*.json"
+            ],
+            "url": "/deps/tools/interface_import.schema.json"
+        },
+        {
+            "fileMatch": [
                 "/install/config/maa_pi_config.json"
             ],
             "url": "/deps/tools/interface_config.schema.json"

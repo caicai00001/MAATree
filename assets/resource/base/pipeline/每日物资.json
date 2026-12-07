@@ -1,13 +1,10 @@
 {
     "每日物资领取-3.10版本": {
         "next": [
-          "EnterActMain",
-          "[JumpBack]ReturnMain"
+            "EnterActMain",
+            "[JumpBack]ReturnMain"
         ],
-        "timeout": 3000,
-        "on_error": [
-          "stopapp"
-        ]
+        "timeout": 3000
     },
     "领取物质": {
         "recognition": "TemplateMatch",
@@ -18,10 +15,10 @@
             "领取物质"
         ],
         "roi": [
-          5,
-          85,
-          235,
-          253
+            5,
+            85,
+            235,
+            253
         ],
         "threshold": 0.8,
         "action": "Click",
@@ -29,138 +26,132 @@
         "post_delay": 300,
         "timeout": 3000,
         "on_error": [
-          "stopapp"
+            "ReturnMain"
         ]
     },
-    "wz向上滑动": {
-        "action": "Swipe",
-        "begin": [
-          161,
-          650,
-          1,
-          1
-        ],
-        "end": [
-          161,
-          150,
-          1,
-          1
-        ],
-        "duration": 1000
-    },
     "点击活动_限时": {
-      "recognition": "TemplateMatch",
-      "template": "Activity/活动_限时__12_281_43_31__0_231_105_131.png",
-      "roi": [
-        3,
-        95,
-        70,
-        333
-      ],
-      "next": [
-        "点击每日物资",
-        "点击活动_限时"
-      ],
-      "threshold": 0.95,
-      "action": "Click",
-      "pre_delay": 150,
-      "post_delay": 150,
-      "timeout": 3000,
-      "on_error": [
-        "stopapp"
-      ]
+        "recognition": "TemplateMatch",
+        "template": "Activity/活动_限时__12_281_43_31__0_231_105_131.png",
+        "roi": [
+            3,
+            95,
+            70,
+            333
+        ],
+        "next": [
+            "点击每日物资",
+            "点击活动_限时"
+        ],
+        "threshold": 0.95,
+        "action": "Click",
+        "pre_delay": 150,
+        "post_delay": 150,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
-    "点击每日物资":{
-      "recognition": "OCR",
-      "expected" : "每日物资",
-      "roi": [
-        107,
-        75,
-        187,
-        579
-      ],
-      "next": [
-        "点击每日物资确认",
-        "点击每日物资"
-      ],
-      "threshold": 0.95,
-      "action": "Click",
-      "pre_delay": 150,
-      "post_delay": 150,
-      "timeout": 3000,
-      "on_error": [
-        "stopapp"
-      ]
+    "点击每日物资": {
+        "recognition": "OCR",
+        "expected": "每日物资",
+        "roi": [
+            107,
+            75,
+            187,
+            579
+        ],
+        "next": [
+            "点击每日物资确认",
+            "点击每日物资"
+        ],
+        "threshold": 0.95,
+        "action": "Click",
+        "pre_delay": 150,
+        "post_delay": 150,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "点击每日物资确认": {
-      "recognition": "OCR",
-      "expected": "每日",
-      "roi": [
-        489,
-        315,
-        605,
-        55
-      ],
-      "next": [
-        "12点每日物资待领取",
-        "18点每日物资待领取",
-        "ReturnMainButton"
-      ],
-      "threshold": 0.95,
-      "action": "Click",
-      "pre_delay": 150,
-      "post_delay": 150,
-      "timeout": 3000,
-      "on_error": [
-        "stopapp"
-      ]
+        "recognition": "OCR",
+        "expected": "每日",
+        "roi": [
+            489,
+            315,
+            605,
+            55
+        ],
+        "next": [
+            "12点每日物资待领取",
+            "18点每日物资待领取",
+            "ReturnMainButton"
+        ],
+        "threshold": 0.95,
+        "action": "Click",
+        "pre_delay": 150,
+        "post_delay": 150,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
-    "12点每日物资待领取":{
-      "recognition": "TemplateMatch",
-      "template": "Activity/每日待领取.png",
-      "roi" : [518,527,164,85],
-      "next": [
-          "12点每日物资待领取",
-          "18点每日物资待领取",
-          "ReturnMainButton",
-          "[JumpBack]wz点击空白处"
-      ],
-      "threshold": 0.9,
-      "action": "Click",
-      "pre_delay": 150,
-      "post_delay": 150,
-      "timeout": 3000,
-      "on_error": [
-        "stopapp"
-      ]
+    "12点每日物资待领取": {
+        "recognition": "TemplateMatch",
+        "template": "Activity/每日待领取.png",
+        "roi": [
+            518,
+            527,
+            164,
+            85
+        ],
+        "next": [
+            "12点每日物资待领取",
+            "18点每日物资待领取",
+            "ReturnMainButton",
+            "[JumpBack]wz点击空白处"
+        ],
+        "threshold": 0.9,
+        "action": "Click",
+        "pre_delay": 150,
+        "post_delay": 150,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "18点每日物资待领取": {
-      "recognition": "TemplateMatch",
-      "template": "Activity/每日待领取.png",
-      "roi" : [907,532,160,67],
-      "next": [
-          "18点每日物资待领取",
-          "ReturnMainButton",
-          "[JumpBack]wz点击空白处"
-      ],
-      "threshold": 0.9,
-      "action": "Click",
-      "pre_delay": 150,
-      "post_delay": 150,
-      "timeout": 3000,
-      "on_error": [
-        "stopapp"
-      ]
+        "recognition": "TemplateMatch",
+        "template": "Activity/每日待领取.png",
+        "roi": [
+            907,
+            532,
+            160,
+            67
+        ],
+        "next": [
+            "18点每日物资待领取",
+            "ReturnMainButton",
+            "[JumpBack]wz点击空白处"
+        ],
+        "threshold": 0.9,
+        "action": "Click",
+        "pre_delay": 150,
+        "post_delay": 150,
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "wz点击空白处": {
-      "recognition": "OCR",
-      "expected": "空白",
-      "action": "Click",
-      "roi": [
-        550,
-        603,
-        164,
-        71
-      ]
+        "recognition": "OCR",
+        "expected": "空白",
+        "action": "Click",
+        "roi": [
+            550,
+            603,
+            164,
+            71
+        ]
     }
 }
