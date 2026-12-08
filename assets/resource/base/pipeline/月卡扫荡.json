@@ -49,8 +49,8 @@
         "target_method": "UniformInset",
         "post_delay": 2000,
         "next": [
-            "点击一键扫荡",
             "检查今日次数",
+            "点击一键扫荡",
             "点击特许月卡"
         ],
         "timeout": 15000,
@@ -83,10 +83,10 @@
         "on_error": ["检查今日次数"]
     },
     "检查今日次数": {
-        "recognition": "TemplateMatch",
-        "template": "MonthlyCard/今日次数用完.png",
-        "roi": [200, 540, 400, 100],
-        "threshold": 0.7,
+        "recognition": "OCR",
+        "expected": "(\\d+)\\s*关",
+        "condition": "$1 == 0",
+        "roi": [230, 545, 360, 75],
         "next": [
             "扫荡完成返回主页"
         ],
