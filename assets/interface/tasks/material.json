@@ -245,16 +245,16 @@
                     "name": "500",
                     "pipeline_override": {
                         "CheckBPON": {
-                            "expected": "^([5-9]\\d{2})$"
+                            "condition": "$1 >= 500"
                         },
                         "CheckBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-4]\\d{2})$"
+                            "condition": "$1 < 500"
                         },
                         "CheckAddBPON": {
-                            "expected": "^([5-9]\\d{2})$"
+                            "condition": "$1 >= 500"
                         },
                         "CheckAddBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-4]\\d{2})$"
+                            "condition": "$1 < 500"
                         }
                     }
                 },
@@ -262,16 +262,16 @@
                     "name": "600",
                     "pipeline_override": {
                         "CheckBPON": {
-                            "expected": "^([6-9]\\d{2})$"
+                            "condition": "$1 >= 600"
                         },
                         "CheckBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-5]\\d{2})$"
+                            "condition": "$1 < 600"
                         },
                         "CheckAddBPON": {
-                            "expected": "^([6-9]\\d{2})$"
+                            "condition": "$1 >= 600"
                         },
                         "CheckAddBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-5]\\d{2})$"
+                            "condition": "$1 < 600"
                         }
                     }
                 },
@@ -279,16 +279,16 @@
                     "name": "700",
                     "pipeline_override": {
                         "CheckBPON": {
-                            "expected": "^([7-9]\\d{2})$"
+                            "condition": "$1 >= 700"
                         },
                         "CheckBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-6]\\d{2})$"
+                            "condition": "$1 < 700"
                         },
                         "CheckAddBPON": {
-                            "expected": "^([7-9]\\d{2})$"
+                            "condition": "$1 >= 700"
                         },
                         "CheckAddBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-6]\\d{2})$"
+                            "condition": "$1 < 700"
                         }
                     }
                 },
@@ -296,16 +296,16 @@
                     "name": "800",
                     "pipeline_override": {
                         "CheckBPON": {
-                            "expected": "^([8-9]\\d{2})$"
+                            "condition": "$1 >= 800"
                         },
                         "CheckBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-7]\\d{2})$"
+                            "condition": "$1 < 800"
                         },
                         "CheckAddBPON": {
-                            "expected": "^([8-9]\\d{2})$"
+                            "condition": "$1 >= 800"
                         },
                         "CheckAddBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-7]\\d{2})$"
+                            "condition": "$1 < 800"
                         }
                     }
                 },
@@ -313,16 +313,16 @@
                     "name": "900",
                     "pipeline_override": {
                         "CheckBPON": {
-                            "expected": "^(9\\d{2})$"
+                            "condition": "$1 >= 900"
                         },
                         "CheckBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-8]\\d{2})$"
+                            "condition": "$1 < 900"
                         },
                         "CheckAddBPON": {
-                            "expected": "^(9\\d{2})$"
+                            "condition": "$1 >= 900"
                         },
                         "CheckAddBPOFF": {
-                            "expected": "^([0-9]|[1-9]\\d|[1-8]\\d{2})$"
+                            "condition": "$1 < 900"
                         }
                     }
                 }

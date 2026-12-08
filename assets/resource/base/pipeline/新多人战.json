@@ -86,12 +86,7 @@
         "recognition": "TemplateMatch",
         "template": "Common/off.png",
         "action": "Click",
-        "target_offset": [
-            15,
-            8,
-            -30,
-            -16
-        ],
+        "target_method": "UniformInset",
         "roi": [
             147,
             94,
@@ -121,12 +116,7 @@
         "template": "Common/off.png",
         "threshold": 0.7,
         "action": "Click",
-        "target_offset": [
-            15,
-            8,
-            -30,
-            -16
-        ],
+        "target_method": "UniformInset",
         "roi": [
             160,
             140,
@@ -154,12 +144,7 @@
         "template": "Common/off.png",
         "threshold": 0.7,
         "action": "Click",
-        "target_offset": [
-            15,
-            8,
-            -30,
-            -16
-        ],
+        "target_method": "UniformInset",
         "roi": [
             160,
             183,
@@ -187,12 +172,7 @@
         "template": "Common/off.png",
         "threshold": 0.7,
         "action": "Click",
-        "target_offset": [
-            15,
-            8,
-            -30,
-            -16
-        ],
+        "target_method": "UniformInset",
         "roi": [
             160,
             484,
@@ -219,12 +199,7 @@
         "template": "Common/off.png",
         "threshold": 0.7,
         "action": "Click",
-        "target_offset": [
-            15,
-            8,
-            -30,
-            -16
-        ],
+        "target_method": "UniformInset",
         "roi": [
             160,
             527,
@@ -297,12 +272,7 @@
         "template": "Common/off.png",
         "threshold": 0.7,
         "action": "Click",
-        "target_offset": [
-            15,
-            8,
-            -30,
-            -16
-        ],
+        "target_method": "UniformInset",
         "roi": [
             160,
             570,
@@ -359,24 +329,8 @@
     "删除前连战次数1": {
         "action": "ClickKey",
         "key": 67,
-        "post_delay": 50,
-        "pre_delay": 10,
-        "next": [
-            "删除前连战次数2"
-        ]
-    },
-    "删除前连战次数2": {
-        "action": "Key",
-        "key": 67,
-        "post_delay": 50,
-        "pre_delay": 10,
-        "next": [
-            "删除前连战次数3"
-        ]
-    },
-    "删除前连战次数3": {
-        "action": "Key",
-        "key": 67,
+        "repeat": 3,
+        "repeat_delay": 50,
         "post_delay": 50,
         "pre_delay": 10,
         "next": [
@@ -386,6 +340,27 @@
     "输入连战次数": {
         "action": "InputText",
         "input_text": "300",
+        "post_delay": 300,
+        "next": [
+            "关闭连战次数输入",
+            "点击一次"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "关闭连战次数输入": {
+        "recognition": "OCR",
+        "expected": "确定",
+        "roi": [
+            1150,
+            625,
+            125,
+            80
+        ],
+        "action": "Click",
+        "post_delay": 400,
         "next": [
             "点击一次"
         ],
@@ -1187,8 +1162,27 @@
             "搜索中",
             "xdr识别进入房间",
             "xdr识别进入房间1",
-            "返回主页检测",
+            "点击自动战斗",
+            "多人战_回主页重开",
             "[JumpBack]xdr战斗确认"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "多人战_回主页重开": {
+        "recognition": "TemplateMatch",
+        "template": "Common/返回主界面按钮__118_25_37_30__68_0_137_105.png",
+        "roi": [
+            118,
+            25,
+            37,
+            30
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "开始多人战-9.25新版"
         ],
         "on_error": [
             "ReturnMain"

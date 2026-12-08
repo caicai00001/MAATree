@@ -2566,8 +2566,36 @@
                             "input_text": "300"
                         }
                     }
+                },
+                {
+                    "name": "自定义次数",
+                    "option": [
+                        "自定义连战次数输入"
+                    ],
+                    "pipeline_override": {}
                 }
             ]
+        },
+        "自定义连战次数输入": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "count",
+                    "label": "连战次数 (1-300)",
+                    "default": "10",
+                    "verify": "^(300|[1-2]\\d{2}|[1-9]\\d?)$",
+                    "pattern_msg": "请输入 1 到 300 之间的整数"
+                }
+            ],
+            "pipeline_override": {
+                "输入连战次数": {
+                    "input_text": "{count}"
+                },
+                "识别是否到达限定次数": {
+                    "expected": "{count}",
+                    "enabled": true
+                }
+            }
         },
         "是否创建房间": {
             "cases": [

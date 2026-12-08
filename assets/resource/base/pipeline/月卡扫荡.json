@@ -46,8 +46,8 @@
         "roi": [10, 195, 200, 85],
         "threshold": 0.7,
         "action": "Click",
-        "target_offset": [15, 10, -30, -20],
-        "post_delay": 1500,
+        "target_method": "UniformInset",
+        "post_delay": 2000,
         "next": [
             "点击一键扫荡",
             "检查今日次数",
@@ -62,6 +62,7 @@
         "roi": [950, 540, 240, 100],
         "threshold": 0.9,
         "action": "Click",
+        "target_method": "UniformInset",
         "post_delay": 2000,
         "next": [
             "等待扫荡确认"

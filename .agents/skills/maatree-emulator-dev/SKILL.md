@@ -24,7 +24,8 @@ description: >-
 
 1. **严禁直接裁剪原生 adb 1080p 截图**：MaaFW 工作分辨率为 **1280×720**，而 MuMu 渲染分辨率为 **1920×1080**（1.5 倍）。所有模板裁剪与 `roi` 测量必须在 `tools/screencap.py` 生成的 720p 图上进行。
 2. **Windows 中文路径写图**：`cv2.imwrite` 在含中文路径下会静默失败，统一改用 `cv2.imencode('.png', img)` + `Path.write_bytes(...)`。
-3. **小尺寸开关 / 胶囊按钮点击偏移**：如 `Common/on.png` / `Common/off.png`（55×28），随机点击落在边缘容易失效，务必加 `"target_offset": [15, 8, -30, -16]` 锁定中心热区。
+3. **小尺寸开关 / 胶囊按钮防边缘误点（MaaFW 6.0+）**：对 `Common/on.png` / `Common/off.png`（55×28）、标签页、小按钮等统一使用 `"target_method": "UniformInset"`（自动避开上下左右各 1/4 边缘，在中心 50% 区域取点），无需再手算 `target_offset`。
+4. **OCR 数值比较（MaaFW 6.0+）**：优先用 `"expected": "^(\\d+)$"` 搭配 `"condition": "$1 >= 500"` / `"$1 < 500"`，替代手写区间正则。
 
 ## 3. 常见游戏机制与排障坑
 
