@@ -1,0 +1,213 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_NAME: MAATree
+  APPLICATION_ID: io.github.caicai00001.maatree
+  LAUNCHER_LABEL: 树批小助手
+  LAUNCHER_ICON: assets/logo.png
+  RESOURCE_ROOT: assets
+  MFA_REPOSITORY: MaaXYZ/MFAAvalonia
+  MFA_REF: main
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Android (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: android-arm64
+            abi: arm64-v8a
+            arch: arm64
+          - rid: android-x64
+            abi: x86_64
+            arch: x64
+
+    steps:
+      - name: Checkout MAATree
+        uses: actions/checkout@v5
+        with:
+          path: resource-source
+          submodules: recursive
+
+      - name: Checkout MFAAvalonia Android shell
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.MFA_REPOSITORY }}
+          ref: ${{ env.MFA_REF }}
+          path: mfa-source
+
+      - name: Setup workflow Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure OCR models
+        shell: bash
+        run: python3 resource-source/tools/configure.py
+
+      - name: Resolve APK metadata
+        id: metadata
+        shell: bash
+        run: |
+          short_sha="${GITHUB_SHA::7}"
+          echo "application_id=$APPLICATION_ID" >> "$GITHUB_OUTPUT"
+          echo "display_version=ci.${GITHUB_RUN_NUMBER}-${short_sha}" >> "$GITHUB_OUTPUT"
+          echo "output_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}.apk" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
+          launcher_icon=$(realpath -m "resource-source/$LAUNCHER_ICON")
+          resource_root=$(realpath resource-source)
+          case "$launcher_icon" in "$resource_root"/*) ;; *) echo "[ERR] launcher icon outside resource repository"; exit 1;; esac
+          test -f "$launcher_icon"
+          case "${launcher_icon,,}" in *.png) ;; *) echo "[ERR] launcher icon must be PNG"; exit 1;; esac
+          echo "launcher_label=$LAUNCHER_LABEL" >> "$GITHUB_OUTPUT"
+          echo "launcher_icon=$launcher_icon" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare Android resource payload
+        id: payload
+        shell: bash
+        env:
+          DISPLAY_VERSION: ${{ steps.metadata.outputs.display_version }}
+        run: |
+          source_root=$(realpath resource-source)
+          resource_root=$(realpath -m "resource-source/$RESOURCE_ROOT")
+          case "$resource_root/" in "$source_root/"*) ;; *) echo "[ERR] RESOURCE_ROOT must stay inside the repository"; exit 1;; esac
+          test -f "$resource_root/interface.json" || test -f "$resource_root/interface.jsonc"
+
+          payload_root="$RUNNER_TEMP/mfa-resource-${{ matrix.arch }}"
+          mkdir -p "$payload_root"
+          rsync -a --delete \
+            --exclude='.git/' --exclude='.github/' --exclude='.venv/' \
+            --exclude='node_modules/' --exclude='__pycache__/' \
+            --exclude='MaaCommonAssets/' --exclude='debug/' --exclude='config/' \
+            "$resource_root/" "$payload_root/"
+
+          jq --arg version "$DISPLAY_VERSION" \
+             --arg custom_title "${LAUNCHER_LABEL} ${DISPLAY_VERSION}" \
+             --arg url "https://github.com/caicai00001/MAATree" \
+             '. + {"version": $version, "custom_title": $custom_title, "url": $url}' \
+             "$resource_root/interface.json" > "$payload_root/interface.json"
+
+          echo "root=$payload_root" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK and build tools
+        shell: bash
+        run: |
+          sdkmanager \
+            "platforms;android-36" \
+            "build-tools;36.0.0"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+          config-file: mfa-source/NuGet.config
+
+      - name: Install .NET Android workload
+        run: dotnet workload install android --skip-manifest-update
+
+      - name: Restore MFAAvalonia Android dependencies
+        shell: bash
+        env:
+          NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+        working-directory: mfa-source
+        run: |
+          dotnet restore MFAAvalonia.Android/MFAAvalonia.Android.csproj \
+            -r "${{ matrix.rid }}" \
+            -p:AndroidSdkDirectory="$ANDROID_HOME"
+
+      - name: Build APK with MAATree resources
+        shell: bash
+        env:
+          NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+          PAYLOAD_ROOT: ${{ steps.payload.outputs.root }}
+          LAUNCHER_ICON: ${{ steps.metadata.outputs.launcher_icon }}
+          LAUNCHER_LABEL: ${{ steps.metadata.outputs.launcher_label }}
+          APPLICATION_ID: ${{ steps.metadata.outputs.application_id }}
+          DISPLAY_VERSION: ${{ steps.metadata.outputs.display_version }}
+        working-directory: mfa-source
+        run: |
+          dotnet publish MFAAvalonia.Android/MFAAvalonia.Android.csproj \
+            -c Release \
+            -f net10.0-android \
+            -r "${{ matrix.rid }}" \
+            --no-restore \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" \
+            -p:AndroidEmbedResourcePackage=true \
+            "-p:ApplicationId=$APPLICATION_ID" \
+            "-p:ApplicationVersion=$GITHUB_RUN_NUMBER" \
+            "-p:ApplicationDisplayVersion=$DISPLAY_VERSION" \
+            "-p:AndroidResourcePackageSource=$PAYLOAD_ROOT" \
+            "-p:AndroidLauncherLabel=$LAUNCHER_LABEL" \
+            "-p:AndroidLauncherIcon=$LAUNCHER_ICON"
+
+          grep -Rqs 'windowSplashScreenAnimatedIcon.*@drawable/Icon' MFAAvalonia.Android/Resources
+
+      - name: Verify and collect Android APK
+        id: apk
+        shell: bash
+        env:
+          OUTPUT_NAME: ${{ steps.metadata.outputs.output_name }}
+          APPLICATION_ID: ${{ steps.metadata.outputs.application_id }}
+        run: |
+          publish_dir="mfa-source/MFAAvalonia.Android/bin/Release/net10.0-android/${{ matrix.rid }}/publish"
+          apk_path=$(find "$publish_dir" -maxdepth 1 -type f -name '*-Signed.apk' -print -quit)
+          if [[ -z "$apk_path" ]]; then
+            echo "[ERR] Signed Android APK was not generated in $publish_dir"
+            exit 1
+          fi
+
+          apk_entries="$RUNNER_TEMP/mfa-resource-apk-${{ matrix.arch }}-entries.txt"
+          unzip -Z1 "$apk_path" > "$apk_entries"
+          grep -Fxq 'assets/MfaPackage/package.zip' "$apk_entries"
+          grep -Fxq 'assets/MfaDependencies/shizuku.apk' "$apk_entries"
+          grep -Fxq "lib/${{ matrix.abi }}/libMaaFramework.so" "$apk_entries"
+
+          apk_badging="$RUNNER_TEMP/resource-apk-${{ matrix.arch }}-badging.txt"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$apk_path" > "$apk_badging"
+          actual_application_id=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" "$apk_badging")
+          if [[ "$actual_application_id" != "$APPLICATION_ID" ]]; then
+            echo "[ERR] Unexpected application ID: $actual_application_id"
+            exit 1
+          fi
+
+          payload_archive="$RUNNER_TEMP/resource-payload-${{ matrix.arch }}.zip"
+          payload_entries="$RUNNER_TEMP/resource-payload-${{ matrix.arch }}-entries.txt"
+          unzip -p "$apk_path" assets/MfaPackage/package.zip > "$payload_archive"
+          unzip -Z1 "$payload_archive" > "$payload_entries"
+          grep -Eq '^interface\.jsonc?$' "$payload_entries"
+          grep -Fxq 'resource/base/model/ocr/det.onnx' "$payload_entries"
+
+          output_dir="$GITHUB_WORKSPACE/android-artifacts"
+          mkdir -p "$output_dir"
+          cp "$apk_path" "$output_dir/$OUTPUT_NAME"
+          (cd "$output_dir" && sha256sum "$OUTPUT_NAME" > "$OUTPUT_NAME.sha256")
+          echo "path=$output_dir" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.metadata.outputs.artifact_name }}
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+          retention-days: 7
