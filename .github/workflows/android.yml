@@ -2,6 +2,12 @@ name: Android APK
 
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -13,7 +19,7 @@ env:
   LAUNCHER_ICON: assets/logo.png
   RESOURCE_ROOT: assets
   MFA_REPOSITORY: MaaXYZ/MFAAvalonia
-  MFA_REF: main
+  MFA_REF: master
 
 concurrency:
   group: android-${{ github.ref }}
@@ -62,10 +68,17 @@ jobs:
         shell: bash
         run: |
           short_sha="${GITHUB_SHA::7}"
+          release_tag="${{ inputs.tag }}"
+          if [[ -n "$release_tag" ]]; then
+            echo "display_version=$release_tag" >> "$GITHUB_OUTPUT"
+            echo "output_name=${PROJECT_NAME}-${release_tag}-android-${{ matrix.arch }}.apk" >> "$GITHUB_OUTPUT"
+            echo "artifact_name=${PROJECT_NAME}-${release_tag}-android-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "display_version=ci.${GITHUB_RUN_NUMBER}-${short_sha}" >> "$GITHUB_OUTPUT"
+            echo "output_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}.apk" >> "$GITHUB_OUTPUT"
+            echo "artifact_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
+          fi
           echo "application_id=$APPLICATION_ID" >> "$GITHUB_OUTPUT"
-          echo "display_version=ci.${GITHUB_RUN_NUMBER}-${short_sha}" >> "$GITHUB_OUTPUT"
-          echo "output_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}.apk" >> "$GITHUB_OUTPUT"
-          echo "artifact_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
           launcher_icon=$(realpath -m "resource-source/$LAUNCHER_ICON")
           resource_root=$(realpath resource-source)
           case "$launcher_icon" in "$resource_root"/*) ;; *) echo "[ERR] launcher icon outside resource repository"; exit 1;; esac

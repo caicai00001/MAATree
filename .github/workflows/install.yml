@@ -110,6 +110,10 @@ jobs:
           rm -f "${ARCHIVE_FILE_PATH}"
           echo "Archive cleanup command executed for MFAAvalonia on Windows."
 
+      - name: Remove built-in runtime in MFA
+        shell: bash
+        run: rm -rf MFA/runtimes
+
       - name: Convert PNG to ICO
         if: matrix.arch == 'x86_64'
         shell: bash
@@ -174,6 +178,85 @@ jobs:
           name: MAATree-win-${{ matrix.arch }}
           path: "install"
 
+  windows_mxu:
+    needs: meta
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x86_64]
+      fail-fast: false
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Download MaaFramework
+        uses: robinraju/release-downloader@v1
+        with:
+          repository: MaaXYZ/MaaFramework
+          fileName: "MAA-win-${{ matrix.arch }}*"
+          tag: ${{ env.MAA_FRAMEWORK_VERSION }}
+          out-file-path: "deps"
+          extract: true
+
+      - name: Download MXU
+        id: download_mxu
+        uses: robinraju/release-downloader@v1
+        with:
+          repository: MaaXYZ/MXU
+          fileName: "MXU-win-${{ matrix.arch }}*"
+          latest: true
+          out-file-path: "MXU"
+          extract: true
+
+      - name: Clean up MXU archive on Windows
+        shell: bash
+        run: |
+          ARCHIVE_FILE_PATH="${{ fromJson(steps.download_mxu.outputs.downloaded_files)[0] }}"
+          rm -f "${ARCHIVE_FILE_PATH}"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure OCR models and assemble MXU package
+        shell: bash
+        run: |
+          python tools/configure.py
+          mkdir -p install-mxu/maafw
+          cp -r MXU/. install-mxu/
+          cp -r deps/bin/. install-mxu/maafw/
+          if [ -d "deps/share/MaaAgentBinary" ]; then
+            cp -r deps/share/MaaAgentBinary install-mxu/maafw/MaaAgentBinary
+          fi
+          cp -r assets/resource install-mxu/resource
+          if [ -d "assets/interface" ]; then
+            cp -r assets/interface install-mxu/interface
+          fi
+          jq --arg version_name "MAATree" \
+             --arg custom_title "树批小助手${{ needs.meta.outputs.tag }}" \
+             --arg url "https://github.com/caicai00001/MAATree" \
+             --arg version "${{ needs.meta.outputs.tag }}" \
+             '. + {"name": $version_name, "custom_title": $custom_title, "url": $url, "version": $version}' \
+             ./assets/interface.json > ./install-mxu/interface.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MAATree-MXU-win-${{ matrix.arch }}
+          path: "install-mxu"
+
+  android:
+    if: ${{ needs.meta.outputs.is_release == 'true' }}
+    needs: meta
+    uses: ./.github/workflows/android.yml
+    with:
+      tag: ${{ needs.meta.outputs.tag }}
+    secrets: inherit
+    permissions:
+      contents: read
+
   changelog:
     name: Generate changelog
     runs-on: ubuntu-latest
@@ -197,7 +280,7 @@ jobs:
 
   release:
     if: ${{ needs.meta.outputs.is_release == 'true' }}
-    needs: [meta, windows, changelog]
+    needs: [meta, windows, windows_mxu, android, changelog]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -208,7 +291,11 @@ jobs:
         run: |
           cd assets
           for f in *; do
-            if [[ $f == *"win"* ]]; then
+            if compgen -G "$f/*.apk" > /dev/null; then
+              mv "$f"/*.apk .
+              mv "$f"/*.sha256 . 2>/dev/null || true
+              rm -rf "$f"
+            elif [[ $f == *"win"* ]]; then
               (cd $f && zip -r ../$f-${{ needs.meta.outputs.tag }}.zip .)
             else
               echo "Processing Unix artifact: $f"
