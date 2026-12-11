@@ -1,0 +1,13 @@
+{
+    "删除前连战次数1": {
+        "action": "ClickKey",
+        "key": 14,
+        "repeat": 3,
+        "repeat_delay": 50,
+        "post_delay": 50,
+        "pre_delay": 10,
+        "next": [
+            "输入连战次数"
+        ]
+    }
+}

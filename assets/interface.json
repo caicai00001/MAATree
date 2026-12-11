@@ -13,9 +13,16 @@
         {
             "name": "Win32 桌面应用方式",
             "type": "Win32",
+            "display_short_side": 720,
+            "attach_resource_path": [
+                "resource/win32"
+            ],
             "win32": {
-                "class_regex": ".*",
-                "window_regex": "悠久之树"
+                "class_regex": "UnityWndClass",
+                "window_regex": "([Ee]ternal\\s*[Tt]ree|悠久之树)",
+                "mouse": "Seize",
+                "keyboard": "Seize",
+                "screencap": "FramePool"
             }
         }
     ],
@@ -46,5 +53,49 @@
         "interface/tasks/memo.json",
         "interface/tasks/activity.json",
         "interface/tasks/monthly_card.json"
+    ],
+    "preset": [
+        {
+            "name": "DailyCore",
+            "label": "核心日常（推荐）",
+            "description": "一键勾选：月卡扫荡、每日物资（含在线奖励）、行会签到及捐赠、每日手记、每日探求者之书、每日任务奖励、领取邮件",
+            "task": [
+                {
+                    "name": "月卡扫荡"
+                },
+                {
+                    "name": "每日物资"
+                },
+                {
+                    "name": "行会签到及捐赠"
+                },
+                {
+                    "name": "每日手记"
+                },
+                {
+                    "name": "每日探求者之书"
+                },
+                {
+                    "name": "每日任务奖励"
+                },
+                {
+                    "name": "领取邮件"
+                }
+            ]
+        },
+        {
+            "name": "MultiBattle",
+            "label": "无限多人战",
+            "description": "自动多人战：使用当前游戏内选定关卡并保持无限连战次数",
+            "task": [
+                {
+                    "name": "自动多人战",
+                    "option": {
+                        "关卡选择模式": "使用默认(跳过选图)",
+                        "连战次数": "不修改次数"
+                    }
+                }
+            ]
+        }
     ]
 }

@@ -85,6 +85,7 @@
         "next": [
             "12点每日物资待领取",
             "18点每日物资待领取",
+            "点击在线奖励",
             "ReturnMainButton"
         ],
         "threshold": 0.95,
@@ -108,6 +109,7 @@
         "next": [
             "12点每日物资待领取",
             "18点每日物资待领取",
+            "点击在线奖励",
             "ReturnMainButton",
             "[JumpBack]wz点击空白处"
         ],
@@ -131,6 +133,7 @@
         ],
         "next": [
             "18点每日物资待领取",
+            "点击在线奖励",
             "ReturnMainButton",
             "[JumpBack]wz点击空白处"
         ],
@@ -152,6 +155,221 @@
             603,
             164,
             71
+        ]
+    },
+    "点击在线奖励": {
+        "recognition": "OCR",
+        "expected": "在线奖励",
+        "roi": [
+            107,
+            75,
+            187,
+            579
+        ],
+        "action": "Click",
+        "pre_delay": 150,
+        "post_delay": 500,
+        "next": [
+            "领取在线奖励_上排",
+            "领取在线奖励_下排",
+            "在线奖励_右滑",
+            "ReturnMainButton"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "领取在线奖励_上排": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "sub_name": "gold_block",
+                        "recognition": {
+                            "type": "ColorMatch",
+                            "param": {
+                                "roi": [
+                                    440,
+                                    260,
+                                    800,
+                                    55
+                                ],
+                                "method": 4,
+                                "lower": [
+                                    [
+                                        195,
+                                        165,
+                                        85
+                                    ]
+                                ],
+                                "upper": [
+                                    [
+                                        255,
+                                        240,
+                                        175
+                                    ]
+                                ],
+                                "count": 150,
+                                "connected": true
+                            }
+                        }
+                    },
+                    {
+                        "sub_name": "ribbon_shape",
+                        "recognition": {
+                            "type": "TemplateMatch",
+                            "param": {
+                                "roi": "gold_block",
+                                "roi_offset": [
+                                    -8,
+                                    -8,
+                                    16,
+                                    16
+                                ],
+                                "template": "Activity/在线奖励待领取.png",
+                                "threshold": 0.7,
+                                "green_mask": true
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    16,
+                    24,
+                    0,
+                    0
+                ]
+            }
+        },
+        "max_hit": 12,
+        "post_delay": 350,
+        "next": [
+            "[JumpBack]wz点击空白处",
+            "领取在线奖励_上排",
+            "领取在线奖励_下排",
+            "在线奖励_右滑",
+            "ReturnMainButton"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "领取在线奖励_下排": {
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "sub_name": "gold_block",
+                        "recognition": {
+                            "type": "ColorMatch",
+                            "param": {
+                                "roi": [
+                                    440,
+                                    440,
+                                    800,
+                                    55
+                                ],
+                                "method": 4,
+                                "lower": [
+                                    [
+                                        195,
+                                        165,
+                                        85
+                                    ]
+                                ],
+                                "upper": [
+                                    [
+                                        255,
+                                        240,
+                                        175
+                                    ]
+                                ],
+                                "count": 150,
+                                "connected": true
+                            }
+                        }
+                    },
+                    {
+                        "sub_name": "ribbon_shape",
+                        "recognition": {
+                            "type": "TemplateMatch",
+                            "param": {
+                                "roi": "gold_block",
+                                "roi_offset": [
+                                    -8,
+                                    -8,
+                                    16,
+                                    16
+                                ],
+                                "template": "Activity/在线奖励待领取.png",
+                                "threshold": 0.7,
+                                "green_mask": true
+                            }
+                        }
+                    }
+                ],
+                "box_index": 1
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    16,
+                    24,
+                    0,
+                    0
+                ]
+            }
+        },
+        "max_hit": 10,
+        "post_delay": 350,
+        "next": [
+            "[JumpBack]wz点击空白处",
+            "领取在线奖励_上排",
+            "领取在线奖励_下排",
+            "在线奖励_右滑",
+            "ReturnMainButton"
+        ],
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "在线奖励_右滑": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            1120,
+            315,
+            1,
+            1
+        ],
+        "end": [
+            520,
+            315,
+            1,
+            1
+        ],
+        "duration": 500,
+        "max_hit": 1,
+        "post_delay": 500,
+        "next": [
+            "[JumpBack]wz点击空白处",
+            "领取在线奖励_上排",
+            "领取在线奖励_下排",
+            "ReturnMainButton"
+        ],
+        "on_error": [
+            "ReturnMain"
         ]
     }
 }

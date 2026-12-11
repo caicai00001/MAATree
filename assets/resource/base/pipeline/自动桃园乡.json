@@ -31,7 +31,7 @@
     ],
     "pre_delay": 300,
     "post_delay": 1500,
-    "timeout": 5000,
+    "timeout": 15000,
     "on_error": ["ReturnMain"]
   },
   "selectTaoyuanAttribute": {
@@ -45,24 +45,25 @@
     ],
     "pre_delay": 350,
     "post_delay": 350,
-    "timeout": 3000,
+    "timeout": 8000,
     "on_error": ["ReturnMain"]
   },
   "lostItem": {
     "recognition": "OCR",
     "expected": [
-      "迷失",
-      "之物"
+      "迷失"
     ],
     "roi" : [78,232,1184,227],
     "action": "Click",
+    "target_offset": [0, -70, 0, 0],
     "next": [
+      "lostItem_2",
       "lostItem_1",
       "lostItem"
     ],
     "pre_delay": 350,
-    "post_delay": 350,
-    "timeout": 3000,
+    "post_delay": 1000,
+    "timeout": 8000,
     "on_error": ["ReturnMain"]
   },
   "lostItem_1": {
@@ -90,7 +91,7 @@
     ],
     "pre_delay": 350,
     "post_delay": 350,
-    "timeout": 3000,
+    "timeout": 8000,
     "on_error": ["ReturnMain"]
   },
   "lostItem_2": {
@@ -106,7 +107,7 @@
     "next": ["mopping_lostItem"],
     "pre_delay": 350,
     "post_delay": 350,
-    "timeout": 3000,
+    "timeout": 8000,
     "on_error": ["ReturnMain"]
   },
   "mopping_lostItem": {
@@ -195,6 +196,7 @@
     "template": "GoldAbyss/遗落之物-火.png",
     "roi" : [78,232,1184,227],
     "action": "Click",
+    "target_offset": [0, -70, 0, 0],
     "next": ["LostThings_1"],
     "pre_delay": 400,
     "post_delay": 400,
@@ -261,6 +263,7 @@
     "template": "GoldAbyss/朱雀.png",
     "roi" : [78,232,1184,227],
     "action": "Click",
+    "target_offset": [0, -70, 0, 0],
     "next": ["theMasterOfTaoyuan_Difficulty"],
     "pre_delay": 400,
     "post_delay": 400,

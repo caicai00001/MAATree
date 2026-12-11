@@ -31,6 +31,10 @@ jobs:
             python -m pip install --upgrade pip
             python -m pip install --upgrade maafw --pre
 
+      - name: Static Validate
+        run: |
+            python ./tools/validate.py
+
       - name: Check Resource
         run: |
-            python ./tools/ci/check_resource.py ./assets/resource/base/ ./assets/resource/bilibili/
+            python ./tools/ci/check_resource.py ./assets/resource/base/ ./assets/resource/bilibili/ ./assets/resource/win32/
