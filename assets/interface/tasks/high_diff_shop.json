@@ -1,0 +1,79 @@
+{
+    "task": [
+        {
+            "name": "高难商店",
+            "entry": "开始高难商店购买",
+            "option": [
+                "紧那罗（试炼请柬）",
+                "终焉之影（护身符）",
+                "真源神使（真源请柬）"
+            ],
+            "doc": "出击-高难：按开关依次进入对应 Boss 的讨伐商店，自动购买每周限购门票"
+        }
+    ],
+    "option": {
+        "紧那罗（试炼请柬）": {
+            "default_case": "是",
+            "cases": [
+                {
+                    "name": "是",
+                    "pipeline_override": {
+                        "高难商店_开关_紧那罗": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "否",
+                    "pipeline_override": {
+                        "高难商店_开关_紧那罗": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "终焉之影（护身符）": {
+            "default_case": "是",
+            "cases": [
+                {
+                    "name": "是",
+                    "pipeline_override": {
+                        "高难商店_开关_终焉之影": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "否",
+                    "pipeline_override": {
+                        "高难商店_开关_终焉之影": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "真源神使（真源请柬）": {
+            "default_case": "是",
+            "cases": [
+                {
+                    "name": "是",
+                    "pipeline_override": {
+                        "高难商店_开关_真源神使": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "否",
+                    "pipeline_override": {
+                        "高难商店_开关_真源神使": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

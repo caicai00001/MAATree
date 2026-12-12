@@ -98,49 +98,43 @@
         ]
     },
     "12点每日物资待领取": {
-        "recognition": "TemplateMatch",
-        "template": "Activity/每日待领取.png",
-        "roi": [
-            518,
-            527,
-            164,
-            85
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            528,
+            537,
+            143,
+            57
         ],
         "next": [
-            "12点每日物资待领取",
+            "[JumpBack]wz点击空白处",
             "18点每日物资待领取",
             "点击在线奖励",
-            "ReturnMainButton",
-            "[JumpBack]wz点击空白处"
+            "ReturnMainButton"
         ],
-        "threshold": 0.9,
-        "action": "Click",
         "pre_delay": 150,
-        "post_delay": 150,
+        "post_delay": 400,
         "timeout": 3000,
         "on_error": [
             "ReturnMain"
         ]
     },
     "18点每日物资待领取": {
-        "recognition": "TemplateMatch",
-        "template": "Activity/每日待领取.png",
-        "roi": [
-            907,
-            532,
-            160,
-            67
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            918,
+            537,
+            143,
+            57
         ],
         "next": [
-            "18点每日物资待领取",
+            "[JumpBack]wz点击空白处",
             "点击在线奖励",
-            "ReturnMainButton",
-            "[JumpBack]wz点击空白处"
+            "ReturnMainButton"
         ],
-        "threshold": 0.9,
-        "action": "Click",
         "pre_delay": 150,
-        "post_delay": 150,
+        "post_delay": 400,
         "timeout": 3000,
         "on_error": [
             "ReturnMain"
@@ -150,6 +144,7 @@
         "recognition": "OCR",
         "expected": "空白",
         "action": "Click",
+        "post_delay": 300,
         "roi": [
             550,
             603,
