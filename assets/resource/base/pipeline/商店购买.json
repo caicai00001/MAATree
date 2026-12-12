@@ -4,10 +4,7 @@
             "确认是否在主页_商店",
             "[JumpBack]ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "确认是否在主页_商店": {
         "recognition": "TemplateMatch",
@@ -83,10 +80,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_收藏_一键购买": {
         "recognition": "OCR",
@@ -107,10 +101,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_弹窗_购买_MAX": {
         "recognition": {
@@ -360,10 +351,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_讨伐商店_下划": {
         "recognition": "DirectHit",
@@ -423,10 +411,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_讨伐商店_奥秘炼成_右翻1": {
         "enabled": false,
@@ -1489,10 +1474,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_讨伐商店_神狱桃源乡_右翻1": {
         "enabled": false,
@@ -2517,10 +2499,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_讨伐商店_神眠之地_右翻1": {
         "enabled": false,
@@ -3772,10 +3751,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_讨伐商店_绽夜雪青_p1_after_赋能晶管": {
         "recognition": "DirectHit",
@@ -4138,10 +4114,7 @@
             "商店_开关_集市",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_讨伐商店_聚灵商肆_右翻1": {
         "enabled": false,
@@ -4633,10 +4606,7 @@
             "商店_集市_下划",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_下划": {
         "recognition": "DirectHit",
@@ -4703,10 +4673,7 @@
             "商店_集市_下划",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_银之瓣_右翻1": {
         "enabled": false,
@@ -5816,10 +5783,7 @@
             "商店_集市_下划",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_余音_右翻1": {
         "enabled": false,
@@ -6394,10 +6358,7 @@
             "商店_集市_下划",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_日轮币_右翻1": {
         "enabled": false,
@@ -7124,10 +7085,7 @@
             "商店_集市_开关_奥秘回收",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_契约商店_右翻1": {
         "enabled": false,
@@ -8567,10 +8525,7 @@
             "商店_集市_开关_奥秘回收",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_援助回馈_右翻1": {
         "enabled": false,
@@ -9128,10 +9083,7 @@
             "商店_集市_开关_奥秘回收",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_师范币_右翻1": {
         "enabled": false,
@@ -10059,10 +10011,7 @@
             "商店_集市_开关_奥秘回收",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_新秀币_右翻1": {
         "enabled": false,
@@ -10582,10 +10531,7 @@
             "商店_集市_奥秘回收_p2_买_奥秘因子",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "商店_集市_奥秘回收_右翻1": {
         "enabled": false,

@@ -4,10 +4,7 @@
             "确认是否在主页_高难商店",
             "[JumpBack]ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "确认是否在主页_高难商店": {
         "recognition": "TemplateMatch",
@@ -64,10 +61,7 @@
             "高难商店_开关_真源神使",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "高难商店_关闭弹窗": {
         "recognition": "OCR",
@@ -279,10 +273,7 @@
             "高难商店_开关_真源神使",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "高难商店_进入终焉之影": {
         "recognition": "OCR",
@@ -445,10 +436,7 @@
             "高难商店_开关_真源神使",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "高难商店_滑动到真源神使": {
         "recognition": "DirectHit",
@@ -511,10 +499,7 @@
             "高难商店_真源神使_购买门票",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "高难商店_真源神使_已售罄": {
         "recognition": "OCR",
@@ -546,10 +531,7 @@
             "[JumpBack]高难商店_取消购买",
             "ReturnMain"
         ],
-        "timeout": 5000,
-        "on_error": [
-            "ReturnMain"
-        ]
+        "timeout": 5000
     },
     "高难商店_真源神使_MAX": {
         "recognition": "ColorMatch",
