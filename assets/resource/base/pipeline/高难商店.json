@@ -177,7 +177,7 @@
             355,
             195
         ],
-        "expected": "试炼请柬",
+        "expected": "试炼请",
         "action": "Click",
         "post_delay": 600,
         "next": [
@@ -523,7 +523,7 @@
             355,
             195
         ],
-        "expected": "真源请柬",
+        "expected": "真源请",
         "action": "Click",
         "post_delay": 600,
         "next": [

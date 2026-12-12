@@ -297,7 +297,8 @@
             "[JumpBack]关闭页面1",
             "[JumpBack]关闭周历",
             "[JumpBack]关闭超值礼包",
-            "[JumpBack]KinnaraFinishBatttle"
+            "[JumpBack]KinnaraFinishBatttle",
+            "MainFlag"
         ],
         "recognition": "TemplateMatch",
         "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
