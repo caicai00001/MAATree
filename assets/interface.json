@@ -52,14 +52,19 @@
         "interface/tasks/auto_push.json",
         "interface/tasks/memo.json",
         "interface/tasks/activity.json",
-        "interface/tasks/monthly_card.json"
+        "interface/tasks/monthly_card.json",
+        "interface/tasks/high_diff_shop.json",
+        "interface/tasks/shop.json"
     ],
     "preset": [
         {
-            "name": "DailyCore",
-            "label": "核心日常（推荐）",
-            "description": "一键勾选：月卡扫荡、每日物资（含在线奖励）、行会签到及捐赠、每日手记、每日探求者之书、每日任务奖励、领取邮件",
+            "name": "All",
+            "label": "全部",
+            "description": "全部任务：启动游戏、核心日常、周常采购、无限多人战（放最后）",
             "task": [
+                {
+                    "name": "启动游戏"
+                },
                 {
                     "name": "月卡扫荡"
                 },
@@ -73,21 +78,84 @@
                     "name": "每日手记"
                 },
                 {
+                    "name": "每日任务奖励"
+                },
+                {
+                    "name": "领取邮件"
+                },
+                {
                     "name": "每日探求者之书"
+                },
+                {
+                    "name": "高难商店"
+                },
+                {
+                    "name": "商店购买"
+                },
+                {
+                    "name": "自动多人战",
+                    "option": {
+                        "关卡选择模式": "使用默认(跳过选图)",
+                        "连战次数": "不修改次数"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "DailyCore",
+            "label": "核心日常（推荐）",
+            "description": "一键勾选：启动游戏、月卡扫荡、每日物资（含在线奖励）、行会签到及捐赠、每日手记、每日任务奖励、领取邮件、每日探求者之书",
+            "task": [
+                {
+                    "name": "启动游戏"
+                },
+                {
+                    "name": "月卡扫荡"
+                },
+                {
+                    "name": "每日物资"
+                },
+                {
+                    "name": "行会签到及捐赠"
+                },
+                {
+                    "name": "每日手记"
                 },
                 {
                     "name": "每日任务奖励"
                 },
                 {
                     "name": "领取邮件"
+                },
+                {
+                    "name": "每日探求者之书"
+                }
+            ]
+        },
+        {
+            "name": "Weekly",
+            "label": "周常",
+            "description": "每周采购：启动游戏、高难商店门票购买（紧那罗/终焉之影/真源神使）、商店收藏列表一键购买",
+            "task": [
+                {
+                    "name": "启动游戏"
+                },
+                {
+                    "name": "高难商店"
+                },
+                {
+                    "name": "商店购买"
                 }
             ]
         },
         {
             "name": "MultiBattle",
             "label": "无限多人战",
-            "description": "自动多人战：使用当前游戏内选定关卡并保持无限连战次数",
+            "description": "自动启动游戏并开始无限多人战：使用当前游戏内选定关卡并保持无限连战次数",
             "task": [
+                {
+                    "name": "启动游戏"
+                },
                 {
                     "name": "自动多人战",
                     "option": {

@@ -1,0 +1,601 @@
+{
+    "开始高难商店购买": {
+        "next": [
+            "确认是否在主页_高难商店",
+            "[JumpBack]ReturnMain"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "确认是否在主页_高难商店": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "next": [
+            "高难商店_点击出击"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_点击出击": {
+        "recognition": "OCR",
+        "roi": [
+            1145,
+            100,
+            80,
+            45
+        ],
+        "expected": "出击",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_点击高难",
+            "高难商店_点击出击"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_点击高难": {
+        "recognition": "OCR",
+        "roi": [
+            1140,
+            85,
+            120,
+            60
+        ],
+        "expected": "高难",
+        "action": "Click",
+        "target_method": "UniformInset",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_开关_紧那罗",
+            "高难商店_开关_终焉之影",
+            "高难商店_开关_真源神使",
+            "ReturnMain"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_关闭弹窗": {
+        "recognition": "OCR",
+        "expected": "空白",
+        "roi": [
+            500,
+            560,
+            280,
+            130
+        ],
+        "action": "Click",
+        "post_delay": 400
+    },
+    "高难商店_取消购买": {
+        "recognition": "OCR",
+        "expected": "取消",
+        "roi": [
+            345,
+            575,
+            210,
+            75
+        ],
+        "action": "Click",
+        "post_delay": 400
+    },
+    "高难商店_开关_紧那罗": {
+        "enabled": true,
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "高难商店_进入紧那罗"
+        ]
+    },
+    "高难商店_开关_终焉之影": {
+        "enabled": true,
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "高难商店_进入终焉之影"
+        ]
+    },
+    "高难商店_开关_真源神使": {
+        "enabled": true,
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "高难商店_滑动到真源神使"
+        ]
+    },
+    "高难商店_进入紧那罗": {
+        "recognition": "OCR",
+        "roi": [
+            20,
+            240,
+            460,
+            380
+        ],
+        "expected": [
+            "紧那罗",
+            "击退战"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_紧那罗_讨伐商店",
+            "高难商店_进入紧那罗"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_紧那罗_讨伐商店": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            555,
+            220,
+            75
+        ],
+        "expected": "讨伐商店",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_紧那罗_已售罄",
+            "高难商店_紧那罗_购买门票",
+            "高难商店_紧那罗_返回boss"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_紧那罗_已售罄": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            310,
+            355,
+            195
+        ],
+        "expected": "售罄",
+        "action": "DoNothing",
+        "next": [
+            "高难商店_紧那罗_返回boss"
+        ]
+    },
+    "高难商店_紧那罗_购买门票": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            310,
+            355,
+            195
+        ],
+        "expected": "试炼请柬",
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "高难商店_紧那罗_MAX",
+            "[JumpBack]高难商店_取消购买",
+            "高难商店_紧那罗_返回boss"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_紧那罗_MAX": {
+        "recognition": "ColorMatch",
+        "roi": [
+            910,
+            300,
+            105,
+            200
+        ],
+        "method": 4,
+        "lower": [
+            [
+                155,
+                125,
+                35
+            ]
+        ],
+        "upper": [
+            [
+                255,
+                245,
+                145
+            ]
+        ],
+        "count": 150,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "高难商店_紧那罗_确定"
+        ]
+    },
+    "高难商店_紧那罗_确定": {
+        "recognition": "OCR",
+        "roi": [
+            715,
+            575,
+            210,
+            75
+        ],
+        "expected": "确定",
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]高难商店_关闭弹窗",
+            "[JumpBack]高难商店_取消购买",
+            "高难商店_紧那罗_返回boss"
+        ]
+    },
+    "高难商店_紧那罗_返回boss": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            30,
+            25,
+            30,
+            25
+        ],
+        "post_delay": 1000,
+        "next": [
+            "高难商店_紧那罗_返回高难"
+        ]
+    },
+    "高难商店_紧那罗_返回高难": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            555,
+            220,
+            75
+        ],
+        "expected": "讨伐商店",
+        "action": "Click",
+        "target": [
+            30,
+            25,
+            30,
+            25
+        ],
+        "post_delay": 1000,
+        "next": [
+            "高难商店_开关_终焉之影",
+            "高难商店_开关_真源神使",
+            "ReturnMain"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_进入终焉之影": {
+        "recognition": "OCR",
+        "roi": [
+            500,
+            240,
+            465,
+            380
+        ],
+        "expected": [
+            "终焉之影",
+            "封印战"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_终焉之影_讨伐商店",
+            "高难商店_进入终焉之影"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_终焉之影_讨伐商店": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            555,
+            220,
+            75
+        ],
+        "expected": "讨伐商店",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_终焉之影_已售罄",
+            "高难商店_终焉之影_购买门票",
+            "高难商店_终焉之影_返回boss"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_终焉之影_已售罄": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            310,
+            355,
+            195
+        ],
+        "expected": "售罄",
+        "action": "DoNothing",
+        "next": [
+            "高难商店_终焉之影_返回boss"
+        ]
+    },
+    "高难商店_终焉之影_购买门票": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            310,
+            355,
+            195
+        ],
+        "expected": "护身符",
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "高难商店_终焉之影_MAX",
+            "[JumpBack]高难商店_取消购买",
+            "高难商店_终焉之影_返回boss"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_终焉之影_MAX": {
+        "recognition": "ColorMatch",
+        "roi": [
+            910,
+            300,
+            105,
+            200
+        ],
+        "method": 4,
+        "lower": [
+            [
+                155,
+                125,
+                35
+            ]
+        ],
+        "upper": [
+            [
+                255,
+                245,
+                145
+            ]
+        ],
+        "count": 150,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "高难商店_终焉之影_确定"
+        ]
+    },
+    "高难商店_终焉之影_确定": {
+        "recognition": "OCR",
+        "roi": [
+            715,
+            575,
+            210,
+            75
+        ],
+        "expected": "确定",
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]高难商店_关闭弹窗",
+            "[JumpBack]高难商店_取消购买",
+            "高难商店_终焉之影_返回boss"
+        ]
+    },
+    "高难商店_终焉之影_返回boss": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            30,
+            25,
+            30,
+            25
+        ],
+        "post_delay": 1000,
+        "next": [
+            "高难商店_终焉之影_返回高难"
+        ]
+    },
+    "高难商店_终焉之影_返回高难": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            555,
+            220,
+            75
+        ],
+        "expected": "讨伐商店",
+        "action": "Click",
+        "target": [
+            30,
+            25,
+            30,
+            25
+        ],
+        "post_delay": 1000,
+        "next": [
+            "高难商店_开关_真源神使",
+            "ReturnMain"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_滑动到真源神使": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            1000,
+            420,
+            1,
+            1
+        ],
+        "end": [
+            400,
+            420,
+            1,
+            1
+        ],
+        "duration": 300,
+        "post_delay": 800,
+        "next": [
+            "高难商店_进入真源神使"
+        ]
+    },
+    "高难商店_进入真源神使": {
+        "recognition": "OCR",
+        "roi": [
+            450,
+            240,
+            820,
+            380
+        ],
+        "expected": [
+            "真源神使",
+            "南源神使",
+            "源神使"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_真源神使_讨伐商店",
+            "高难商店_进入真源神使"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_真源神使_讨伐商店": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            555,
+            220,
+            75
+        ],
+        "expected": "讨伐商店",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "高难商店_真源神使_已售罄",
+            "高难商店_真源神使_购买门票",
+            "ReturnMain"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_真源神使_已售罄": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            310,
+            355,
+            195
+        ],
+        "expected": "售罄",
+        "action": "DoNothing",
+        "next": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_真源神使_购买门票": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            310,
+            355,
+            195
+        ],
+        "expected": "真源请柬",
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "高难商店_真源神使_MAX",
+            "[JumpBack]高难商店_取消购买",
+            "ReturnMain"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
+    },
+    "高难商店_真源神使_MAX": {
+        "recognition": "ColorMatch",
+        "roi": [
+            910,
+            300,
+            105,
+            200
+        ],
+        "method": 4,
+        "lower": [
+            [
+                155,
+                125,
+                35
+            ]
+        ],
+        "upper": [
+            [
+                255,
+                245,
+                145
+            ]
+        ],
+        "count": 150,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "高难商店_真源神使_确定"
+        ]
+    },
+    "高难商店_真源神使_确定": {
+        "recognition": "OCR",
+        "roi": [
+            715,
+            575,
+            210,
+            75
+        ],
+        "expected": "确定",
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]高难商店_关闭弹窗",
+            "[JumpBack]高难商店_取消购买",
+            "ReturnMain"
+        ]
+    }
+}

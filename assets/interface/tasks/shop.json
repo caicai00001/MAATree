@@ -1,0 +1,1597 @@
+{
+    "task": [
+        {
+            "name": "商店购买",
+            "entry": "开始商店购买",
+            "option": [
+                "收藏列表（一键购买）",
+                "讨伐商店",
+                "集市"
+            ],
+            "doc": "进入主页左下角商店，支持收藏列表一键购买，以及讨伐商店/集市各子标签按多选框勾选购买（支持自动右翻页，同类属性模糊合并）"
+        }
+    ],
+    "option": {
+        "收藏列表（一键购买）": {
+            "default_case": "是",
+            "cases": [
+                {
+                    "name": "是",
+                    "pipeline_override": {
+                        "商店_开关_收藏列表": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "否",
+                    "pipeline_override": {
+                        "商店_开关_收藏列表": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "讨伐商店-奥秘炼成": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "奥秘因子",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_奥秘炼成": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_p1_买_奥秘因子": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "万象之灵摆自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_奥秘炼成": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_p1_买_万象之灵摆自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "异种核心",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_奥秘炼成": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_p1_买_异种核心": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_p2_买_异种核心": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精粹",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_奥秘炼成": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_p1_买_奥秘精粹": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奇元八面体",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_奥秘炼成": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_p1_买_奇元八面体": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_p2_买_奇元八面体": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_奥秘炼成_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "讨伐商店-神狱桃源乡": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "大瓶精力药水",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p1_买_大瓶精力药水": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "涡流传感器",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p1_买_涡流传感器": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "数位电容",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p1_买_数位电容": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "强振石",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p1_买_强振石": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "桃源请柬",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p1_买_桃源请柬": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p2_买_桃源请柬": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "螺旋蓝图",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p2_买_螺旋蓝图": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "深空之钥",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p2_买_深空之钥": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "质数单元",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p2_买_质数单元": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "原素之芯自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p2_买_原素之芯自选箱": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "虹耀刚玉自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p2_买_虹耀刚玉自选箱": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "桃源刚玉自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神狱桃源乡": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_p2_买_桃源刚玉自选箱": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神狱桃源乡_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "讨伐商店-神眠之地": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "极致的证明",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_极致的证明": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "新世界的邀请函",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_新世界的邀请函": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "终焉传感器",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_终焉传感器": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "幻象源码自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_幻象源码自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "万象之灵摆自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_万象之灵摆自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大瓶精力药水",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_大瓶精力药水": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "起源传感器",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_起源传感器": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "英杰源码自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_英杰源码自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘因子",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p1_买_奥秘因子": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "天使之羽",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p2_买_天使之羽": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "天使之卵",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p2_买_天使之卵": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_右翻1": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p3_买_天使之卵": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_右翻2": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "天使光环",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_神眠之地": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p2_买_天使光环": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_右翻1": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_p3_买_天使光环": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_神眠之地_右翻2": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "讨伐商店-绽夜雪青": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "赋能晶管",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_绽夜雪青": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_绽夜雪青_p1_买_赋能晶管": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "加密许愿签",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_绽夜雪青": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_绽夜雪青_p1_买_加密许愿签": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大包活力补剂",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_绽夜雪青": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_绽夜雪青_p1_买_大包活力补剂": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "星垣之证",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_绽夜雪青": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_绽夜雪青_p1_买_星垣之证": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "深空之钥",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_绽夜雪青": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_绽夜雪青_p1_买_深空之钥": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "原素之芯自选箱",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_绽夜雪青": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_绽夜雪青_p1_买_原素之芯自选箱": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "讨伐商店-聚灵商肆": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "提纯灵髓",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_聚灵商肆": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_聚灵商肆_p1_买_提纯灵髓": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_聚灵商肆_p2_买_提纯灵髓": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_聚灵商肆_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "原生灵髓",
+                    "pipeline_override": {
+                        "商店_讨伐商店_开关_聚灵商肆": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_聚灵商肆_p1_买_原生灵髓": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_聚灵商肆_p2_买_原生灵髓": {
+                            "enabled": true
+                        },
+                        "商店_讨伐商店_聚灵商肆_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "讨伐商店": {
+            "default_case": "否",
+            "cases": [
+                {
+                    "name": "是",
+                    "option": [
+                        "讨伐商店-奥秘炼成",
+                        "讨伐商店-神狱桃源乡",
+                        "讨伐商店-神眠之地",
+                        "讨伐商店-绽夜雪青",
+                        "讨伐商店-聚灵商肆"
+                    ],
+                    "pipeline_override": {
+                        "商店_开关_讨伐商店": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "否",
+                    "pipeline_override": {
+                        "商店_开关_讨伐商店": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-银之瓣": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "新星的证明",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_新星的证明": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "螺旋蓝图",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_螺旋蓝图": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "星光余音",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_星光余音": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "紫花票据",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_紫花票据": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "衔链枢纽",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_衔链枢纽": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p2_买_衔链枢纽": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "箱庭奏谱",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_箱庭奏谱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "质数单元",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_质数单元": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "老练的证明",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_老练的证明": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "原素之芯",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p1_买_原素之芯": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p2_买_原素之芯": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "星绚之愿",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p2_买_星绚之愿": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "追忆之证",
+                    "pipeline_override": {
+                        "商店_集市_开关_银之瓣": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_p2_买_追忆之证": {
+                            "enabled": true
+                        },
+                        "商店_集市_银之瓣_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-余音": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "螺旋蓝图",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p1_买_螺旋蓝图": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "星光余音",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p1_买_星光余音": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "银之锚",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p1_买_银之锚": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大瓶精力药水",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p1_买_大瓶精力药水": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p2_买_大瓶精力药水": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "质数单元",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p1_买_质数单元": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "混沌之律",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p1_买_混沌之律": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大包活力补剂",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p1_买_大包活力补剂": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "星绚之愿",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p3_买_星绚之愿": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_右翻1": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_右翻2": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "追忆之证",
+                    "pipeline_override": {
+                        "商店_集市_开关_余音": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_p3_买_追忆之证": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_右翻1": {
+                            "enabled": true
+                        },
+                        "商店_集市_余音_右翻2": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-日轮币": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "万灵许愿签",
+                    "pipeline_override": {
+                        "商店_集市_开关_日轮币": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p1_买_万灵许愿签": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "再会的祈愿",
+                    "pipeline_override": {
+                        "商店_集市_开关_日轮币": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p1_买_再会的祈愿": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p2_买_再会的祈愿": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "箱庭奏谱",
+                    "pipeline_override": {
+                        "商店_集市_开关_日轮币": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p1_买_箱庭奏谱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大瓶精力药水",
+                    "pipeline_override": {
+                        "商店_集市_开关_日轮币": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p1_买_大瓶精力药水": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p2_买_大瓶精力药水": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大包活力补剂",
+                    "pipeline_override": {
+                        "商店_集市_开关_日轮币": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p1_买_大包活力补剂": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p2_买_大包活力补剂": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "耀金星徽",
+                    "pipeline_override": {
+                        "商店_集市_开关_日轮币": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p2_买_耀金星徽": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "箱庭奏者",
+                    "pipeline_override": {
+                        "商店_集市_开关_日轮币": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_p2_买_箱庭奏者": {
+                            "enabled": true
+                        },
+                        "商店_集市_日轮币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-契约商店": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "星垣之证",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_星垣之证": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "加密许愿签",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_加密许愿签": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "神狱棱晶",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_神狱棱晶": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "天使之卵自选箱",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_天使之卵自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "原素之芯",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_原素之芯": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "深空之钥",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_深空之钥": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "神狱核心",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_神狱核心": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "密许愿签",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_密许愿签": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p2_买_密许愿签": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "万象之灵摆",
+                    "pipeline_override": {
+                        "商店_集市_开关_契约商店": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p1_买_万象之灵摆": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_p2_买_万象之灵摆": {
+                            "enabled": true
+                        },
+                        "商店_集市_契约商店_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-援助回馈": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "螺旋蓝图",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_螺旋蓝图": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大包活力补剂",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_大包活力补剂": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘因子",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_奥秘因子": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "箱庭奏谱",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_箱庭奏谱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "质数单元",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_质数单元": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大瓶精力药水",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_大瓶精力药水": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "强振石",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_强振石": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精粹",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_奥秘精粹": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "新星的证明",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p1_买_新星的证明": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "神狱核心",
+                    "pipeline_override": {
+                        "商店_集市_开关_援助回馈": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_p2_买_神狱核心": {
+                            "enabled": true
+                        },
+                        "商店_集市_援助回馈_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-师范币": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "小瓶精力药水",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_小瓶精力药水": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大包活力补剂",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_大包活力补剂": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "原素之芯自选箱",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_原素之芯自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "紫花票据",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_紫花票据": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "虚数讨伐素材自选包",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_虚数讨伐素材自选包": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大瓶精力药水",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_大瓶精力药水": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精粹",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_奥秘精粹": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "老练的证明",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_老练的证明": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "心愿币",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_心愿币": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "机巧真核",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_机巧真核": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "极致的证明",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_极致的证明": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p2_买_极致的证明": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "提纯灵髓",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p1_买_提纯灵髓": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p2_买_提纯灵髓": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "箱庭奏者",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p2_买_箱庭奏者": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "境界的真理",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p2_买_境界的真理": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "万象之灵摆自选箱",
+                    "pipeline_override": {
+                        "商店_集市_开关_师范币": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_p2_买_万象之灵摆自选箱": {
+                            "enabled": true
+                        },
+                        "商店_集市_师范币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-新秀币": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "大瓶精力药水",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_大瓶精力药水": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "箱庭奏谱",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_箱庭奏谱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "星光余音",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_星光余音": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "原素之芯自选箱",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_原素之芯自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "大包活力补剂",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_大包活力补剂": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "新星的证明",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_新星的证明": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精粹",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_奥秘精粹": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "幻象源码自选箱",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_幻象源码自选箱": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "起源传感器",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p1_买_起源传感器": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "英杰源码自选箱",
+                    "pipeline_override": {
+                        "商店_集市_开关_新秀币": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_p2_买_英杰源码自选箱": {
+                            "enabled": true
+                        },
+                        "商店_集市_新秀币_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市-奥秘回收": {
+            "type": "checkbox",
+            "default_case": [],
+            "cases": [
+                {
+                    "name": "异种核心",
+                    "pipeline_override": {
+                        "商店_集市_开关_奥秘回收": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_p1_买_异种核心": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奇元八面体",
+                    "pipeline_override": {
+                        "商店_集市_开关_奥秘回收": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_p1_买_奇元八面体": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘效果指定卡",
+                    "pipeline_override": {
+                        "商店_集市_开关_奥秘回收": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_p2_买_奥秘效果指定卡": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精粹",
+                    "pipeline_override": {
+                        "商店_集市_开关_奥秘回收": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_p2_买_奥秘精粹": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "异种星核",
+                    "pipeline_override": {
+                        "商店_集市_开关_奥秘回收": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_p2_买_异种星核": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘因子",
+                    "pipeline_override": {
+                        "商店_集市_开关_奥秘回收": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_p2_买_奥秘因子": {
+                            "enabled": true
+                        },
+                        "商店_集市_奥秘回收_右翻1": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "集市": {
+            "default_case": "否",
+            "cases": [
+                {
+                    "name": "是",
+                    "option": [
+                        "集市-银之瓣",
+                        "集市-余音",
+                        "集市-日轮币",
+                        "集市-契约商店",
+                        "集市-援助回馈",
+                        "集市-师范币",
+                        "集市-新秀币",
+                        "集市-奥秘回收"
+                    ],
+                    "pipeline_override": {
+                        "商店_开关_集市": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "否",
+                    "pipeline_override": {
+                        "商店_开关_集市": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
