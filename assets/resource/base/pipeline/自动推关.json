@@ -64,16 +64,45 @@
     "开始自动推图-寻找关卡": {
         "recognition": "TemplateMatch",
         "template": "AutoClear/未通关的关卡.png",
-        "action": "Click",
+        "action": "DoNothing",
         "roi": [
             200,
             75,
             960,
             554
         ],
-        "threshold": 0.95,
-        "green_mask": true,
-        "target": true,
+        "threshold": 0.88,
+        "order_by": "Horizontal",
+        "index": -1,
+        "next": [
+            "推图-已通关右滑",
+            "推图-点击未通关关卡"
+        ]
+    },
+    "推图-已通关右滑": {
+        "recognition": "OCR",
+        "expected": [
+            "CLEAR",
+            "CLEA",
+            "LEAR"
+        ],
+        "roi": "开始自动推图-寻找关卡",
+        "roi_offset": [
+            10,
+            -28,
+            130,
+            38
+        ],
+        "action": "DoNothing",
+        "next": [
+            "检测推图结束",
+            "寻找关卡-右滑"
+        ]
+    },
+    "推图-点击未通关关卡": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "开始自动推图-寻找关卡",
         "target_offset": [
             20,
             -20,
@@ -81,7 +110,6 @@
             5
         ],
         "post_delay": 500,
-        "order_by": "Score",
         "next": [
             "剧情关卡",
             "战斗关卡",
