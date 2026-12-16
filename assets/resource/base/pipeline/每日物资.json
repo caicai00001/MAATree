@@ -7,23 +7,19 @@
         "timeout": 3000
     },
     "领取物质": {
-        "recognition": "TemplateMatch",
-        "green_mask": true,
-        "template": "Activity/活动__10_106_53_47__0_56_113_147.png",
+        "recognition": "DirectHit",
         "next": [
-            "点击活动_限时",
-            "领取物质"
+            "点击每日物资"
         ],
-        "roi": [
-            5,
-            85,
-            235,
-            253
-        ],
-        "threshold": 0.8,
         "action": "Click",
+        "target": [
+            25,
+            280,
+            20,
+            20
+        ],
         "pre_delay": 300,
-        "post_delay": 300,
+        "post_delay": 500,
         "timeout": 3000,
         "on_error": [
             "ReturnMain"
@@ -101,10 +97,10 @@
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
-            528,
-            537,
-            143,
-            57
+            540,
+            565,
+            160,
+            45
         ],
         "next": [
             "[JumpBack]wz点击空白处",
@@ -123,10 +119,10 @@
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
-            918,
-            537,
-            143,
-            57
+            935,
+            565,
+            160,
+            45
         ],
         "next": [
             "[JumpBack]wz点击空白处",
@@ -154,7 +150,10 @@
     },
     "点击在线奖励": {
         "recognition": "OCR",
-        "expected": "在线奖励",
+        "expected": [
+            "每日奖励",
+            "在线奖励"
+        ],
         "roi": [
             107,
             75,

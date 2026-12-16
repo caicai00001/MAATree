@@ -30,7 +30,7 @@
     "点击月卡入口": {
         "recognition": "OCR",
         "expected": "月卡",
-        "roi": [10, 240, 90, 70],
+        "roi": [10, 160, 90, 90],
         "action": "Click",
         "pre_delay": 200,
         "post_delay": 1500,
@@ -41,12 +41,10 @@
         "on_error": ["ReturnMain"]
     },
     "点击特许月卡": {
-        "recognition": "TemplateMatch",
-        "template": "MonthlyCard/特许月卡tab.png",
-        "roi": [10, 195, 200, 85],
-        "threshold": 0.7,
+        "recognition": "OCR",
+        "expected": "特许关卡",
+        "roi": [10, 185, 195, 85],
         "action": "Click",
-        "target_method": "UniformInset",
         "post_delay": 2000,
         "next": [
             "检查今日次数",
@@ -86,7 +84,7 @@
         "recognition": "OCR",
         "expected": "(\\d+)\\s*关",
         "condition": "$1 == 0",
-        "roi": [230, 545, 360, 75],
+        "roi": [230, 570, 360, 75],
         "next": [
             "扫荡完成返回主页"
         ],

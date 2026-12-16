@@ -122,9 +122,9 @@
                         "recognition": "ColorMatch",
                         "roi": [
                             910,
-                            300,
+                            330,
                             105,
-                            200
+                            70
                         ],
                         "method": 4,
                         "lower": [

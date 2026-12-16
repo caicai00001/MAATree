@@ -59,7 +59,6 @@
         "post_delay": 500,
         "next": [
             "TaskNoGain",
-            "TaskAllGain",
             "[JumpBack]点击空白处关闭"
         ],
         "timeout": 5000,

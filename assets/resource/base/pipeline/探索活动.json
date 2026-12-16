@@ -33,9 +33,9 @@
         ],
         "roi": [
             10,
-            320,
-            95,
-            70
+            240,
+            100,
+            75
         ],
         "action": "Click",
         "next": [
@@ -70,15 +70,14 @@
         ]
     },
     "探求者之书_任务_点击": {
-        "recognition": "OCR",
-        "expected": "任务",
-        "roi": [
-            1115,
-            663,
-            123,
-            57
-        ],
+        "recognition": "DirectHit",
         "action": "Click",
+        "target": [
+            905,
+            680,
+            30,
+            20
+        ],
         "next": [
             "一键领取_探索者之书_日常任务奖励"
         ],
@@ -115,10 +114,10 @@
         "recognition": "OCR",
         "expected": "本周任务",
         "roi": [
-            1004,
-            126,
-            122,
-            52
+            1100,
+            145,
+            140,
+            50
         ],
         "action": "Click",
         "next": [
@@ -160,15 +159,14 @@
         ]
     },
     "探求者之书_奖励": {
-        "recognition": "OCR",
-        "expected": "奖励",
-        "roi": [
-            919,
-            667,
-            111,
-            53
-        ],
+        "recognition": "DirectHit",
         "action": "Click",
+        "target": [
+            700,
+            680,
+            30,
+            20
+        ],
         "next": [
             "探求者之书_奖励_一键领取"
         ],
@@ -223,15 +221,14 @@
         ]
     },
     "器灵讨伐书_任务_点击": {
-        "recognition": "OCR",
-        "expected": "任务",
-        "roi": [
-            1115,
-            663,
-            123,
-            57
-        ],
+        "recognition": "DirectHit",
         "action": "Click",
+        "target": [
+            905,
+            680,
+            30,
+            20
+        ],
         "next": [
             "一键领取_器灵讨伐书_日常任务奖励"
         ],
@@ -268,10 +265,10 @@
         "recognition": "OCR",
         "expected": "本周任务",
         "roi": [
-            1004,
-            126,
-            122,
-            52
+            1100,
+            145,
+            140,
+            50
         ],
         "action": "Click",
         "next": [
@@ -313,15 +310,14 @@
         ]
     },
     "器灵讨伐书_奖励": {
-        "recognition": "OCR",
-        "expected": "奖励",
-        "roi": [
-            919,
-            667,
-            111,
-            53
-        ],
+        "recognition": "DirectHit",
         "action": "Click",
+        "target": [
+            700,
+            680,
+            30,
+            20
+        ],
         "next": [
             "器灵书_奖励界面"
         ],

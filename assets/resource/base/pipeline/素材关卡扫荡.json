@@ -11,10 +11,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    330,
-                    100,
-                    59,
-                    30
+                    300,
+                    85,
+                    115,
+                    65
                 ],
                 "expected": "素材"
             }
@@ -60,7 +60,7 @@
                 ],
                 "template": "MaterailSweep/训练特级__613_483_92_40__563_433_192_140.png",
                 "order_by": "Score",
-                "threshold": 0.9
+                "threshold": 0.75
             }
         },
         "action": {

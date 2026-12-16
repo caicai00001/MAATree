@@ -182,6 +182,7 @@
         "post_delay": 600,
         "next": [
             "高难商店_紧那罗_MAX",
+            "高难商店_紧那罗_确定",
             "[JumpBack]高难商店_取消购买",
             "高难商店_紧那罗_返回boss"
         ],
@@ -194,9 +195,9 @@
         "recognition": "ColorMatch",
         "roi": [
             910,
-            300,
+            330,
             105,
-            200
+            70
         ],
         "method": 4,
         "lower": [
@@ -241,10 +242,10 @@
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
-            30,
-            25,
-            30,
-            25
+            5,
+            5,
+            20,
+            20
         ],
         "post_delay": 1000,
         "next": [
@@ -285,6 +286,7 @@
         ],
         "expected": [
             "终焉之影",
+            "之影",
             "封印战"
         ],
         "action": "Click",
@@ -346,6 +348,7 @@
         "post_delay": 600,
         "next": [
             "高难商店_终焉之影_MAX",
+            "高难商店_终焉之影_确定",
             "[JumpBack]高难商店_取消购买",
             "高难商店_终焉之影_返回boss"
         ],
@@ -358,9 +361,9 @@
         "recognition": "ColorMatch",
         "roi": [
             910,
-            300,
+            330,
             105,
-            200
+            70
         ],
         "method": 4,
         "lower": [
@@ -405,10 +408,10 @@
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
-            30,
-            25,
-            30,
-            25
+            5,
+            5,
+            20,
+            20
         ],
         "post_delay": 1000,
         "next": [
@@ -496,10 +499,12 @@
         "post_delay": 1000,
         "next": [
             "高难商店_真源神使_已售罄",
-            "高难商店_真源神使_购买门票",
-            "ReturnMain"
+            "高难商店_真源神使_购买门票"
         ],
-        "timeout": 5000
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "高难商店_真源神使_已售罄": {
         "recognition": "OCR",
@@ -528,18 +533,21 @@
         "post_delay": 600,
         "next": [
             "高难商店_真源神使_MAX",
-            "[JumpBack]高难商店_取消购买",
-            "ReturnMain"
+            "高难商店_真源神使_确定",
+            "[JumpBack]高难商店_取消购买"
         ],
-        "timeout": 5000
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
+        ]
     },
     "高难商店_真源神使_MAX": {
         "recognition": "ColorMatch",
         "roi": [
             910,
-            300,
+            330,
             105,
-            200
+            70
         ],
         "method": 4,
         "lower": [

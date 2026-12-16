@@ -50,3 +50,11 @@ description: >-
 2. **安全实机回归**：
    - 编写临时 `override.json`，将后续会进入战斗或消耗资源的节点覆盖为 `{"recognition": "DirectHit", "action": "DoNothing", "next": []}`。
    - 跑完后用 `tools/screencap.py` 截图肉眼确认 UI 状态翻转，再跑一轮恢复原状并清理 `debug_maactl/` 下的临时测试文件。
+
+## 6. 回归测试超时与防死循环规范
+
+1. **必须设置超时通知与定时巡检**：
+   - 使用 `run_command` 运行 `tools/run_node.py` 时，**务必设置 `NotificationTimeoutSeconds`**（常规单任务设为 `60`–`120` 秒，耗时较长的战斗/扫荡设为 `180` 秒），禁止无限干等后台任务完成。
+   - 若后台任务超过预期时间未结束，立即用 `manage_task`（`status`）或读取 `debug_maactl/pyrun/maafw.log` 末尾确认是否在同一节点循环；确认卡死后立即 `kill` 并截图排查。
+2. **避免 `[JumpBack]` 无限重置超时**：
+   - 在 `[JumpBack]` 中放置“取消/关闭弹窗”等节点时，必须确保其识别目标与下层弹窗互斥（或为目标节点设置有限跳出路径），防止弹窗被上层遮挡或点击无效时无限触发 `[JumpBack]` 重置 `timeout`。
