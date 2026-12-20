@@ -42,7 +42,7 @@
     },
     "点击特许月卡": {
         "recognition": "OCR",
-        "expected": "特许关卡",
+        "expected": ["特许关卡", "特许"],
         "roi": [10, 185, 195, 85],
         "action": "Click",
         "post_delay": 2000,
