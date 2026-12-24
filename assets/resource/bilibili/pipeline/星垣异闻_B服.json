@@ -1,0 +1,81 @@
+{
+    "星垣_重启_停止": {
+        "action": "StopApp",
+        "package": "com.bilibili.yjzs.bili",
+        "post_delay": 1000,
+        "next": [
+            "星垣_重启_启动"
+        ]
+    },
+    "星垣_重启_启动": {
+        "action": "StartApp",
+        "package": "com.bilibili.yjzs.bili/com.gsc.unityasdemo.PrivacyActivity",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "星垣_重启后主界面",
+            "[JumpBack]ReturnMainButton",
+            "[JumpBack]CreateTeamClose",
+            "[JumpBack]更新_确定",
+            "[JumpBack]QuickJoinCancel",
+            "[JumpBack]重连房间_确定",
+            "[JumpBack]进入游戏_加载中",
+            "[JumpBack]进入",
+            "[JumpBack]点击开始按钮",
+            "[JumpBack]取消",
+            "[JumpBack]点击空白处关闭",
+            "[JumpBack]领取物资",
+            "[JumpBack]关闭页面1",
+            "[JumpBack]关闭周历",
+            "[JumpBack]关闭超值礼包",
+            "[JumpBack]KinnaraFinishBatttle",
+            "[JumpBack]重试",
+            "[JumpBack]BattleEndReturn",
+            "[JumpBack]SweepEndConfirm"
+        ],
+        "on_error": [
+            "星垣_重启_停止"
+        ]
+    },
+    "星垣_结算卡住_停止": {
+        "action": "StopApp",
+        "package": "com.bilibili.yjzs.bili",
+        "post_delay": 1000,
+        "focus": true,
+        "focus_tip": "星垣异闻：结算页一直连接中，重启游戏后继续下一轮",
+        "focus_tip_color": "Red",
+        "next": [
+            "星垣_结算卡住_启动"
+        ]
+    },
+    "星垣_结算卡住_启动": {
+        "action": "StartApp",
+        "package": "com.bilibili.yjzs.bili/com.gsc.unityasdemo.PrivacyActivity",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "星垣_结算后主界面",
+            "[JumpBack]ReturnMainButton",
+            "[JumpBack]CreateTeamClose",
+            "[JumpBack]更新_确定",
+            "[JumpBack]QuickJoinCancel",
+            "[JumpBack]重连房间_确定",
+            "[JumpBack]进入游戏_加载中",
+            "[JumpBack]进入",
+            "[JumpBack]点击开始按钮",
+            "[JumpBack]取消",
+            "[JumpBack]点击空白处关闭",
+            "[JumpBack]领取物资",
+            "[JumpBack]关闭页面1",
+            "[JumpBack]关闭周历",
+            "[JumpBack]关闭超值礼包",
+            "[JumpBack]KinnaraFinishBatttle",
+            "[JumpBack]重试",
+            "[JumpBack]BattleEndReturn",
+            "[JumpBack]SweepEndConfirm"
+        ],
+        "on_error": [
+            "星垣_结算卡住_停止"
+        ]
+    }
+}
