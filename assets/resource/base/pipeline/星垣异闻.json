@@ -1,0 +1,766 @@
+{
+    "星垣讨伐": {
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_调度": {
+        "next": [
+            "星垣_断线弹窗",
+            "星垣_全员阵亡",
+            "星垣_在连战完成提示",
+            "星垣_在连战倒计时",
+            "星垣_在战斗结算页",
+            "星垣_在回复AP弹窗",
+            "星垣_在目标选择页",
+            "星垣_在支援选择页",
+            "星垣_在编队页",
+            "星垣_在活动房间",
+            "星垣_在活动列表",
+            "星垣_在主界面",
+            "星垣_在战斗中",
+            "星垣_在加载中",
+            "星垣_在模拟器桌面",
+            "星垣_广告跳过"
+        ],
+        "rate_limit": 300,
+        "timeout": 5000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_全员阵亡": {
+        "recognition": "OCR",
+        "expected": "全员重伤",
+        "roi": [
+            543,
+            88,
+            189,
+            75
+        ],
+        "action": "Click",
+        "target": [
+            611,
+            549,
+            52,
+            30
+        ],
+        "post_delay": 1000,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在连战完成提示": {
+        "recognition": "OCR",
+        "expected": "已完成",
+        "roi": [
+            485,
+            273,
+            292,
+            145
+        ],
+        "action": "Click",
+        "target": [
+            1010,
+            184,
+            1,
+            1
+        ],
+        "post_delay": 1200,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在战斗结算页": {
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": "战斗结算",
+                "roi": [
+                    70,
+                    25,
+                    300,
+                    60
+                ]
+            },
+            {
+                "recognition": "TemplateMatch",
+                "template": "Astral/结算返回.png",
+                "roi": [
+                    1050,
+                    610,
+                    230,
+                    110
+                ],
+                "threshold": 0.85
+            }
+        ],
+        "action": "Click",
+        "target": [
+            1179,
+            670,
+            1,
+            1
+        ],
+        "post_delay": 1500,
+        "next": [
+            "星垣_离开结算确认"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_任务结束": {
+        "action": "DoNothing",
+        "next": []
+    },
+    "星垣_在回复AP弹窗": {
+        "recognition": "OCR",
+        "expected": "回复AP",
+        "roi": [
+            560,
+            45,
+            180,
+            55
+        ],
+        "action": "Click",
+        "target": [
+            800,
+            421,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在目标选择页": {
+        "recognition": "OCR",
+        "expected": "推荐战力",
+        "roi": [
+            150,
+            400,
+            1000,
+            80
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "星垣_开始战斗"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_开始战斗": {
+        "recognition": "OCR",
+        "expected": "开始战斗",
+        "roi": [
+            245,
+            612,
+            180,
+            56
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在支援选择页": {
+        "recognition": "OCR",
+        "expected": [
+            "选择",
+            "支援",
+            "虚数体"
+        ],
+        "roi": [
+            578,
+            48,
+            200,
+            45
+        ],
+        "action": "Click",
+        "target": [
+            273,
+            339,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在编队页": {
+        "recognition": "OCR",
+        "expected": "出击",
+        "roi": [
+            1017,
+            542,
+            238,
+            160
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "星垣_确保连战开启"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_确保连战开启": {
+        "recognition": "TemplateMatch",
+        "template": "Astral/连战_关.png",
+        "roi": [
+            713,
+            594,
+            66,
+            40
+        ],
+        "action": "Click",
+        "target_method": "UniformInset",
+        "post_delay": 600,
+        "next": [
+            "星垣_确保连战开启",
+            "星垣_点连战设置"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "星垣_点连战设置"
+        ]
+    },
+    "星垣_点连战设置": {
+        "recognition": "TemplateMatch",
+        "template": "Astral/连战_开.png",
+        "roi": [
+            713,
+            594,
+            66,
+            40
+        ],
+        "action": "Click",
+        "target": [
+            836,
+            613,
+            1,
+            1
+        ],
+        "post_delay": 1000,
+        "next": [
+            "星垣_点连战次数框"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_确保连战开启"
+        ]
+    },
+    "星垣_点连战次数框": {
+        "recognition": "TemplateMatch",
+        "template": "Common/连战次数界面.png",
+        "roi": [
+            521,
+            109,
+            255,
+            94
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            237,
+            1,
+            1
+        ],
+        "post_delay": 500,
+        "next": [
+            "星垣_清空连战次数"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_点连战设置"
+        ]
+    },
+    "星垣_清空连战次数": {
+        "action": "ClickKey",
+        "key": 67,
+        "repeat": 6,
+        "repeat_delay": 60,
+        "post_delay": 100,
+        "next": [
+            "星垣_输入连战次数"
+        ]
+    },
+    "星垣_输入连战次数": {
+        "action": "InputText",
+        "input_text": "300",
+        "post_delay": 300,
+        "next": [
+            "星垣_点确定连战"
+        ]
+    },
+    "星垣_点确定连战": {
+        "recognition": "OCR",
+        "expected": "确定",
+        "roi": [
+            619,
+            518,
+            341,
+            173
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "星垣_出击"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_点确定连战"
+        ]
+    },
+    "星垣_出击": {
+        "recognition": "OCR",
+        "expected": "出击",
+        "roi": [
+            1017,
+            542,
+            238,
+            160
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "next": [
+            "星垣_进入加载"
+        ],
+        "timeout": 6000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在活动房间": {
+        "recognition": "OCR",
+        "expected": "探索点数",
+        "roi": [
+            60,
+            50,
+            480,
+            260
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "星垣_寻找讨伐入口",
+            "星垣_点传送门"
+        ],
+        "timeout": 2500,
+        "on_error": [
+            "星垣_右移一步"
+        ]
+    },
+    "星垣_寻找讨伐入口": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            690,
+            250,
+            480,
+            70
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "星垣_调度"
+        ],
+        "template": "Astral/讨伐告示牌.png"
+    },
+    "星垣_点传送门": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            690,
+            250,
+            480,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            758,
+            430,
+            1,
+            1
+        ],
+        "post_delay": 1500,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "星垣_调度"
+        ],
+        "template": "Astral/讨伐告示牌.png"
+    },
+    "星垣_右移一步": {
+        "action": "Click",
+        "target": [
+            395,
+            628,
+            1,
+            1
+        ],
+        "post_delay": 800,
+        "next": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在活动列表": {
+        "recognition": "TemplateMatch",
+        "template": "Astral/星垣异闻卡片.png",
+        "roi": [
+            740,
+            180,
+            320,
+            420
+        ],
+        "action": "Click",
+        "target": [
+            891,
+            391,
+            1,
+            1
+        ],
+        "post_delay": 3000,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在主界面": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "action": "Click",
+        "target": [
+            1199,
+            274,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在战斗中": {
+        "recognition": "OCR",
+        "expected": "回合",
+        "roi": [
+            0,
+            6,
+            237,
+            44
+        ],
+        "action": "DoNothing",
+        "post_delay": 1500,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在加载中": {
+        "recognition": "TemplateMatch",
+        "template": "Common/加载界面.png",
+        "roi": [
+            373,
+            155,
+            544,
+            413
+        ],
+        "action": "DoNothing",
+        "post_delay": 1200,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_进入加载": {
+        "recognition": "TemplateMatch",
+        "template": "Common/加载界面.png",
+        "roi": [
+            373,
+            155,
+            544,
+            413
+        ],
+        "action": "DoNothing",
+        "post_delay": 1200,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 20000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在连战倒计时": {
+        "recognition": "OCR",
+        "expected": "倒计时",
+        "roi": [
+            459,
+            267,
+            380,
+            196
+        ],
+        "action": "DoNothing",
+        "post_delay": 800,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_断线弹窗": {
+        "recognition": "OCR",
+        "expected": [
+            "连接失败",
+            "网络已断开"
+        ],
+        "roi": [
+            490,
+            303,
+            309,
+            78
+        ],
+        "action": "DoNothing",
+        "focus": true,
+        "focus_tip": "星垣异闻：检测到断线，重启游戏后自动继续",
+        "focus_tip_color": "Red",
+        "next": [
+            "星垣_重启_停止"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_重启_停止": {
+        "action": "StopApp",
+        "package": "com.orlesh.yjzs",
+        "post_delay": 1000,
+        "next": [
+            "星垣_重启_启动"
+        ]
+    },
+    "星垣_重启_启动": {
+        "action": "StartApp",
+        "package": "com.orlesh.yjzs/com.orlesh.sdkdemo.PrivateActivity",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "星垣_重启后主界面",
+            "[JumpBack]ReturnMainButton",
+            "[JumpBack]CreateTeamClose",
+            "[JumpBack]更新_确定",
+            "[JumpBack]QuickJoinCancel",
+            "[JumpBack]重连房间_确定",
+            "[JumpBack]进入游戏_加载中",
+            "[JumpBack]进入",
+            "[JumpBack]点击开始按钮",
+            "[JumpBack]取消",
+            "[JumpBack]点击空白处关闭",
+            "[JumpBack]领取物资",
+            "[JumpBack]关闭页面1",
+            "[JumpBack]关闭周历",
+            "[JumpBack]关闭超值礼包",
+            "[JumpBack]KinnaraFinishBatttle",
+            "[JumpBack]重试",
+            "[JumpBack]BattleEndReturn",
+            "[JumpBack]SweepEndConfirm"
+        ],
+        "on_error": [
+            "星垣_重启_停止"
+        ]
+    },
+    "星垣_重启后主界面": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_在模拟器桌面": {
+        "recognition": "TemplateMatch",
+        "template": "Astral/模拟器桌面_游戏中心.png",
+        "action": "DoNothing",
+        "focus": true,
+        "focus_tip": "星垣异闻：游戏不在前台，重启游戏后自动继续",
+        "focus_tip_color": "Red",
+        "next": [
+            "星垣_重启_停止"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_广告跳过": {
+        "recognition": "OCR",
+        "expected": [
+            "跳过",
+            "关闭广告",
+            "不再提醒",
+            "我知道了"
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 2000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    },
+    "星垣_离开结算确认": {
+        "recognition": "OCR",
+        "expected": "战斗结算",
+        "roi": [
+            70,
+            25,
+            300,
+            60
+        ],
+        "inverse": true,
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "星垣_结算卡住_停止"
+        ]
+    },
+    "星垣_结算卡住_停止": {
+        "action": "StopApp",
+        "package": "com.orlesh.yjzs",
+        "post_delay": 1000,
+        "focus": true,
+        "focus_tip": "星垣异闻：结算页一直连接中，重启游戏后继续下一轮",
+        "focus_tip_color": "Red",
+        "next": [
+            "星垣_结算卡住_启动"
+        ]
+    },
+    "星垣_结算卡住_启动": {
+        "action": "StartApp",
+        "package": "com.orlesh.yjzs/com.orlesh.sdkdemo.PrivateActivity",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "星垣_结算后主界面",
+            "[JumpBack]ReturnMainButton",
+            "[JumpBack]CreateTeamClose",
+            "[JumpBack]更新_确定",
+            "[JumpBack]QuickJoinCancel",
+            "[JumpBack]重连房间_确定",
+            "[JumpBack]进入游戏_加载中",
+            "[JumpBack]进入",
+            "[JumpBack]点击开始按钮",
+            "[JumpBack]取消",
+            "[JumpBack]点击空白处关闭",
+            "[JumpBack]领取物资",
+            "[JumpBack]关闭页面1",
+            "[JumpBack]关闭周历",
+            "[JumpBack]关闭超值礼包",
+            "[JumpBack]KinnaraFinishBatttle",
+            "[JumpBack]重试",
+            "[JumpBack]BattleEndReturn",
+            "[JumpBack]SweepEndConfirm"
+        ],
+        "on_error": [
+            "星垣_结算卡住_停止"
+        ]
+    },
+    "星垣_结算后主界面": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "星垣_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_调度"
+        ]
+    }
+}

@@ -54,7 +54,8 @@
         "interface/tasks/activity.json",
         "interface/tasks/monthly_card.json",
         "interface/tasks/high_diff_shop.json",
-        "interface/tasks/shop.json"
+        "interface/tasks/shop.json",
+        "interface/tasks/astral.json"
     ],
     "preset": [
         {
