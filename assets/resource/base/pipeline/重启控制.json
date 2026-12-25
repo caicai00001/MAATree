@@ -374,6 +374,7 @@
             "[JumpBack]关闭周历",
             "[JumpBack]KinnaraFinishBatttle",
             "[JumpBack]BattleEndReturn",
+            "[JumpBack]获得物资确定",
             "[JumpBack]SweepEndConfirm",
             "[JumpBack]QuickJoinCancel"
         ],
@@ -483,5 +484,33 @@
             144,
             69
         ]
+    },
+    "获得物资确定": {
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": "获得物资",
+                "roi": [
+                    520,
+                    60,
+                    240,
+                    60
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "expected": "确定",
+                "roi": [
+                    520,
+                    550,
+                    240,
+                    85
+                ]
+            }
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "post_delay": 800
     }
 }
