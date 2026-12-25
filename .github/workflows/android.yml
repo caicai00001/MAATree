@@ -106,10 +106,16 @@ jobs:
             --exclude='MaaCommonAssets/' --exclude='debug/' --exclude='config/' \
             "$resource_root/" "$payload_root/"
 
+          if [[ -d "$payload_root/interface/tasks" ]]; then
+            mkdir -p "$payload_root/tasks"
+            cp -a "$payload_root/interface/tasks/." "$payload_root/tasks/"
+            rm -rf "$payload_root/interface"
+          fi
+
           jq --arg version "$DISPLAY_VERSION" \
              --arg custom_title "${LAUNCHER_LABEL} ${DISPLAY_VERSION}" \
              --arg url "https://github.com/caicai00001/MAATree" \
-             '. + {"version": $version, "custom_title": $custom_title, "url": $url}' \
+             '. + {"version": $version, "custom_title": $custom_title, "url": $url, "import": ((.import // []) | map(sub("^interface/tasks/"; "tasks/")))}' \
              "$resource_root/interface.json" > "$payload_root/interface.json"
 
           echo "root=$payload_root" >> "$GITHUB_OUTPUT"
@@ -158,8 +164,26 @@ jobs:
           LAUNCHER_LABEL: ${{ steps.metadata.outputs.launcher_label }}
           APPLICATION_ID: ${{ steps.metadata.outputs.application_id }}
           DISPLAY_VERSION: ${{ steps.metadata.outputs.display_version }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_STORE_PASS: ${{ secrets.ANDROID_STORE_PASS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
         working-directory: mfa-source
         run: |
+          signing_args=()
+          keystore_path="$RUNNER_TEMP/release-${{ matrix.arch }}.keystore"
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" ]]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+            chmod 600 "$keystore_path"
+            signing_args+=(
+              "-p:AndroidKeyStore=true"
+              "-p:AndroidSigningKeyStore=$keystore_path"
+              "-p:AndroidSigningKeyAlias=$ANDROID_KEY_ALIAS"
+              "-p:AndroidSigningStorePass=env:ANDROID_STORE_PASS"
+              "-p:AndroidSigningKeyPass=env:ANDROID_KEY_PASS"
+            )
+          fi
+
           dotnet publish MFAAvalonia.Android/MFAAvalonia.Android.csproj \
             -c Release \
             -f net10.0-android \
@@ -172,8 +196,10 @@ jobs:
             "-p:ApplicationDisplayVersion=$DISPLAY_VERSION" \
             "-p:AndroidResourcePackageSource=$PAYLOAD_ROOT" \
             "-p:AndroidLauncherLabel=$LAUNCHER_LABEL" \
-            "-p:AndroidLauncherIcon=$LAUNCHER_ICON"
+            "-p:AndroidLauncherIcon=$LAUNCHER_ICON" \
+            "${signing_args[@]}"
 
+          rm -f "$keystore_path"
           grep -Rqs 'windowSplashScreenAnimatedIcon.*@drawable/Icon' MFAAvalonia.Android/Resources
 
       - name: Verify and collect Android APK
@@ -210,6 +236,16 @@ jobs:
           unzip -Z1 "$payload_archive" > "$payload_entries"
           grep -Eq '^interface\.jsonc?$' "$payload_entries"
           grep -Fxq 'resource/base/model/ocr/det.onnx' "$payload_entries"
+          python3 - "$payload_archive" <<'PY'
+          import json, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as zf:
+              names = set(zf.namelist())
+              iface = json.loads(zf.read("interface.json").decode("utf-8"))
+              missing = [p for p in iface.get("import", []) if p not in names]
+              if missing:
+                  raise SystemExit(f"[ERR] Missing imported interface files in package.zip: {missing}")
+              print(f"[OK] Verified {len(iface.get('import', []))} imported interface files in package.zip")
+          PY
 
           output_dir="$GITHUB_WORKSPACE/android-artifacts"
           mkdir -p "$output_dir"
