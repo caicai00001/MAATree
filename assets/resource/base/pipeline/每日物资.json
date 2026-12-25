@@ -175,74 +175,22 @@
         ]
     },
     "领取在线奖励_上排": {
-        "recognition": {
-            "type": "And",
-            "param": {
-                "all_of": [
-                    {
-                        "sub_name": "gold_block",
-                        "recognition": {
-                            "type": "ColorMatch",
-                            "param": {
-                                "roi": [
-                                    440,
-                                    260,
-                                    800,
-                                    55
-                                ],
-                                "method": 4,
-                                "lower": [
-                                    [
-                                        195,
-                                        165,
-                                        85
-                                    ]
-                                ],
-                                "upper": [
-                                    [
-                                        255,
-                                        240,
-                                        175
-                                    ]
-                                ],
-                                "count": 150,
-                                "connected": true
-                            }
-                        }
-                    },
-                    {
-                        "sub_name": "ribbon_shape",
-                        "recognition": {
-                            "type": "TemplateMatch",
-                            "param": {
-                                "roi": "gold_block",
-                                "roi_offset": [
-                                    -8,
-                                    -8,
-                                    16,
-                                    16
-                                ],
-                                "template": "Activity/在线奖励待领取.png",
-                                "threshold": 0.7,
-                                "green_mask": true
-                            }
-                        }
-                    }
-                ],
-                "box_index": 1
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    16,
-                    24,
-                    0,
-                    0
-                ]
-            }
-        },
+        "recognition": "TemplateMatch",
+        "roi": [
+            440,
+            255,
+            760,
+            45
+        ],
+        "template": "Activity/在线奖励待领取.png",
+        "threshold": 0.8,
+        "action": "Click",
+        "target_offset": [
+            0,
+            35,
+            0,
+            0
+        ],
         "max_hit": 12,
         "post_delay": 350,
         "next": [
@@ -257,74 +205,22 @@
         ]
     },
     "领取在线奖励_下排": {
-        "recognition": {
-            "type": "And",
-            "param": {
-                "all_of": [
-                    {
-                        "sub_name": "gold_block",
-                        "recognition": {
-                            "type": "ColorMatch",
-                            "param": {
-                                "roi": [
-                                    440,
-                                    440,
-                                    800,
-                                    55
-                                ],
-                                "method": 4,
-                                "lower": [
-                                    [
-                                        195,
-                                        165,
-                                        85
-                                    ]
-                                ],
-                                "upper": [
-                                    [
-                                        255,
-                                        240,
-                                        175
-                                    ]
-                                ],
-                                "count": 150,
-                                "connected": true
-                            }
-                        }
-                    },
-                    {
-                        "sub_name": "ribbon_shape",
-                        "recognition": {
-                            "type": "TemplateMatch",
-                            "param": {
-                                "roi": "gold_block",
-                                "roi_offset": [
-                                    -8,
-                                    -8,
-                                    16,
-                                    16
-                                ],
-                                "template": "Activity/在线奖励待领取.png",
-                                "threshold": 0.7,
-                                "green_mask": true
-                            }
-                        }
-                    }
-                ],
-                "box_index": 1
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    16,
-                    24,
-                    0,
-                    0
-                ]
-            }
-        },
+        "recognition": "TemplateMatch",
+        "roi": [
+            440,
+            435,
+            760,
+            55
+        ],
+        "template": "Activity/在线奖励待领取.png",
+        "threshold": 0.8,
+        "action": "Click",
+        "target_offset": [
+            0,
+            35,
+            0,
+            0
+        ],
         "max_hit": 10,
         "post_delay": 350,
         "next": [

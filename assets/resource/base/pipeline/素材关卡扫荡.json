@@ -89,7 +89,8 @@
             "type": "Click"
         },
         "next": [
-            "AddBPButton"
+            "AddBPButton",
+            "Sweep"
         ]
     },
     "SelectMaterailSwipeLeft": {

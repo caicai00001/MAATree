@@ -42,6 +42,7 @@
         "recognition": "TemplateMatch",
         "template": "Guild/行会页面.png",
         "threshold": 0.9,
+        "post_delay": 500,
         "next": [
             "判断是否需签到_行会页面内",
             "判断是否需捐赠_行会页面内",
@@ -112,11 +113,14 @@
     },
     "点两次加_1": {
         "recognition": "OCR",
-        "expected": "今日剩余",
+        "expected": [
+            "捐赠次数",
+            "今日剩余"
+        ],
         "roi": [
-            521,
+            480,
             456,
-            248,
+            289,
             62
         ],
         "action": "Click",
@@ -134,11 +138,14 @@
     },
     "点两次加_2": {
         "recognition": "OCR",
-        "expected": "今日剩余",
+        "expected": [
+            "捐赠次数",
+            "今日剩余"
+        ],
         "roi": [
-            521,
+            480,
             456,
-            248,
+            289,
             62
         ],
         "action": "Click",
@@ -156,11 +163,14 @@
     },
     "点两次加_3": {
         "recognition": "OCR",
-        "expected": "今日剩余",
+        "expected": [
+            "捐赠次数",
+            "今日剩余"
+        ],
         "roi": [
-            521,
+            480,
             456,
-            248,
+            289,
             62
         ],
         "action": "Click",
