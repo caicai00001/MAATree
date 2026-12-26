@@ -25,42 +25,53 @@
         "next": [
             "SelectMaterailFirst",
             "[JumpBack]SelectMaterailSwipeLeft"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "ReturnMain"
         ]
     },
     "SelectMaterailFirst": {
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "OCR",
             "param": {
                 "roi": [
-                    56,
-                    499,
-                    1152,
-                    40
+                    50,
+                    450,
+                    1180,
+                    75
                 ],
-                "template": "MaterailSweep/束身修行__144_503_101_33__94_453_201_133.png"
+                "expected": [
+                    "束身修行",
+                    "身修行",
+                    "修行"
+                ]
             }
         },
         "action": {
             "type": "Click"
         },
+        "post_delay": 800,
         "next": [
             "SelectMaterailSecond",
             "SelectMaterailFirst"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
         ]
     },
     "SelectMaterailSecond": {
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "OCR",
             "param": {
                 "roi": [
                     8,
                     185,
                     1240,
-                    352
+                    380
                 ],
-                "template": "MaterailSweep/训练特级__613_483_92_40__563_433_192_140.png",
-                "order_by": "Score",
-                "threshold": 0.75
+                "expected": "训练特级"
             }
         },
         "action": {
@@ -70,6 +81,10 @@
         "next": [
             "MaterailMain",
             "SelectMaterailSecond"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "ReturnMain"
         ]
     },
     "MaterailMain": {
@@ -94,6 +109,7 @@
         ]
     },
     "SelectMaterailSwipeLeft": {
+        "max_hit": 5,
         "action": {
             "type": "Swipe",
             "param": {
@@ -114,6 +130,7 @@
         }
     },
     "SelectMaterailSwipeRight": {
+        "max_hit": 5,
         "action": {
             "type": "Swipe",
             "param": {

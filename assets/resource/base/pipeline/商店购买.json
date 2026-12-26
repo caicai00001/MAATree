@@ -288,6 +288,7 @@
     },
     "商店_顶部栏左划": {
         "recognition": "DirectHit",
+        "max_hit": 3,
         "action": "Swipe",
         "begin": [
             900,
@@ -306,6 +307,7 @@
     },
     "商店_顶部栏右划": {
         "recognition": "DirectHit",
+        "max_hit": 3,
         "action": "Swipe",
         "begin": [
             300,

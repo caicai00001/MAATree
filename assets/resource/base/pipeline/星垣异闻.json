@@ -490,18 +490,33 @@
             65,
             58
         ],
-        "action": "Click",
-        "target": [
-            1199,
-            274,
-            1,
-            1
+        "action": "DoNothing",
+        "next": [
+            "星垣_主界面点限时活动"
         ],
-        "post_delay": 2000,
+        "timeout": 3000,
+        "on_error": [
+            "星垣_重启_停止"
+        ]
+    },
+    "星垣_主界面点限时活动": {
+        "recognition": "OCR",
+        "expected": [
+            "限时活动",
+            "限时"
+        ],
+        "roi": [
+            1060,
+            180,
+            215,
+            220
+        ],
+        "action": "Click",
+        "post_delay": 1500,
         "next": [
             "星垣_调度"
         ],
-        "timeout": 3000,
+        "timeout": 5000,
         "on_error": [
             "星垣_兜底恢复"
         ]

@@ -93,6 +93,12 @@
         "action": "DoNothing",
         "next": [
             "高难商店_进入紧那罗"
+        ],
+        "timeout": 8000,
+        "on_error": [
+            "高难商店_开关_终焉之影",
+            "高难商店_开关_真源神使",
+            "ReturnMain"
         ]
     },
     "高难商店_开关_终焉之影": {
@@ -100,7 +106,13 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
-            "高难商店_进入终焉之影"
+            "高难商店_进入终焉之影",
+            "[JumpBack]高难商店_滑动到真源神使"
+        ],
+        "timeout": 8000,
+        "on_error": [
+            "高难商店_开关_真源神使",
+            "ReturnMain"
         ]
     },
     "高难商店_开关_真源神使": {
@@ -108,16 +120,21 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "next": [
-            "高难商店_滑动到真源神使"
+            "高难商店_进入真源神使",
+            "[JumpBack]高难商店_滑动到真源神使"
+        ],
+        "timeout": 8000,
+        "on_error": [
+            "ReturnMain"
         ]
     },
     "高难商店_进入紧那罗": {
         "recognition": "OCR",
         "roi": [
-            20,
-            240,
-            460,
-            380
+            0,
+            220,
+            1280,
+            420
         ],
         "expected": [
             "紧那罗",
@@ -279,10 +296,10 @@
     "高难商店_进入终焉之影": {
         "recognition": "OCR",
         "roi": [
-            500,
-            240,
-            465,
-            380
+            0,
+            220,
+            1280,
+            420
         ],
         "expected": [
             "终焉之影",
@@ -443,6 +460,7 @@
     },
     "高难商店_滑动到真源神使": {
         "recognition": "DirectHit",
+        "max_hit": 2,
         "action": "Swipe",
         "begin": [
             1000,
@@ -457,18 +475,15 @@
             1
         ],
         "duration": 300,
-        "post_delay": 800,
-        "next": [
-            "高难商店_进入真源神使"
-        ]
+        "post_delay": 800
     },
     "高难商店_进入真源神使": {
         "recognition": "OCR",
         "roi": [
-            450,
-            240,
-            820,
-            380
+            0,
+            220,
+            1280,
+            420
         ],
         "expected": [
             "真源神使",

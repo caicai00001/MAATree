@@ -41,10 +41,12 @@
         "on_error": ["ReturnMain"]
     },
     "点击特许月卡": {
-        "recognition": "OCR",
-        "expected": ["特许关卡", "特许"],
-        "roi": [10, 185, 195, 85],
+        "recognition": "TemplateMatch",
+        "template": ["MonthlyCard/特许月卡tab.png"],
+        "threshold": 0.8,
+        "roi": [10, 210, 195, 100],
         "action": "Click",
+        "target_method": "UniformInset",
         "post_delay": 2000,
         "next": [
             "检查今日次数",
@@ -57,7 +59,7 @@
     "点击一键扫荡": {
         "recognition": "OCR",
         "expected": "一键扫荡",
-        "roi": [950, 540, 240, 110],
+        "roi": [1000, 550, 250, 100],
         "action": "Click",
         "post_delay": 2000,
         "next": [
