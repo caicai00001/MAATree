@@ -244,10 +244,68 @@
         "action": "DoNothing",
         "post_delay": 200,
         "next": [
+            "星垣_支援空位",
             "星垣_确保连战开启",
             "星垣_点连战设置"
         ],
         "timeout": 3000,
+        "on_error": [
+            "星垣_兜底恢复"
+        ]
+    },
+    "星垣_支援空位": {
+        "recognition": "TemplateMatch",
+        "template": "Astral/支援_空位.png",
+        "roi": [
+            790,
+            400,
+            320,
+            140
+        ],
+        "action": "Click",
+        "target": [
+            1040,
+            410,
+            1,
+            1
+        ],
+        "post_delay": 1000,
+        "next": [
+            "星垣_支援点击结果"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "星垣_确保连战开启"
+        ]
+    },
+    "星垣_支援点击结果": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "星垣_在支援选择页",
+            "星垣_支援仍空"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_重启_停止"
+        ]
+    },
+    "星垣_支援仍空": {
+        "recognition": "TemplateMatch",
+        "template": "Astral/支援_空位.png",
+        "roi": [
+            790,
+            400,
+            320,
+            140
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "星垣_重启_停止"
+        ],
+        "timeout": 800,
         "on_error": [
             "星垣_兜底恢复"
         ]
@@ -490,6 +548,25 @@
             65,
             58
         ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "星垣_点限时活动"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "星垣_兜底恢复"
+        ]
+    },
+    "星垣_点限时活动": {
+        "recognition": "OCR",
+        "expected": "限时活动",
+        "roi": [
+            1115,
+            245,
+            160,
+            55
+        ],
         "action": "Click",
         "target": [
             1199,
@@ -501,9 +578,9 @@
         "next": [
             "星垣_调度"
         ],
-        "timeout": 3000,
+        "timeout": 1500,
         "on_error": [
-            "星垣_兜底恢复"
+            "星垣_重启_停止"
         ]
     },
     "星垣_在战斗中": {
