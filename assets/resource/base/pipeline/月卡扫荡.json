@@ -43,7 +43,7 @@
     "点击特许月卡": {
         "recognition": "TemplateMatch",
         "template": ["MonthlyCard/特许月卡tab.png"],
-        "threshold": 0.8,
+        "threshold": 0.88,
         "roi": [10, 210, 195, 100],
         "action": "Click",
         "target_method": "UniformInset",
@@ -53,7 +53,7 @@
             "点击一键扫荡",
             "点击特许月卡"
         ],
-        "timeout": 15000,
+        "timeout": 10000,
         "on_error": ["ReturnMain"]
     },
     "点击一键扫荡": {
@@ -81,10 +81,12 @@
         "on_error": ["检查今日次数"]
     },
     "检查今日次数": {
-        "recognition": "OCR",
-        "expected": "(\\d+)\\s*关",
-        "condition": "$1 == 0",
-        "roi": [230, 570, 360, 75],
+        "recognition": "ColorMatch",
+        "method": 4,
+        "lower": [70, 55, 35],
+        "upper": [115, 100, 75],
+        "count": 2000,
+        "roi": [1045, 580, 160, 40],
         "next": [
             "扫荡完成返回主页"
         ],

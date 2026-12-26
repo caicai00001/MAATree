@@ -36,7 +36,8 @@
                             "expected": [
                                 "束身修行",
                                 "身修行",
-                                "修行"
+                                "修行",
+                                "强化素材"
                             ]
                         },
                         "SelectMaterailSecond": {
@@ -51,7 +52,8 @@
                             "expected": [
                                 "束身修行",
                                 "身修行",
-                                "修行"
+                                "修行",
+                                "强化素材"
                             ]
                         },
                         "SelectMaterailSecond": {
@@ -68,7 +70,9 @@
                                 "雾水",
                                 "零水",
                                 "雯水",
-                                "帜焰"
+                                "帜焰",
+                                "火属性",
+                                "水属性"
                             ]
                         },
                         "SelectMaterailSecond": {
@@ -85,7 +89,9 @@
                                 "雾水",
                                 "零水",
                                 "雯水",
-                                "帜焰"
+                                "帜焰",
+                                "火属性",
+                                "水属性"
                             ]
                         },
                         "SelectMaterailSecond": {
@@ -100,7 +106,9 @@
                             "expected": [
                                 "崭岩驰风",
                                 "岩驰风",
-                                "驰风"
+                                "驰风",
+                                "地属性",
+                                "风属性"
                             ]
                         },
                         "SelectMaterailSecond": {
@@ -115,7 +123,9 @@
                             "expected": [
                                 "崭岩驰风",
                                 "岩驰风",
-                                "驰风"
+                                "驰风",
+                                "地属性",
+                                "风属性"
                             ]
                         },
                         "SelectMaterailSecond": {
@@ -129,7 +139,9 @@
                         "SelectMaterailFirst": {
                             "expected": [
                                 "胧光迷暗",
-                                "迷暗"
+                                "迷暗",
+                                "光属性",
+                                "暗属性"
                             ]
                         },
                         "SelectMaterailSecond": {
@@ -143,7 +155,9 @@
                         "SelectMaterailFirst": {
                             "expected": [
                                 "胧光迷暗",
-                                "迷暗"
+                                "迷暗",
+                                "光属性",
+                                "暗属性"
                             ]
                         },
                         "SelectMaterailSecond": {

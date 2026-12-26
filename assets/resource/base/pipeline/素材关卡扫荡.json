@@ -24,9 +24,10 @@
         },
         "next": [
             "SelectMaterailFirst",
+            "[JumpBack]SelectMaterailSwipeRight",
             "[JumpBack]SelectMaterailSwipeLeft"
         ],
-        "timeout": 10000,
+        "timeout": 12000,
         "on_error": [
             "ReturnMain"
         ]
@@ -36,15 +37,16 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    50,
-                    450,
-                    1180,
-                    75
+                    20,
+                    190,
+                    1240,
+                    345
                 ],
                 "expected": [
                     "束身修行",
                     "身修行",
-                    "修行"
+                    "修行",
+                    "强化素材"
                 ]
             }
         },
@@ -109,7 +111,7 @@
         ]
     },
     "SelectMaterailSwipeLeft": {
-        "max_hit": 5,
+        "max_hit": 3,
         "action": {
             "type": "Swipe",
             "param": {
@@ -125,12 +127,12 @@
                     27,
                     27
                 ],
-                "duration": 1000
+                "duration": 500
             }
         }
     },
     "SelectMaterailSwipeRight": {
-        "max_hit": 5,
+        "max_hit": 2,
         "action": {
             "type": "Swipe",
             "param": {
@@ -146,7 +148,7 @@
                     27,
                     27
                 ],
-                "duration": 1000
+                "duration": 500
             }
         }
     }
