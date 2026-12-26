@@ -47,9 +47,7 @@ description: >-
    - 将各开关节点串在目标步骤前（如 `打开off` → 各个设置节点 → `点击连战次数`）。
    - 默认不强制改动的开关设 `"enabled": false`；对应选项的 `"不修改"` case 设 `"pipeline_override": {}`。
    - `"开启"` / `"关闭"` case 通过 `pipeline_override` 设为 `"enabled": true` 并指定目标待翻转状态的模板（如要开启则匹配 `Common/off.png`，要关闭则匹配 `Common/on.png`；若已处于目标状态则不匹配并自动跳过）。
-2. **安全实机回归**：
-   - 编写临时 `override.json`，将后续会进入战斗或消耗资源的节点覆盖为 `{"recognition": "DirectHit", "action": "DoNothing", "next": []}`。
-   - 跑完后用 `tools/screencap.py` 截图肉眼确认 UI 状态翻转，再跑一轮恢复原状并清理 `debug_maactl/` 下的临时测试文件。
+2. **选项状态验证**：按第 6.3 节先向用户确认回归方式；若仅验证 UI 开关翻转，跑完后用 `tools/screencap.py` 截图确认状态，并再跑一轮恢复原状。
 
 ## 6. 回归测试超时与防死循环规范
 
@@ -58,3 +56,12 @@ description: >-
    - 若后台任务超过预期时间未结束，立即用 `manage_task`（`status`）或读取 `debug_maactl/pyrun/maafw.log` 末尾确认是否在同一节点循环；确认卡死后立即 `kill` 并截图排查。
 2. **避免 `[JumpBack]` 无限重置超时**：
    - 在 `[JumpBack]` 中放置“取消/关闭弹窗”等节点时，必须确保其识别目标与下层弹窗互斥（或为目标节点设置有限跳出路径），防止弹窗被上层遮挡或点击无效时无限触发 `[JumpBack]` 重置 `timeout`。
+3. **回归方式确认与多轮端到端验收规范**：
+   - **先询问用户回归方式**：涉及会进入战斗或消耗资源的任务，开跑前先向用户确认采用「**完整实机回归**（不跳过结算，实耗资源走完闭环）」还是「**安全回归**（用临时 `override.json` 将战斗/消耗节点覆盖为 `{"recognition": "DirectHit", "action": "DoNothing", "next": []}`，仅验证前置导航与开关翻转）」。
+   - **验收口径**：若采用完整实机回归（或用户已明确测试账号资源允许），必须实跑完整真实动作与结算确认流程，**禁止仅靠 `DoNothing` 覆盖充当端到端验收**。
+   - **多轮回归与发版节奏**：每次改动至少覆盖多轮不同分支/边界（如不同位置卡片、有次数态 vs 0 次数/置灰态/资源不足态），测试后清理 `debug_maactl/` 临时文件；确认全链路跑稳后再集中发版，**禁止修一个小点就频繁打 tag**。
+
+## 7. Git 提交与同步规范
+
+1. **Commit Message 格式**：保留 `fix:` / `feat:` / `docs:` 等前缀，**后面的更新说明统一使用中文**，让用户能直接看懂更新通知。
+2. **校验与多目录同步**：修改 `assets/` 后先执行 `python tools/validate.py` 通过，再同步至 `D:\assist\MAATree-win-x86_64-local` 与 `D:\assist\MAATree-win-x86_64-v2.6.4`（涉及新增子目录时需先创建目标目录再复制）。
