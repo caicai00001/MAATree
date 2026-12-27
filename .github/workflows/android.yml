@@ -19,7 +19,7 @@ env:
   LAUNCHER_ICON: assets/logo.png
   RESOURCE_ROOT: assets
   MFA_REPOSITORY: MaaXYZ/MFAAvalonia
-  MFA_REF: master
+  MFA_REF: v2.17.0-beta.2
 
 concurrency:
   group: android-${{ github.ref }}
@@ -53,6 +53,10 @@ jobs:
           repository: ${{ env.MFA_REPOSITORY }}
           ref: ${{ env.MFA_REF }}
           path: mfa-source
+
+      - name: Apply Android resource-update patch
+        shell: bash
+        run: git -C mfa-source apply ../resource-source/patches/android-resource-update.patch
 
       - name: Setup workflow Python
         uses: actions/setup-python@v5

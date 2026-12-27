@@ -1,0 +1,84 @@
+diff --git a/MFAAvalonia/Helper/Updates/GitHubAssetPriority.cs b/MFAAvalonia/Helper/Updates/GitHubAssetPriority.cs
+index 170cc43..088359a 100644
+--- a/MFAAvalonia/Helper/Updates/GitHubAssetPriority.cs
++++ b/MFAAvalonia/Helper/Updates/GitHubAssetPriority.cs
+@@ -8,10 +8,17 @@ internal static class GitHubAssetPriority
+     // Match whole labels, not project names. Keep x86_64 together before splitting on '_'.
+     private static readonly Regex Labels = new(@"[a-z0-9]+", RegexOptions.CultureInvariant);
+ 
+-    public static int Rank(string? name, string os, string family, string arch)
++    public static int Rank(string? name, string os, string family, string arch, bool preferResourcePackage = false)
+     {
+         if (string.IsNullOrWhiteSpace(name)) return -1;
+         var file = name.ToLowerInvariant();
++        if (preferResourcePackage && os == "android"
++            && file.EndsWith(".zip", StringComparison.Ordinal)
++            && file.Contains("resource", StringComparison.Ordinal)
++            && !file.Contains("patch", StringComparison.Ordinal))
++        {
++            return 100;
++        }
+         if (file.EndsWith(".apk", StringComparison.Ordinal) != (os == "android")
+             || file.EndsWith(".sha256", StringComparison.Ordinal) || file.EndsWith(".sig", StringComparison.Ordinal)
+             || file.EndsWith(".sha512", StringComparison.Ordinal) || file.EndsWith(".asc", StringComparison.Ordinal))
+diff --git a/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs b/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs
+index b484fa0..e4f8cf6 100644
+--- a/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs
++++ b/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs
+@@ -307,7 +307,7 @@ public static partial class VersionChecker
+             Instances.InstanceTabBarViewModel.ActiveTab?.TaskQueueViewModel.ClearDownloadProgress();
+             return;
+         }
+-        if (OperatingSystem.IsAndroid() && !isLocalPackage && string.IsNullOrWhiteSpace(sha256))
++        if (OperatingSystem.IsAndroid() && !isLocalPackage && downloadUrl.EndsWith(".apk", StringComparison.OrdinalIgnoreCase) && string.IsNullOrWhiteSpace(sha256))
+         {
+             Dismiss(sukiToast);
+             ToastHelper.Warn(LangKeys.Warning.ToLocalization(), "Android APK Release 未提供 SHA256 digest，已拒绝下载。", -1);
+@@ -338,7 +338,7 @@ public static partial class VersionChecker
+         var tempPath = AppPaths.TempResourceUpdateDirectory;
+         Directory.CreateDirectory(tempPath);
+         var debugSessionId = DateTime.Now.ToString("yyyyMMddHHmmss");
+-        string fileExtension = OperatingSystem.IsAndroid() ? ".apk" : GetFileExtensionFromUrl(downloadUrl);
++        string fileExtension = GetFileExtensionFromUrl(downloadUrl);
+         if (string.IsNullOrEmpty(fileExtension))
+         {
+             fileExtension = ".zip";
+@@ -409,7 +409,7 @@ public static partial class VersionChecker
+             Instances.RootViewModel.SetUpdating(false);
+             return;
+         }
+-        if (OperatingSystem.IsAndroid())
++        if (OperatingSystem.IsAndroid() && tempZipFilePath.EndsWith(".apk", StringComparison.OrdinalIgnoreCase))
+         {
+             if (!tempZipFilePath.EndsWith(".apk", StringComparison.OrdinalIgnoreCase))
+             {
+diff --git a/MFAAvalonia/Helper/Updates/VersionChecker.Versions.cs b/MFAAvalonia/Helper/Updates/VersionChecker.Versions.cs
+index 0894ea8..79c3282 100644
+--- a/MFAAvalonia/Helper/Updates/VersionChecker.Versions.cs
++++ b/MFAAvalonia/Helper/Updates/VersionChecker.Versions.cs
+@@ -491,7 +491,7 @@ public static partial class VersionChecker
+                             Name = asset["name"]?.ToString(),
+                             Sha256 = ExtractSha256FromDigest(asset["digest"]?.ToString())
+                         })
+-                        .Select(a => new { a.Url, a.Name, a.Sha256, Priority = GitHubAssetPriority.Rank(a.Name, osPlatform, osFamily, cpuArch) })
++                        .Select(a => new { a.Url, a.Name, a.Sha256, Priority = GitHubAssetPriority.Rank(a.Name, osPlatform, osFamily, cpuArch, preferResourcePackage: !repo.Equals("MFAAvalonia", StringComparison.OrdinalIgnoreCase)) })
+                         .Where(a => !string.IsNullOrWhiteSpace(a.Url) && a.Priority >= 0)
+                         .OrderByDescending(a => a.Priority)
+                         .ToList();
+diff --git a/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs b/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs
+index 744bceb..8a5b437 100644
+--- a/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs
++++ b/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs
+@@ -52,6 +52,12 @@ public partial class VersionUpdateSettingsUserControlModel : ViewModelBase
+ 
+     public void RefreshDebugActionsVisibility()
+     {
++        if (OperatingSystem.IsAndroid())
++        {
++            ShowLocalPackageUpdate = true;
++            return;
++        }
++
+         if (ConfigurationManager.Current.TryGetValue<bool>("Debug", out var debugValue))
+         {
+             ShowLocalPackageUpdate = debugValue;
