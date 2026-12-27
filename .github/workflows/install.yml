@@ -247,6 +247,35 @@ jobs:
           name: MAATree-MXU-win-${{ matrix.arch }}
           path: "install-mxu"
 
+  resource_packages:
+    if: ${{ needs.meta.outputs.is_release == 'true' }}
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure OCR models and build resource packages
+        shell: bash
+        run: |
+          python tools/configure.py
+          python tools/ci/build_resource_packages.py \
+            --tag "${{ needs.meta.outputs.tag }}" \
+            --out-dir "resource-packages"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MAATree-resource-packages
+          path: "resource-packages"
+
   android:
     if: ${{ needs.meta.outputs.is_release == 'true' }}
     needs: meta
@@ -280,7 +309,7 @@ jobs:
 
   release:
     if: ${{ needs.meta.outputs.is_release == 'true' }}
-    needs: [meta, windows, windows_mxu, android, changelog]
+    needs: [meta, windows, windows_mxu, resource_packages, android, changelog]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -291,7 +320,10 @@ jobs:
         run: |
           cd assets
           for f in *; do
-            if compgen -G "$f/*.apk" > /dev/null; then
+            if [[ $f == "MAATree-resource-packages" ]]; then
+              mv "$f"/*.zip .
+              rm -rf "$f"
+            elif compgen -G "$f/*.apk" > /dev/null; then
               mv "$f"/*.apk .
               mv "$f"/*.sha256 . 2>/dev/null || true
               rm -rf "$f"

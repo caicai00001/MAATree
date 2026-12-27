@@ -77,6 +77,13 @@
 - [常见问题](./docs/zh_cn/manual/常见问题.md)
 - 更多文档请前往 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 主仓库查看
 
+### PC 端纯资源包 / 增量更新说明
+
+从对应 Release 起，除完整客户端压缩包外，还会额外附带两个小体积资源包（支持在 MFAAvalonia 中直接拖放更新）：
+
+- **`MAATree-resource-<tag>.zip`**（全量纯资源包，约 21.5 MB）：包含完整 `interface.json + interface/ + resource/`（含单份 OCR 模型），**支持任意旧版本跨级更新**，下载后直接拖入 MFAAvalonia 窗口确认即可。
+- **`MAATree-resource-patch-<tag>.zip`**（增量补丁包，通常数 KB~数百 KB）：包含 `changes.json` 与本版变更文件，**仅适用于从紧邻上一版本升级**（同样拖入 MFAAvalonia 窗口即可；若跨多个版本请改用全量纯资源包）。
+
 ---
 
 ## Android APK 签名校验
