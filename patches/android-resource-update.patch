@@ -66,7 +66,7 @@ index 0894ea8..79c3282 100644
                          .OrderByDescending(a => a.Priority)
                          .ToList();
 diff --git a/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs b/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs
-index 744bceb..8a5b437 100644
+index 744bceb..7ea579f 100644
 --- a/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs
 +++ b/MFAAvalonia/ViewModels/UsersControls/Settings/VersionUpdateSettingsUserControlModel.cs
 @@ -52,6 +52,12 @@ public partial class VersionUpdateSettingsUserControlModel : ViewModelBase
@@ -82,3 +82,24 @@ index 744bceb..8a5b437 100644
          if (ConfigurationManager.Current.TryGetValue<bool>("Debug", out var debugValue))
          {
              ShowLocalPackageUpdate = debugValue;
+@@ -312,8 +318,19 @@ public partial class VersionUpdateSettingsUserControlModel : ViewModelBase
+             ]
+         });
+ 
+-        if (result is { Count: > 0 } && result[0].TryGetLocalPath() is { } path)
++        if (result is { Count: > 0 })
+         {
++            var file = result[0];
++            var path = file.TryGetLocalPath();
++            if (string.IsNullOrWhiteSpace(path) || !System.IO.File.Exists(path))
++            {
++                System.IO.Directory.CreateDirectory(AppPaths.TempResourceUpdateDirectory);
++                var safeName = string.IsNullOrWhiteSpace(file.Name) ? "local_package.zip" : System.IO.Path.GetFileName(file.Name);
++                path = System.IO.Path.Combine(AppPaths.TempResourceUpdateDirectory, safeName);
++                await using var src = await file.OpenReadAsync();
++                await using var dst = System.IO.File.Create(path);
++                await src.CopyToAsync(dst);
++            }
+             VersionChecker.UpdateResourceFromLocalPackageAsync(path);
+         }
+     }
