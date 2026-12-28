@@ -1,0 +1,378 @@
+diff --git a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
+index e93b977..046943e 100644
+--- a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
++++ b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
+@@ -250,7 +250,8 @@
+                                 Background="{DynamicResource SukiCardBackground}"
+                                 BorderBrush="{DynamicResource SukiControlBorderBrush}" BorderThickness="1"
+                                 ContextMenu="{StaticResource MobileTaskMenu}"
+-                                ContextRequested="TaskItem_OnContextRequested">
++                                ContextRequested="TaskItem_OnContextRequested"
++                                PointerPressed="TaskItem_OnPointerPressed">
+                             <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,22">
+                                 <CheckBox IsThreeState="True" MinWidth="40"
+                                           IsEnabled="{Binding CanToggleCheck}"
+diff --git a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs
+index 5d81bc9..55b934f 100644
+--- a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs
++++ b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs
+@@ -4,12 +4,14 @@ using System.IO;
+ using System.Linq;
+ using System.Threading;
+ using System.Threading.Tasks;
++using Avalonia;
+ using Avalonia.Controls;
+ using Avalonia.Input;
+ using Avalonia.Input.Platform;
+ using Avalonia.Interactivity;
+ using Avalonia.Media.Imaging;
+ using Avalonia.Threading;
++using Avalonia.VisualTree;
+ using MaaFramework.Binding;
+ using MFAAvalonia.Configuration;
+ using MFAAvalonia.Extensions;
+@@ -360,12 +362,22 @@ public partial class MobileTaskQueueView : UserControl
+         viewModel.TryApplyTaskEdit(candidate);
+     }
+ 
++    private void TaskItem_OnPointerPressed(object? sender, PointerPressedEventArgs e)
++    {
++        // Android 长按不会走桌面端的右键 PointerPressed 分支，也不会带 PlacementTarget 触发 ContextRequested；
++        // 在手指按下时先记录任务项，供菜单 Opening 时解析。
++        if (sender is Control { DataContext: DragItemViewModel item })
++            _lastTaskMenuItem = item;
++    }
++
+     private void TaskItem_OnContextRequested(object? sender, ContextRequestedEventArgs e)
+     {
+-        if (sender is not Control { DataContext: DragItemViewModel item } control
++        if (sender is not Control control
+             || control.ContextMenu is not ContextMenu menu)
+             return;
+ 
++        var item = control.DataContext as DragItemViewModel
++                   ?? ResolveTaskItemFromPlacementTarget(control);
+         _lastTaskMenuItem = item;
+         menu.DataContext = item;
+         ApplyTaskMenuEnabledStates(menu, item);
+@@ -376,11 +388,33 @@ public partial class MobileTaskQueueView : UserControl
+         if (sender is not ContextMenu menu)
+             return;
+ 
+-        var item = _lastTaskMenuItem ?? menu.DataContext as DragItemViewModel;
++        // ContextMenu 作为 StaticResource 会被复用，Android 触摸长按时 PlacementTarget 为空且
++        // ContextRequested 不触发，因此优先取按下时记录的 _lastTaskMenuItem，再退回视觉树 / 菜单 DataContext。
++        var item = ResolveTaskItemFromPlacementTarget(menu.PlacementTarget)
++                   ?? _lastTaskMenuItem
++                   ?? menu.DataContext as DragItemViewModel;
++        _lastTaskMenuItem = item;
+         menu.DataContext = item;
+         ApplyTaskMenuEnabledStates(menu, item);
+     }
+ 
++    private static DragItemViewModel? ResolveTaskItemFromPlacementTarget(Control? placementTarget)
++    {
++        if (placementTarget?.DataContext is DragItemViewModel vm)
++            return vm;
++
++        var current = placementTarget as Visual;
++        while (current != null)
++        {
++            if (current is StyledElement { DataContext: DragItemViewModel itemVm })
++                return itemVm;
++
++            current = current.GetVisualParent();
++        }
++
++        return null;
++    }
++
+     private static void ApplyTaskMenuEnabledStates(ContextMenu menu, DragItemViewModel? item)
+     {
+         var menuItems = menu.Items?.OfType<MenuItem>().ToList();
+diff --git a/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml b/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml
+index fef063c..c94be6c 100644
+--- a/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml
++++ b/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml
+@@ -143,7 +143,7 @@
+         </DataTemplate>
+     </UserControl.Resources>
+ 
+-    <StackPanel Margin="15,10,15,0" Orientation="Vertical" Width="420">
++    <StackPanel x:Name="RootPanel" Margin="15,10,15,0" Orientation="Vertical" Width="420">
+         <StackPanel Height="26" Orientation="Horizontal">
+             <TextBlock FontSize="12" FontWeight="Medium"
+                        Text="{markup:I18n {x:Static helper:LangKeys.Task}}"
+@@ -160,7 +160,7 @@
+             </TextBox.InnerRightContent>
+         </TextBox>
+ 
+-        <ScrollViewer Height="200" Margin="5">
++        <ScrollViewer x:Name="TaskScrollViewer" Height="200" Margin="5" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+             <StackPanel Spacing="6">
+                 <ItemsControl ItemsSource="{Binding Groups}" IsVisible="{Binding HasGroups}">
+                     <ItemsControl.ItemTemplate>
+diff --git a/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs b/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs
+index 278c49e..f0c236a 100644
+--- a/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs
++++ b/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs
+@@ -1,3 +1,4 @@
++using Avalonia;
+ using Avalonia.Controls;
+ using Avalonia.Input;
+ using Avalonia.Interactivity;
+@@ -9,6 +10,14 @@ namespace MFAAvalonia.Views.UserControls;
+ 
+ public partial class AddTaskDialogView : UserControl
+ {
++    private const double MaxPanelWidth = 420;
++    // Horizontal chrome around the content on a compact (phone) host:
++    // SukiDialogHost side margin (12) + dialog content padding (14) + view-model scroll margin (15), both sides.
++    private const double CompactChromeWidth = 82;
++    private const double CompactBreakpoint = 600;
++
++    private TopLevel? _observedTopLevel;
++
+     public AddTaskDialogView()
+     {
+         InitializeComponent();
+@@ -19,6 +28,52 @@ public partial class AddTaskDialogView : UserControl
+         };
+     }
+ 
++    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
++    {
++        base.OnAttachedToVisualTree(e);
++        if (TopLevel.GetTopLevel(this) is { } topLevel)
++        {
++            _observedTopLevel = topLevel;
++            topLevel.SizeChanged += TopLevel_OnSizeChanged;
++            UpdateResponsiveMetrics(topLevel.ClientSize);
++        }
++    }
++
++    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
++    {
++        if (_observedTopLevel is { } topLevel)
++        {
++            topLevel.SizeChanged -= TopLevel_OnSizeChanged;
++            _observedTopLevel = null;
++        }
++        base.OnDetachedFromVisualTree(e);
++    }
++
++    private void TopLevel_OnSizeChanged(object? sender, SizeChangedEventArgs e)
++    {
++        if (sender is TopLevel topLevel)
++            UpdateResponsiveMetrics(topLevel.ClientSize);
++    }
++
++    private void UpdateResponsiveMetrics(Size clientSize)
++    {
++        if (clientSize.Width <= 0 || clientSize.Height <= 0)
++            return;
++
++        if (clientSize.Width < CompactBreakpoint)
++        {
++            RootPanel.Width = Math.Max(200, Math.Min(MaxPanelWidth, clientSize.Width - CompactChromeWidth));
++            RootPanel.Margin = new Thickness(0, 6, 0, 0);
++            TaskScrollViewer.Height = Math.Clamp(clientSize.Height * 0.32, 180, 280);
++        }
++        else
++        {
++            RootPanel.Width = MaxPanelWidth;
++            RootPanel.Margin = new Thickness(15, 10, 15, 0);
++            TaskScrollViewer.Height = 200;
++        }
++    }
++
+     private void SearchBar_OnSearchStarted(object sender, RoutedEventArgs e)
+     {
+         if (DataContext is AddTaskDialogViewModel vm)
+diff --git a/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs b/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs
+index e102f57..6f329b7 100644
+--- a/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs
++++ b/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs
+@@ -1,11 +1,57 @@
++using Avalonia;
+ using Avalonia.Controls;
++using System;
+ 
+ namespace MFAAvalonia.Views.UserControls;
+ 
+ public partial class TaskRemarkDialogView : UserControl
+ {
++    private const double DefaultMinWidth = 380;
++    // Same compact chrome budget as AddTaskDialogView (host 12 + dialog padding 14 + view-model margin 15, both sides).
++    private const double CompactChromeWidth = 82;
++    private const double CompactBreakpoint = 600;
++
++    private TopLevel? _observedTopLevel;
++
+     public TaskRemarkDialogView()
+     {
+         InitializeComponent();
+     }
+-}
+\ No newline at end of file
++
++    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
++    {
++        base.OnAttachedToVisualTree(e);
++        if (TopLevel.GetTopLevel(this) is { } topLevel)
++        {
++            _observedTopLevel = topLevel;
++            topLevel.SizeChanged += TopLevel_OnSizeChanged;
++            UpdateMinWidth(topLevel.ClientSize.Width);
++        }
++    }
++
++    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
++    {
++        if (_observedTopLevel is { } topLevel)
++        {
++            topLevel.SizeChanged -= TopLevel_OnSizeChanged;
++            _observedTopLevel = null;
++        }
++        base.OnDetachedFromVisualTree(e);
++    }
++
++    private void TopLevel_OnSizeChanged(object? sender, SizeChangedEventArgs e)
++    {
++        if (sender is TopLevel topLevel)
++            UpdateMinWidth(topLevel.ClientSize.Width);
++    }
++
++    private void UpdateMinWidth(double clientWidth)
++    {
++        if (clientWidth <= 0)
++            return;
++
++        MinWidth = clientWidth < CompactBreakpoint
++            ? Math.Max(200, Math.Min(DefaultMinWidth, clientWidth - CompactChromeWidth))
++            : DefaultMinWidth;
++    }
++}
+diff --git a/MFAAvalonia/Views/UserControls/UpdateToastContentView.axaml b/MFAAvalonia/Views/UserControls/UpdateToastContentView.axaml
+index ae0e739..7468a94 100644
+--- a/MFAAvalonia/Views/UserControls/UpdateToastContentView.axaml
++++ b/MFAAvalonia/Views/UserControls/UpdateToastContentView.axaml
+@@ -5,7 +5,7 @@
+     xmlns:extensions="clr-namespace:MFAAvalonia.Extensions"
+     x:Class="MFAAvalonia.Views.UserControls.UpdateToastContentView"
+     x:DataType="x:String">
+-    <Border MinHeight="56" MaxHeight="280" Width="340" Margin="0,0,8,0">
++    <Border MinHeight="56" MaxHeight="280" MaxWidth="340" HorizontalAlignment="Stretch" Margin="0,0,8,0">
+         <full:MarkdownScrollViewer
+             Markdown="{Binding}"
+             EnableVirtualization="True"
+diff --git a/SukiUI/Controls/Hosts/SukiDialogHost.cs b/SukiUI/Controls/Hosts/SukiDialogHost.cs
+index 90013b8..0722c5d 100644
+--- a/SukiUI/Controls/Hosts/SukiDialogHost.cs
++++ b/SukiUI/Controls/Hosts/SukiDialogHost.cs
+@@ -28,7 +28,42 @@ namespace SukiUI.Controls
+         // All animation state, trajectories and the shake spring live over there.
+         private readonly SukiDialogMotion _anim;
+ 
+-        public SukiDialogHost() => _anim = new(() => Profile);
++        public SukiDialogHost()
++        {
++            _anim = new(() => Profile);
++            SizeChanged += (_, _) => ApplyDialogConstraints();
++        }
++
++        // Keeps the open dialog inside the host: on phones (narrow hosts) the surface shrinks to
++        // the available width/height instead of overflowing the screen, and switches to the
++        // compact padding variant. Re-evaluated when the host resizes (rotation, soft keyboard, ...).
++        private void ApplyDialogConstraints()
++        {
++            if (Dialog is not SukiDialog dialog)
++                return;
++            double width = Bounds.Width;
++            double height = Bounds.Height;
++            if (width <= 0 || height <= 0)
++                return;
++
++            bool compact = width < 600;
++            if (compact)
++            {
++                if (!dialog.Classes.Contains("compact"))
++                    dialog.Classes.Add("compact");
++            }
++            else
++            {
++                dialog.Classes.Remove("compact");
++            }
++
++            double sideMargin = compact ? 12 : 24;
++            double verticalMargin = compact ? 16 : 32;
++            double maxWidth = Math.Max(200, width - sideMargin * 2);
++            dialog.MaxWidth = maxWidth;
++            dialog.MinWidth = Math.Min(450, maxWidth);
++            dialog.MaxHeight = Math.Max(200, height - verticalMargin * 2);
++        }
+ 
+         private SukiDialogProfile Profile => SukiAnimationTheme.For(this).Dialog[SukiDialogPreset.Default];
+ 
+@@ -266,6 +301,7 @@ namespace SukiUI.Controls
+             _dismissTimer?.Dispose();
+             _dismissTimer = null;
+             Dialog = args.Dialog;
++            ApplyDialogConstraints();
+             IsDialogOpen = true;
+             WirePointerTracking(); // last-chance, idempotent: needed for the emergence offset
+             // One dispatcher pass later the content has been laid out: its measured size
+diff --git a/SukiUI/Controls/SukiDialog.axaml b/SukiUI/Controls/SukiDialog.axaml
+index a80ccb1..411588f 100644
+--- a/SukiUI/Controls/SukiDialog.axaml
++++ b/SukiUI/Controls/SukiDialog.axaml
+@@ -4,13 +4,24 @@
+                     xmlns:dialogs="clr-namespace:SukiUI.Dialogs">
+     <ControlTheme TargetType="suki:SukiDialog" x:Key="SukiDialogTheme">
+         <Setter Property="ClipToBounds" Value="False" />
++        <!-- Minimum surface width; the host lowers this on narrow screens (phones) through the SukiDialog.MinWidth property. -->
++        <Setter Property="MinWidth" Value="450" />
++        <Style Selector="^.compact /template/ Border#PART_DialogSurface">
++            <Setter Property="Margin" Value="0,18,0,0" />
++        </Style>
++        <Style Selector="^.compact /template/ Grid#PART_ContentGrid">
++            <Setter Property="Margin" Value="14,14,14,6" />
++        </Style>
++        <Style Selector="^.compact /template/ ScrollViewer#PART_ViewModelScroll">
++            <Setter Property="Margin" Value="15,10,15,10" />
++        </Style>
+         <Setter Property="Template">
+             <ControlTemplate>
+                 <Grid Background="Transparent">
+                     <Border Name="PART_DialogSurface" Padding="0"
+                             Margin="0,55,0,0"
+                             ClipToBounds="True"
+-                            MinWidth="450"
++                            MinWidth="{TemplateBinding MinWidth}"
+                             CornerRadius="25">
+                         <Panel>
+                             <Panel IsVisible="{TemplateBinding ShowCardBackground}">
+@@ -23,6 +34,7 @@
+                             </Panel>
+                             <Grid RowDefinitions="Auto,Auto,*,Auto"
+                                   ColumnDefinitions="*"
++                                  x:Name="PART_ContentGrid"
+                                   Margin="30,30,30,5"
+                                   IsVisible="{Binding !IsViewModelOnly, RelativeSource={RelativeSource TemplatedParent}}">
+                                 <Border Grid.Row="0" Margin="0,10,0,0"
+@@ -56,8 +68,13 @@
+                                     </ItemsControl.ItemsPanel>
+                                 </ItemsControl>
+                             </Grid>
+-                            <ContentControl Content="{TemplateBinding ViewModel}" Margin="15"
+-                                            IsVisible="{TemplateBinding IsViewModelOnly}" />
++                            <ScrollViewer x:Name="PART_ViewModelScroll"
++                                          Margin="15"
++                                          VerticalScrollBarVisibility="Auto"
++                                          HorizontalScrollBarVisibility="Disabled"
++                                          IsVisible="{TemplateBinding IsViewModelOnly}">
++                                <ContentControl Content="{TemplateBinding ViewModel}" />
++                            </ScrollViewer>
+                         </Panel>
+                     </Border>
+                     <Border CornerRadius="50" HorizontalAlignment="Center"

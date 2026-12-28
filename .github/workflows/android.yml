@@ -58,6 +58,14 @@ jobs:
         shell: bash
         run: git -C mfa-source apply ../resource-source/patches/android-resource-update.patch
 
+      - name: Apply Android mobile dialog layout patch
+        shell: bash
+        run: git -C mfa-source apply ../resource-source/patches/android-mobile-dialog-layout.patch
+
+      - name: Apply Android log switch patch
+        shell: bash
+        run: git -C mfa-source apply ../resource-source/patches/android-log-switch.patch
+
       - name: Setup workflow Python
         uses: actions/setup-python@v5
         with:

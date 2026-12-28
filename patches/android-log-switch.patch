@@ -1,0 +1,450 @@
+diff --git a/MFAAvalonia.Android/MainApplication.cs b/MFAAvalonia.Android/MainApplication.cs
+index 6554d5e..ddf46a2 100644
+--- a/MFAAvalonia.Android/MainApplication.cs
++++ b/MFAAvalonia.Android/MainApplication.cs
+@@ -3,6 +3,7 @@ using Avalonia;
+ using Avalonia.Android;
+ using MaaFramework.Binding;
+ using MFAAvalonia.Extensions.MaaFW;
++using MFAAvalonia.Helper;
+ using System;
+ using System.IO;
+ 
+@@ -21,7 +22,7 @@ public sealed class MainApplication : AvaloniaAndroidApplication<App>
+             AndroidCrashDiagnostics.SetPhase("asset-bootstrap");
+             AndroidAssetBootstrap.EnsureExtracted(this);
+             AndroidCrashDiagnostics.SetPhase("maa-logging");
+-            ConfigureMaaLogging();
++            ConfigureMaaLogging(FilesDir?.AbsolutePath);
+             // Avalonia initializes App in the application, before the first activity.
+             AndroidCrashDiagnostics.SetPhase("avalonia-application");
+             base.OnCreate();
+@@ -33,13 +34,20 @@ public sealed class MainApplication : AvaloniaAndroidApplication<App>
+         }
+     }
+ 
+-    private static void ConfigureMaaLogging()
++    private static void ConfigureMaaLogging(string? filesDirectory)
+     {
+         try
+         {
+-            var logDirectory = Path.Combine(
+-                AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+-                "debug");
++            var baseDirectory = (filesDirectory ?? AppContext.BaseDirectory)
++                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
++            var loggingEnabled = LoggingSettings.InitializeEarly(Path.Combine(baseDirectory, "config"));
++            if (!loggingEnabled)
++            {
++                MaaProcessor.Global.SetOption_LogDir(string.Empty);
++                return;
++            }
++
++            var logDirectory = Path.Combine(baseDirectory, "debug");
+             Directory.CreateDirectory(logDirectory);
+             MaaProcessor.Global.SetOption_LogDir(logDirectory);
+         }
+diff --git a/MFAAvalonia/App.axaml.cs b/MFAAvalonia/App.axaml.cs
+index 85a0f50..9258a7a 100644
+--- a/MFAAvalonia/App.axaml.cs
++++ b/MFAAvalonia/App.axaml.cs
+@@ -142,6 +142,7 @@ public partial class App : Application
+             base.Initialize();
+             StartupDiagnostics.Stage("加载应用配置和资源");
+             AppPaths.Initialize();
++            LoggingSettings.InitializeEarly(AppPaths.ConfigDirectory);
+             LoggerHelper.InitializeLogger();
+             if (!IsRuntimeMissingMode && !IsTempDirMode)
+             {
+@@ -153,6 +154,7 @@ public partial class App : Application
+             AvaloniaXamlLoader.Load(this);
+             LanguageHelper.Initialize();
+             ConfigurationManager.Initialize();
++            LoggingSettings.Apply();
+             SystemSleepHelper.ApplyPreventSleep();
+             FontService.Initialize();
+ 
+diff --git a/MFAAvalonia/Assets/Localization/Strings.en-US.resx b/MFAAvalonia/Assets/Localization/Strings.en-US.resx
+index b32262d..44fbbac 100644
+--- a/MFAAvalonia/Assets/Localization/Strings.en-US.resx
++++ b/MFAAvalonia/Assets/Localization/Strings.en-US.resx
+@@ -2410,6 +2410,12 @@ Update using this archive?</value>
+     <data name="QueueEmptyHint" xml:space="preserve">
+         <value>Add tasks, select the ones to run, and drag to reorder them.</value>
+     </data>
++    <data name="LoggingTitle" xml:space="preserve">
++        <value>Diagnostic logs</value>
++    </data>
++    <data name="LoggingDescription" xml:space="preserve">
++        <value>When enabled, detailed MaaFW logs, error screenshots and app logs are saved for troubleshooting. Turn off to stop generating new logs (existing logs are kept; takes effect on the next task).</value>
++    </data>
+ </root>
+ 
+ 
+diff --git a/MFAAvalonia/Assets/Localization/Strings.ja-JP.resx b/MFAAvalonia/Assets/Localization/Strings.ja-JP.resx
+index 881eeed..5c957bb 100644
+--- a/MFAAvalonia/Assets/Localization/Strings.ja-JP.resx
++++ b/MFAAvalonia/Assets/Localization/Strings.ja-JP.resx
+@@ -2375,4 +2375,10 @@
+     <data name="QueueEmptyHint" xml:space="preserve">
+         <value>タスクを追加し、実行する項目を選択します。ドラッグで順序を変更できます。</value>
+     </data>
++    <data name="LoggingTitle" xml:space="preserve">
++        <value>実行ログ</value>
++    </data>
++    <data name="LoggingDescription" xml:space="preserve">
++        <value>有効にすると MaaFW の詳細ログ・エラースクリーンショット・アプリログを保存します（不具合報告用）。無効にすると新しいログを生成しません（既存のログは保持され、次回タスクから適用されます）。</value>
++    </data>
+ </root>
+diff --git a/MFAAvalonia/Assets/Localization/Strings.ko-KR.resx b/MFAAvalonia/Assets/Localization/Strings.ko-KR.resx
+index 47d7d76..3822fc8 100644
+--- a/MFAAvalonia/Assets/Localization/Strings.ko-KR.resx
++++ b/MFAAvalonia/Assets/Localization/Strings.ko-KR.resx
+@@ -2336,6 +2336,12 @@
+     <data name="QueueEmptyHint" xml:space="preserve">
+         <value>작업을 추가하고 실행할 항목을 선택하세요. 드래그하여 순서를 변경할 수 있습니다.</value>
+     </data>
++    <data name="LoggingTitle" xml:space="preserve">
++        <value>실행 로그</value>
++    </data>
++    <data name="LoggingDescription" xml:space="preserve">
++        <value>켜면 MaaFW 상세 로그, 오류 스크린샷, 앱 로그를 저장해 문제 보고에 도움이 됩니다. 끄면 새 로그를 생성하지 않습니다(기존 로그는 유지되며 다음 작업부터 적용됩니다).</value>
++    </data>
+ </root>
+ 
+ 
+diff --git a/MFAAvalonia/Assets/Localization/Strings.resx b/MFAAvalonia/Assets/Localization/Strings.resx
+index 73564a3..3571a12 100644
+--- a/MFAAvalonia/Assets/Localization/Strings.resx
++++ b/MFAAvalonia/Assets/Localization/Strings.resx
+@@ -2420,4 +2420,10 @@
+     <data name="QueueEmptyHint" xml:space="preserve">
+         <value>添加任务后，勾选要执行的项目，拖动即可调整顺序。</value>
+     </data>
++    <data name="LoggingTitle" xml:space="preserve">
++        <value>运行日志</value>
++    </data>
++    <data name="LoggingDescription" xml:space="preserve">
++        <value>开启时记录 MaaFW 详细日志、错误截图与应用日志，方便反馈问题；关闭后不再生成新日志（已有日志保留，下次任务生效）。</value>
++    </data>
+ </root>
+diff --git a/MFAAvalonia/Assets/Localization/Strings.zh-Hant.resx b/MFAAvalonia/Assets/Localization/Strings.zh-Hant.resx
+index c6570d5..e72c2b7 100644
+--- a/MFAAvalonia/Assets/Localization/Strings.zh-Hant.resx
++++ b/MFAAvalonia/Assets/Localization/Strings.zh-Hant.resx
+@@ -2400,6 +2400,12 @@
+     <data name="QueueEmptyHint" xml:space="preserve">
+         <value>新增任務後，勾選要執行的項目，拖曳即可調整順序。</value>
+     </data>
++    <data name="LoggingTitle" xml:space="preserve">
++        <value>執行日誌</value>
++    </data>
++    <data name="LoggingDescription" xml:space="preserve">
++        <value>開啟時會記錄 MaaFW 詳細日誌、錯誤截圖與應用日誌，方便回報問題；關閉後不再產生新日誌（既有日誌會保留，下次任務生效）。</value>
++    </data>
+ </root>
+ 
+ 
+diff --git a/MFAAvalonia/Configuration/ConfigurationKeys.cs b/MFAAvalonia/Configuration/ConfigurationKeys.cs
+index e635ae8..e970acd 100644
+--- a/MFAAvalonia/Configuration/ConfigurationKeys.cs
++++ b/MFAAvalonia/Configuration/ConfigurationKeys.cs
+@@ -108,6 +108,7 @@ public static class ConfigurationKeys
+     public const string SaveDraw = "save_draw";
+     public const string ShowHitDraw = "show_hit_box";
+     public const string SaveOnError = "save_on_error";
++    public const string EnableLogs = "enable_logs";
+     public const string Prescript = "Prescript";
+     public const string Postscript = "Post-script";
+     public const string ContinueRunningWhenError = "ContinueRunningWhenError";
+diff --git a/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs b/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs
+index 56ce38c..4386a4b 100644
+--- a/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs
++++ b/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs
+@@ -1732,6 +1732,7 @@ public class MaaProcessor
+         MaaTasker? tasker = null;
+         try
+         {
++            LoggingSettings.ApplyMaaLogDirectory();
+             tasker = new MaaTasker
+             {
+                 Controller = MaaController.Null,
+@@ -2065,7 +2066,8 @@ public class MaaProcessor
+             RegisterCustomRecognitionsAndActions(tasker);
+             //  tasker.Utility.SetOption_Recording(ConfigurationManager.Maa.GetValue(ConfigurationKeys.Recording, false));
+             tasker.Global.SetOption_SaveDraw(ConfigurationManager.Maa.GetValue(ConfigurationKeys.SaveDraw, false));
+-            tasker.Global.SetOption(GlobalOption.SaveOnError, ConfigurationManager.Maa.GetValue(ConfigurationKeys.SaveOnError, true));
++            tasker.Global.SetOption(GlobalOption.SaveOnError,
++                LoggingSettings.IsEnabled && ConfigurationManager.Maa.GetValue(ConfigurationKeys.SaveOnError, true));
+             tasker.Global.SetOption_DebugMode(ConfigurationManager.Maa.GetValue(ConfigurationKeys.ShowHitDraw, false));
+             LoggerHelper.Info("MaaFW 调试模式：" + ConfigurationManager.Maa.GetValue(ConfigurationKeys.ShowHitDraw, false));
+             // The Android native task runner invokes node callbacks while its action
+diff --git a/MFAAvalonia/Helper/Logging/LoggerHelper.cs b/MFAAvalonia/Helper/Logging/LoggerHelper.cs
+index 86341f7..08bd604 100644
+--- a/MFAAvalonia/Helper/Logging/LoggerHelper.cs
++++ b/MFAAvalonia/Helper/Logging/LoggerHelper.cs
+@@ -2,6 +2,7 @@ using Avalonia.Controls;
+ using MFAAvalonia.Configuration;
+ using Serilog;
+ using Serilog.Core;
++using Serilog.Filters;
+ using Serilog.Events;
+ using System;
+ using System.Collections.Generic;
+@@ -15,6 +16,7 @@ public static class LoggerHelper
+     private static volatile Serilog.Core.Logger? _logger;
+     private static readonly object LoggerLock = new();
+     private static readonly LoggingLevelSwitch LevelSwitch = new(LogEventLevel.Information);
++    private static volatile bool _fileLoggingEnabled = true;
+     private static readonly List<(LogEventLevel level, string message, Exception? exception)> _logCache = [];
+     private static readonly AsyncLocal<LogContextFrame?> CurrentContext = new();
+ 
+@@ -54,14 +56,17 @@ public static class LoggerHelper
+             Directory.CreateDirectory(AppPaths.LogsDirectory);
+             var logger = new LoggerConfiguration()
+                 .MinimumLevel.ControlledBy(LevelSwitch)
+-                .WriteTo.File(
+-                    Path.Combine(AppPaths.LogsDirectory, "log-.log"),
+-                    rollingInterval: RollingInterval.Day,
+-                    retainedFileCountLimit: 14,
+-                    fileSizeLimitBytes: 10 * 1024 * 1024,
+-                    rollOnFileSizeLimit: true,
+-                    shared: true,
+-                    outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff}][{Level:u3}] {Message:lj}{NewLine}{Exception}")
++                .WriteTo.Logger(fileLogger => fileLogger
++                    .MinimumLevel.ControlledBy(LevelSwitch)
++                    .Filter.ByIncludingOnly(_ => _fileLoggingEnabled)
++                    .WriteTo.File(
++                        Path.Combine(AppPaths.LogsDirectory, "log-.log"),
++                        rollingInterval: RollingInterval.Day,
++                        retainedFileCountLimit: 14,
++                        fileSizeLimitBytes: 10 * 1024 * 1024,
++                        rollOnFileSizeLimit: true,
++                        shared: true,
++                        outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff}][{Level:u3}] {Message:lj}{NewLine}{Exception}"))
+                 .WriteTo.Console(
+                     outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff}][{Level:u3}] {Message:lj}{NewLine}{Exception}")
+                 .CreateLogger();
+@@ -121,6 +126,8 @@ public static class LoggerHelper
+         Write(LogEventLevel.Information, message);
+     }
+ 
++    public static void SetFileLoggingEnabled(bool enabled) => _fileLoggingEnabled = enabled;
++
+     public static void SetDebugLoggingEnabled(bool enabled)
+     {
+         // 调试模式下放宽到 Verbose，界面 Trace 记录（LoggerHelper.Trace）才能写入文件
+diff --git a/MFAAvalonia/Helper/Logging/LoggingSettings.cs b/MFAAvalonia/Helper/Logging/LoggingSettings.cs
+new file mode 100644
+index 0000000..c97003a
+--- /dev/null
++++ b/MFAAvalonia/Helper/Logging/LoggingSettings.cs
+@@ -0,0 +1,134 @@
++using MaaFramework.Binding;
++using MFAAvalonia.Configuration;
++using MFAAvalonia.Extensions.MaaFW;
++using System;
++using System.IO;
++using System.Text.Json;
++
++namespace MFAAvalonia.Helper;
++
++/// <summary>
++/// Central switch for heavy diagnostic output: MaaFW file logs (maafw.log / maafw.bak),
++/// MaaFW error screenshots (debug/on_error) and the application file log.
++/// Crash diagnostics (logs/android-crash.log) are intentionally kept enabled.
++/// </summary>
++public static class LoggingSettings
++{
++    private static string? _defaultMaaLogDirectory;
++
++    public static bool IsEnabled => ConfigurationManager.Maa.GetValue(ConfigurationKeys.EnableLogs, true);
++
++    /// <summary>
++    /// Reads the switch before the configuration manager or the app logger exists, so a disabled
++    /// switch also suppresses the startup lines written during bootstrap. Returns true (the
++    /// historical default) when the option file or the key is missing or unreadable.
++    /// </summary>
++    public static bool InitializeEarly(string configDirectory)
++    {
++        var enabled = true;
++        try
++        {
++            var path = Path.Combine(configDirectory, "maa_option.json");
++            if (File.Exists(path))
++            {
++                using var document = JsonDocument.Parse(File.ReadAllText(path));
++                if (document.RootElement.ValueKind == JsonValueKind.Object
++                    && document.RootElement.TryGetProperty(ConfigurationKeys.EnableLogs, out var value)
++                    && (value.ValueKind == JsonValueKind.True || value.ValueKind == JsonValueKind.False))
++                {
++                    enabled = value.GetBoolean();
++                }
++            }
++        }
++        catch
++        {
++            enabled = true;
++        }
++
++        LoggerHelper.SetFileLoggingEnabled(enabled);
++        return enabled;
++    }
++
++    public static string DefaultMaaLogDirectory
++    {
++        get
++        {
++            if (!string.IsNullOrWhiteSpace(_defaultMaaLogDirectory))
++                return _defaultMaaLogDirectory;
++
++            var baseDirectory = AppContext.BaseDirectory
++                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
++            _defaultMaaLogDirectory = Path.Combine(baseDirectory, "debug");
++            return _defaultMaaLogDirectory;
++        }
++    }
++
++    // MaaToolkit disables its file logger by setting MaaGlobalOption_LogDir to an empty string;
++    // the native logger then skips opening maafw.log without throwing.
++    public static string DisabledMaaLogDirectory => string.Empty;
++
++    public static void SetEnabled(bool enabled)
++    {
++        ConfigurationManager.Maa.SetValue(ConfigurationKeys.EnableLogs, enabled);
++        Apply();
++    }
++
++    /// <summary>Applies the current switch state to the in-process loggers.</summary>
++    public static void Apply()
++    {
++        var enabled = IsEnabled;
++        // MaaToolkit reads the native "logging" option when it initializes and opens
++        // debug/maafw.log before any managed code gets a chance to redirect LogDir.
++        // Keep it in sync so a disabled switch produces no startup log at all.
++        try
++        {
++            if (ConfigurationManager.Maa.GetValue("logging", true) != enabled)
++                ConfigurationManager.Maa.SetValue("logging", enabled);
++        }
++        catch (Exception ex)
++        {
++            LoggerHelper.Warning($"同步 MaaFW 日志开关失败：{ex.Message}");
++        }
++
++        LoggerHelper.SetFileLoggingEnabled(enabled);
++        ApplyMaaOptions();
++    }
++
++    /// <summary>Applies the switch to MaaFW global options (log directory + error screenshots).</summary>
++    public static void ApplyMaaOptions()
++    {
++        ApplyMaaLogDirectory();
++        try
++        {
++            MaaProcessor.Global.SetOption(
++                GlobalOption.SaveOnError,
++                IsEnabled && ConfigurationManager.Maa.GetValue(ConfigurationKeys.SaveOnError, true));
++        }
++        catch (Exception ex)
++        {
++            LoggerHelper.Warning($"应用 MaaFW 错误截图开关失败：{ex.Message}");
++        }
++    }
++
++    /// <summary>Points MaaFW's file logger at debug/ or a null sink, before a tasker opens its log file.</summary>
++    public static void ApplyMaaLogDirectory()
++    {
++        try
++        {
++            if (IsEnabled)
++            {
++                var directory = DefaultMaaLogDirectory;
++                Directory.CreateDirectory(directory);
++                MaaProcessor.Global.SetOption_LogDir(directory);
++            }
++            else
++            {
++                MaaProcessor.Global.SetOption_LogDir(DisabledMaaLogDirectory);
++            }
++        }
++        catch (Exception ex)
++        {
++            LoggerHelper.Warning($"应用 MaaFW 日志目录开关失败：{ex.Message}");
++        }
++    }
++}
+diff --git a/MFAAvalonia/ViewModels/UsersControls/Settings/GameSettingsUserControlModel.cs b/MFAAvalonia/ViewModels/UsersControls/Settings/GameSettingsUserControlModel.cs
+index 97dc3fd..d98e060 100644
+--- a/MFAAvalonia/ViewModels/UsersControls/Settings/GameSettingsUserControlModel.cs
++++ b/MFAAvalonia/ViewModels/UsersControls/Settings/GameSettingsUserControlModel.cs
+@@ -45,7 +45,7 @@ public partial class GameSettingsUserControlModel : ViewModelBase
+     partial void OnEnableSaveOnErrorChanged(bool value)
+     {
+         ConfigurationManager.Maa.SetValue(ConfigurationKeys.SaveOnError, value);
+-        MaaProcessor.Global.SetOption(GlobalOption.SaveOnError, value);
++        MaaProcessor.Global.SetOption(GlobalOption.SaveOnError, LoggingSettings.IsEnabled && value);
+         Instances.RootViewModel.IsDebugMode = EnableSaveDraw || EnableRecording || ShowHitDraw;
+         MaaProcessorManager.Instance.Current.SetTasker();
+     }
+diff --git a/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml b/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml
+index 71c721f..e7a270e 100644
+--- a/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml
++++ b/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml
+@@ -99,6 +99,19 @@
+                 </StackPanel>
+             </Border>
+ 
++            <Border CornerRadius="8" Padding="16" Background="{DynamicResource SukiCardBackground}"
++                    BorderBrush="{DynamicResource SukiControlBorderBrush}" BorderThickness="1">
++                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
++                    <TextBlock x:Name="LoggingTitle" Text="Diagnostic logs" FontWeight="SemiBold" VerticalAlignment="Center" />
++                    <ToggleSwitch x:Name="LoggingSwitch" Grid.Column="1" Grid.RowSpan="2"
++                                  VerticalAlignment="Center"
++                                  IsCheckedChanged="OnLoggingCheckedChanged" />
++                    <TextBlock x:Name="LoggingDescription" Grid.Row="1" Margin="0,4,12,0"
++                               Text="When enabled, detailed MaaFW logs, error screenshots and app logs are saved. Turn off to stop generating new logs (existing logs are kept; takes effect on the next task)."
++                               FontSize="12" Foreground="{DynamicResource SukiLowText}" TextWrapping="Wrap" />
++                </Grid>
++            </Border>
++
+             <Border x:Name="InterfaceSettingsCard" CornerRadius="8" Padding="16"
+                     IsVisible="{Binding HasInterfaceSettings, Source={x:Static helper:Instances.InterfaceSettingsUserControlModel}}"
+                     Background="{DynamicResource SukiCardBackground}"
+diff --git a/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs b/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs
+index e256ea3..320995c 100644
+--- a/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs
++++ b/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs
+@@ -48,6 +48,7 @@ public partial class MobileSettingsView : UserControl
+         LanguageSelector.ItemsSource = LanguageHelper.SupportedLanguages;
+         LanguageSelector.SelectedItem = LanguageHelper.GetLanguage(LanguageHelper.CurrentLanguage);
+         RefreshInstances();
++        LoggingSwitch.IsChecked = LoggingSettings.IsEnabled;
+         UpdateLocalizedLabels(LanguageHelper.CurrentLanguage);
+         LanguageHelper.LanguageChanged += OnGlobalLanguageChanged;
+         DetachedFromVisualTree += (_, _) => LanguageHelper.LanguageChanged -= OnGlobalLanguageChanged;
+@@ -152,6 +153,15 @@ public partial class MobileSettingsView : UserControl
+         UpdateLocalizedLabels(e.Value.Key);
+     }
+ 
++    private void OnLoggingCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
++    {
++        if (_initializing || LoggingSwitch == null)
++            return;
++
++        LoggingSettings.SetEnabled(LoggingSwitch.IsChecked == true);
++        MaaProcessorManager.Instance.Current?.SetTasker();
++    }
++
+     private void UpdateLocalizedLabels(string language)
+     {
+         PageTitle.Text = MobileLocalization.Get("Settings", language);
+@@ -160,6 +170,8 @@ public partial class MobileSettingsView : UserControl
+         ColorThemeLabel.Text = MobileLocalization.Get("AccentColor", language);
+         LanguageTitle.Text = MobileLocalization.Get("Language", language);
+         LanguageLabel.Text = MobileLocalization.Get("DisplayLanguage", language);
++        LoggingTitle.Text = MobileLocalization.Get("LoggingTitle", language);
++        LoggingDescription.Text = MobileLocalization.Get("LoggingDescription", language);
+         InstanceModeTitle.Text = MobileLocalization.Get("Configurations", language);
+         InstanceModeValue.Text = MobileLocalization.Get("SingleActiveConfiguration", language);
+         InstanceNameEditor.PlaceholderText = MobileLocalization.Get("ConfigurationName", language);
