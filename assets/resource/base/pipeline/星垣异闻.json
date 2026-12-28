@@ -27,7 +27,7 @@
             "星垣_在模拟器桌面",
             "星垣_广告跳过"
         ],
-        "timeout": 5000,
+        "timeout": 20000,
         "on_error": [
             "星垣_兜底恢复"
         ]
@@ -95,44 +95,41 @@
         ]
     },
     "星垣_在战斗结算页": {
-        "recognition": "And",
-        "all_of": [
-            {
-                "recognition": "OCR",
-                "expected": "战斗结算",
-                "roi": [
-                    70,
-                    25,
-                    300,
-                    60
-                ]
-            },
-            {
-                "recognition": "TemplateMatch",
-                "template": "Astral/结算返回.png",
-                "roi": [
-                    1050,
-                    610,
-                    230,
-                    110
-                ],
-                "threshold": 0.85
-            }
+        "recognition": "OCR",
+        "expected": "战斗结算",
+        "roi": [
+            70,
+            25,
+            300,
+            60
+        ],
+        "action": "DoNothing",
+        "post_delay": 1200,
+        "next": [
+            "星垣_结算点击返回"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "星垣_兜底恢复"
+        ]
+    },
+    "星垣_结算点击返回": {
+        "recognition": "OCR",
+        "expected": "返回",
+        "roi": [
+            1050,
+            610,
+            230,
+            110
         ],
         "action": "Click",
-        "target": [
-            1179,
-            670,
-            1,
-            1
-        ],
         "post_delay": 1500,
         "next": [
             "星垣_离开结算确认"
         ],
-        "timeout": 6000,
+        "timeout": 5000,
         "on_error": [
-            "星垣_调度"
+            "星垣_兜底恢复"
         ]
     },
     "星垣_任务结束": {
