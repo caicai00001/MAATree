@@ -58,7 +58,12 @@
     },
     "点击一键扫荡": {
         "recognition": "OCR",
-        "expected": "一键扫荡",
+        "expected": [
+            "一键扫荡",
+            "键扫荡",
+            "一键扫汤",
+            "键扫汤"
+        ],
         "roi": [1000, 550, 250, 100],
         "action": "Click",
         "post_delay": 2000,
