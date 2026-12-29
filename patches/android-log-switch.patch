@@ -1,5 +1,5 @@
 diff --git a/MFAAvalonia.Android/MainApplication.cs b/MFAAvalonia.Android/MainApplication.cs
-index 6554d5e..ddf46a2 100644
+index 6554d5e..abc5b6f 100644
 --- a/MFAAvalonia.Android/MainApplication.cs
 +++ b/MFAAvalonia.Android/MainApplication.cs
 @@ -3,6 +3,7 @@ using Avalonia;
@@ -10,28 +10,14 @@ index 6554d5e..ddf46a2 100644
  using System;
  using System.IO;
  
-@@ -21,7 +22,7 @@ public sealed class MainApplication : AvaloniaAndroidApplication<App>
-             AndroidCrashDiagnostics.SetPhase("asset-bootstrap");
-             AndroidAssetBootstrap.EnsureExtracted(this);
-             AndroidCrashDiagnostics.SetPhase("maa-logging");
--            ConfigureMaaLogging();
-+            ConfigureMaaLogging(FilesDir?.AbsolutePath);
-             // Avalonia initializes App in the application, before the first activity.
-             AndroidCrashDiagnostics.SetPhase("avalonia-application");
-             base.OnCreate();
-@@ -33,13 +34,20 @@ public sealed class MainApplication : AvaloniaAndroidApplication<App>
-         }
-     }
- 
--    private static void ConfigureMaaLogging()
-+    private static void ConfigureMaaLogging(string? filesDirectory)
+@@ -37,9 +38,16 @@ public sealed class MainApplication : AvaloniaAndroidApplication<App>
      {
          try
          {
 -            var logDirectory = Path.Combine(
 -                AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
 -                "debug");
-+            var baseDirectory = (filesDirectory ?? AppContext.BaseDirectory)
++            var baseDirectory = AppContext.BaseDirectory
 +                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 +            var loggingEnabled = LoggingSettings.InitializeEarly(Path.Combine(baseDirectory, "config"));
 +            if (!loggingEnabled)
@@ -180,18 +166,10 @@ index 56ce38c..4386a4b 100644
              LoggerHelper.Info("MaaFW 调试模式：" + ConfigurationManager.Maa.GetValue(ConfigurationKeys.ShowHitDraw, false));
              // The Android native task runner invokes node callbacks while its action
 diff --git a/MFAAvalonia/Helper/Logging/LoggerHelper.cs b/MFAAvalonia/Helper/Logging/LoggerHelper.cs
-index 86341f7..08bd604 100644
+index 86341f7..a51d0e3 100644
 --- a/MFAAvalonia/Helper/Logging/LoggerHelper.cs
 +++ b/MFAAvalonia/Helper/Logging/LoggerHelper.cs
-@@ -2,6 +2,7 @@ using Avalonia.Controls;
- using MFAAvalonia.Configuration;
- using Serilog;
- using Serilog.Core;
-+using Serilog.Filters;
- using Serilog.Events;
- using System;
- using System.Collections.Generic;
-@@ -15,6 +16,7 @@ public static class LoggerHelper
+@@ -15,6 +15,7 @@ public static class LoggerHelper
      private static volatile Serilog.Core.Logger? _logger;
      private static readonly object LoggerLock = new();
      private static readonly LoggingLevelSwitch LevelSwitch = new(LogEventLevel.Information);
@@ -199,7 +177,7 @@ index 86341f7..08bd604 100644
      private static readonly List<(LogEventLevel level, string message, Exception? exception)> _logCache = [];
      private static readonly AsyncLocal<LogContextFrame?> CurrentContext = new();
  
-@@ -54,14 +56,17 @@ public static class LoggerHelper
+@@ -54,14 +55,17 @@ public static class LoggerHelper
              Directory.CreateDirectory(AppPaths.LogsDirectory);
              var logger = new LoggerConfiguration()
                  .MinimumLevel.ControlledBy(LevelSwitch)
@@ -225,7 +203,7 @@ index 86341f7..08bd604 100644
                  .WriteTo.Console(
                      outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff}][{Level:u3}] {Message:lj}{NewLine}{Exception}")
                  .CreateLogger();
-@@ -121,6 +126,8 @@ public static class LoggerHelper
+@@ -121,6 +125,8 @@ public static class LoggerHelper
          Write(LogEventLevel.Information, message);
      }
  
@@ -236,16 +214,17 @@ index 86341f7..08bd604 100644
          // 调试模式下放宽到 Verbose，界面 Trace 记录（LoggerHelper.Trace）才能写入文件
 diff --git a/MFAAvalonia/Helper/Logging/LoggingSettings.cs b/MFAAvalonia/Helper/Logging/LoggingSettings.cs
 new file mode 100644
-index 0000000..c97003a
+index 0000000..7c4e676
 --- /dev/null
 +++ b/MFAAvalonia/Helper/Logging/LoggingSettings.cs
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,155 @@
 +using MaaFramework.Binding;
 +using MFAAvalonia.Configuration;
 +using MFAAvalonia.Extensions.MaaFW;
 +using System;
 +using System.IO;
 +using System.Text.Json;
++using System.Text.Json.Nodes;
 +
 +namespace MFAAvalonia.Helper;
 +
@@ -273,12 +252,32 @@ index 0000000..c97003a
 +            var path = Path.Combine(configDirectory, "maa_option.json");
 +            if (File.Exists(path))
 +            {
-+                using var document = JsonDocument.Parse(File.ReadAllText(path));
++                var content = File.ReadAllText(path);
++                using var document = JsonDocument.Parse(content);
 +                if (document.RootElement.ValueKind == JsonValueKind.Object
 +                    && document.RootElement.TryGetProperty(ConfigurationKeys.EnableLogs, out var value)
 +                    && (value.ValueKind == JsonValueKind.True || value.ValueKind == JsonValueKind.False))
 +                {
 +                    enabled = value.GetBoolean();
++                    // MaaToolkit reads native "logging" before SetOption_LogDir runs; keep it false
++                    // when enable_logs is already false in config (e.g. edited or restored backup).
++                    if (!enabled
++                        && (!document.RootElement.TryGetProperty("logging", out var loggingValue)
++                            || loggingValue.ValueKind != JsonValueKind.False))
++                    {
++                        try
++                        {
++                            if (JsonNode.Parse(content) is JsonObject jsonObject)
++                            {
++                                jsonObject["logging"] = false;
++                                File.WriteAllText(path, jsonObject.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
++                            }
++                        }
++                        catch
++                        {
++                            // Keep enabled=false even if syncing the native option file fails.
++                        }
++                    }
 +                }
 +            }
 +        }
@@ -412,7 +411,7 @@ index 71c721f..e7a270e 100644
                      IsVisible="{Binding HasInterfaceSettings, Source={x:Static helper:Instances.InterfaceSettingsUserControlModel}}"
                      Background="{DynamicResource SukiCardBackground}"
 diff --git a/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs b/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs
-index e256ea3..320995c 100644
+index e256ea3..48e8a7f 100644
 --- a/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs
 +++ b/MFAAvalonia/Views/Mobile/MobileSettingsView.axaml.cs
 @@ -48,6 +48,7 @@ public partial class MobileSettingsView : UserControl
@@ -423,7 +422,7 @@ index e256ea3..320995c 100644
          UpdateLocalizedLabels(LanguageHelper.CurrentLanguage);
          LanguageHelper.LanguageChanged += OnGlobalLanguageChanged;
          DetachedFromVisualTree += (_, _) => LanguageHelper.LanguageChanged -= OnGlobalLanguageChanged;
-@@ -152,6 +153,15 @@ public partial class MobileSettingsView : UserControl
+@@ -152,6 +153,16 @@ public partial class MobileSettingsView : UserControl
          UpdateLocalizedLabels(e.Value.Key);
      }
  
@@ -433,13 +432,14 @@ index e256ea3..320995c 100644
 +            return;
 +
 +        LoggingSettings.SetEnabled(LoggingSwitch.IsChecked == true);
-+        MaaProcessorManager.Instance.Current?.SetTasker();
++        if (!Instances.RootViewModel.IsRunning)
++            MaaProcessorManager.Instance.Current?.SetTasker();
 +    }
 +
      private void UpdateLocalizedLabels(string language)
      {
          PageTitle.Text = MobileLocalization.Get("Settings", language);
-@@ -160,6 +170,8 @@ public partial class MobileSettingsView : UserControl
+@@ -160,6 +171,8 @@ public partial class MobileSettingsView : UserControl
          ColorThemeLabel.Text = MobileLocalization.Get("AccentColor", language);
          LanguageTitle.Text = MobileLocalization.Get("Language", language);
          LanguageLabel.Text = MobileLocalization.Get("DisplayLanguage", language);

@@ -113,7 +113,7 @@ index fef063c..c94be6c 100644
                  <ItemsControl ItemsSource="{Binding Groups}" IsVisible="{Binding HasGroups}">
                      <ItemsControl.ItemTemplate>
 diff --git a/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs b/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs
-index 278c49e..f0c236a 100644
+index 278c49e..e8618de 100644
 --- a/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs
 +++ b/MFAAvalonia/Views/UserControls/AddTaskDialogView.axaml.cs
 @@ -1,3 +1,4 @@
@@ -126,9 +126,9 @@ index 278c49e..f0c236a 100644
  public partial class AddTaskDialogView : UserControl
  {
 +    private const double MaxPanelWidth = 420;
-+    // Horizontal chrome around the content on a compact (phone) host:
-+    // SukiDialogHost side margin (12) + dialog content padding (14) + view-model scroll margin (15), both sides.
-+    private const double CompactChromeWidth = 82;
++    // Horizontal chrome around a ViewModel-only dialog on a compact (phone) host:
++    // SukiDialogHost side margin (12) + PART_ViewModelScroll margin (15), both sides.
++    private const double CompactChromeWidth = 54;
 +    private const double CompactBreakpoint = 600;
 +
 +    private TopLevel? _observedTopLevel;
@@ -190,7 +190,7 @@ index 278c49e..f0c236a 100644
      {
          if (DataContext is AddTaskDialogViewModel vm)
 diff --git a/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs b/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs
-index e102f57..6f329b7 100644
+index e102f57..05a9fc3 100644
 --- a/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs
 +++ b/MFAAvalonia/Views/UserControls/TaskRemarkDialogView.axaml.cs
 @@ -1,11 +1,57 @@
@@ -203,8 +203,8 @@ index e102f57..6f329b7 100644
  public partial class TaskRemarkDialogView : UserControl
  {
 +    private const double DefaultMinWidth = 380;
-+    // Same compact chrome budget as AddTaskDialogView (host 12 + dialog padding 14 + view-model margin 15, both sides).
-+    private const double CompactChromeWidth = 82;
++    // Same compact chrome budget as AddTaskDialogView (host 12 + PART_ViewModelScroll margin 15, both sides).
++    private const double CompactChromeWidth = 54;
 +    private const double CompactBreakpoint = 600;
 +
 +    private TopLevel? _observedTopLevel;
@@ -267,10 +267,10 @@ index ae0e739..7468a94 100644
              Markdown="{Binding}"
              EnableVirtualization="True"
 diff --git a/SukiUI/Controls/Hosts/SukiDialogHost.cs b/SukiUI/Controls/Hosts/SukiDialogHost.cs
-index 90013b8..0722c5d 100644
+index 90013b8..c692e14 100644
 --- a/SukiUI/Controls/Hosts/SukiDialogHost.cs
 +++ b/SukiUI/Controls/Hosts/SukiDialogHost.cs
-@@ -28,7 +28,42 @@ namespace SukiUI.Controls
+@@ -28,7 +28,53 @@ namespace SukiUI.Controls
          // All animation state, trajectories and the shake spring live over there.
          private readonly SukiDialogMotion _anim;
  
@@ -294,6 +294,7 @@ index 90013b8..0722c5d 100644
 +                return;
 +
 +            bool compact = width < 600;
++            bool noIcon = dialog.IsViewModelOnly || dialog.IconColor is null;
 +            if (compact)
 +            {
 +                if (!dialog.Classes.Contains("compact"))
@@ -302,6 +303,16 @@ index 90013b8..0722c5d 100644
 +            else
 +            {
 +                dialog.Classes.Remove("compact");
++            }
++
++            if (compact && noIcon)
++            {
++                if (!dialog.Classes.Contains("compact-no-icon"))
++                    dialog.Classes.Add("compact-no-icon");
++            }
++            else
++            {
++                dialog.Classes.Remove("compact-no-icon");
 +            }
 +
 +            double sideMargin = compact ? 12 : 24;
@@ -314,7 +325,7 @@ index 90013b8..0722c5d 100644
  
          private SukiDialogProfile Profile => SukiAnimationTheme.For(this).Dialog[SukiDialogPreset.Default];
  
-@@ -266,6 +301,7 @@ namespace SukiUI.Controls
+@@ -266,6 +312,7 @@ namespace SukiUI.Controls
              _dismissTimer?.Dispose();
              _dismissTimer = null;
              Dialog = args.Dialog;
@@ -323,7 +334,7 @@ index 90013b8..0722c5d 100644
              WirePointerTracking(); // last-chance, idempotent: needed for the emergence offset
              // One dispatcher pass later the content has been laid out: its measured size
 diff --git a/SukiUI/Controls/SukiDialog.axaml b/SukiUI/Controls/SukiDialog.axaml
-index a80ccb1..411588f 100644
+index a80ccb1..cd40a16 100644
 --- a/SukiUI/Controls/SukiDialog.axaml
 +++ b/SukiUI/Controls/SukiDialog.axaml
 @@ -4,13 +4,24 @@
@@ -332,7 +343,7 @@ index a80ccb1..411588f 100644
          <Setter Property="ClipToBounds" Value="False" />
 +        <!-- Minimum surface width; the host lowers this on narrow screens (phones) through the SukiDialog.MinWidth property. -->
 +        <Setter Property="MinWidth" Value="450" />
-+        <Style Selector="^.compact /template/ Border#PART_DialogSurface">
++        <Style Selector="^.compact.compact-no-icon /template/ Border#PART_DialogSurface">
 +            <Setter Property="Margin" Value="0,18,0,0" />
 +        </Style>
 +        <Style Selector="^.compact /template/ Grid#PART_ContentGrid">
