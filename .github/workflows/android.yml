@@ -86,10 +86,26 @@ jobs:
           short_sha="${GITHUB_SHA::7}"
           release_tag="${{ inputs.tag }}"
           if [[ -n "$release_tag" ]]; then
+            version_core="${release_tag#v}"
+            version_core="${version_core%%-*}"
+            if [[ ! "$version_core" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+              echo "[ERR] invalid release tag for Android versionCode: $release_tag"
+              exit 1
+            fi
+            major=$((10#${BASH_REMATCH[1]}))
+            minor=$((10#${BASH_REMATCH[2]}))
+            patch=$((10#${BASH_REMATCH[3]}))
+            application_version=$((major * 10000 + minor * 100 + patch))
+            if (( minor > 99 || patch > 99 || application_version > 2100000000 )); then
+              echo "[ERR] release tag out of Android versionCode range: $release_tag"
+              exit 1
+            fi
+            echo "application_version=$application_version" >> "$GITHUB_OUTPUT"
             echo "display_version=$release_tag" >> "$GITHUB_OUTPUT"
             echo "output_name=${PROJECT_NAME}-${release_tag}-android-${{ matrix.arch }}.apk" >> "$GITHUB_OUTPUT"
             echo "artifact_name=${PROJECT_NAME}-${release_tag}-android-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
           else
+            echo "application_version=$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
             echo "display_version=ci.${GITHUB_RUN_NUMBER}-${short_sha}" >> "$GITHUB_OUTPUT"
             echo "output_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}.apk" >> "$GITHUB_OUTPUT"
             echo "artifact_name=${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
@@ -208,7 +224,7 @@ jobs:
             -p:AndroidSdkDirectory="$ANDROID_HOME" \
             -p:AndroidEmbedResourcePackage=true \
             "-p:ApplicationId=$APPLICATION_ID" \
-            "-p:ApplicationVersion=$GITHUB_RUN_NUMBER" \
+            "-p:ApplicationVersion=${{ steps.metadata.outputs.application_version }}" \
             "-p:ApplicationDisplayVersion=$DISPLAY_VERSION" \
             "-p:AndroidResourcePackageSource=$PAYLOAD_ROOT" \
             "-p:AndroidLauncherLabel=$LAUNCHER_LABEL" \
