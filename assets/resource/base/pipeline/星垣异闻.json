@@ -104,8 +104,9 @@
             60
         ],
         "action": "DoNothing",
-        "post_delay": 1200,
+        "post_delay": 2500,
         "next": [
+            "星垣_在连战倒计时",
             "星垣_结算点击返回"
         ],
         "timeout": 10000,
