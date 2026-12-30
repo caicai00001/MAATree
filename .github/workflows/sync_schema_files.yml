@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   sync-schema-files:
-    if: github.repository == 'caicai00001/MAATree'
+    if: github.repository == 'MAATree/MAATree'
     runs-on: ubuntu-latest
     permissions:
       contents: write
