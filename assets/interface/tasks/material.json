@@ -4,7 +4,7 @@
             "name": "素材关卡扫荡",
             "entry": "MaterailSweep",
             "pipeline_override": {
-                "AddBPConfirm": {
+                "APBPConfirm": {
                     "next": "Sweep"
                 },
                 "AddBPClose": {
