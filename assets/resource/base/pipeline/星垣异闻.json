@@ -137,18 +137,36 @@
         "next": []
     },
     "星垣_在回复AP弹窗": {
-        "recognition": "OCR",
-        "expected": "回复AP",
-        "roi": [
-            560,
-            45,
-            180,
-            55
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "AP",
+                    "BP"
+                ],
+                "roi": [
+                    425,
+                    335,
+                    90,
+                    55
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "expected": "确定",
+                "roi": [
+                    535,
+                    445,
+                    210,
+                    70
+                ]
+            }
         ],
         "action": "Click",
         "target": [
-            800,
-            421,
+            640,
+            481,
             1,
             1
         ],
