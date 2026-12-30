@@ -66,6 +66,10 @@ jobs:
         shell: bash
         run: git -C mfa-source apply ../resource-source/patches/android-log-switch.patch
 
+      - name: Apply Android resource layout compatibility patch
+        shell: bash
+        run: git -C mfa-source apply ../resource-source/patches/android-resource-layout-compat.patch
+
       - name: Setup workflow Python
         uses: actions/setup-python@v5
         with:

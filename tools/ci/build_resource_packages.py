@@ -86,9 +86,12 @@ def build_patch_zip(
     proc = subprocess.run(
         [
             "git",
+            "-c",
+            "core.quotepath=false",
             "diff",
             "--no-renames",
             "--name-status",
+            "-z",
             prev_tag,
             target_ref,
             "--",
@@ -107,11 +110,17 @@ def build_patch_zip(
     deleted: list[str] = []
     added_dirs: set[str] = set()
 
-    for line in proc.stdout.splitlines():
-        if not line.strip():
-            continue
-        status, git_path = line.split("\t", 1)
-        rel_path = map_asset_path(git_path.strip())
+    # `-z` keeps non-ASCII paths verbatim (UTF-8) and avoids tab/quote parsing issues:
+    # each entry is a NUL-terminated status token followed by a NUL-terminated path.
+    tokens = proc.stdout.split("\0")
+    if tokens and tokens[-1] == "":
+        tokens.pop()
+    if len(tokens) % 2 != 0:
+        raise ValueError(f"unexpected git diff --name-status -z output: {tokens!r}")
+
+    for status_token, git_path in zip(tokens[0::2], tokens[1::2]):
+        status = status_token.strip()
+        rel_path = map_asset_path(git_path)
         if not rel_path:
             continue
         if status == "A":

@@ -1,0 +1,157 @@
+diff --git a/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs b/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs
+index e4f8cf6..8dd2827 100644
+--- a/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs
++++ b/MFAAvalonia/Helper/Updates/VersionChecker.ResourceUpdate.cs
+@@ -456,6 +456,8 @@ public static partial class VersionChecker
+             return;
+         }
+ 
++        NormalizeAndroidResourcePackageLayout(originPath, interfacePath, changesPath);
++
+         var containsCoreApplicationFiles = ContainsCoreApplicationFiles(originPath);
+         if (containsCoreApplicationFiles)
+         {
+@@ -708,4 +710,143 @@ public static partial class VersionChecker
+         DispatcherHelper.PostOnMainThread(() => Instances.TryBeforeClosed(true, true));
+         await RestartApplicationAsync(restartExecutablePath);
+     }
++
++    /// <summary>
++    /// Android APK payloads keep task definitions under dataRoot/tasks with imports rewritten to
++    /// "tasks/...", while desktop resource packages are built with "interface/tasks/..." paths.
++    /// When an Android app applies such a package (e.g. a local incremental patch), remap the
++    /// desktop layout so untouched task files under dataRoot/tasks stay reachable.
++    /// </summary>
++    private static void NormalizeAndroidResourcePackageLayout(string originPath, string interfacePath, string changesPath)
++    {
++        if (!OperatingSystem.IsAndroid())
++            return;
++
++        var hasRootTasks = Directory.Exists(Path.Combine(AppPaths.DataRoot, "tasks"))
++                           || Directory.Exists(Path.Combine(AppPaths.InstallRoot, "tasks"));
++        if (!hasRootTasks)
++            return;
++
++        var legacyTasksDir = Path.Combine(originPath, "interface", "tasks");
++        var targetTasksDir = Path.Combine(originPath, "tasks");
++        var movedFiles = 0;
++
++        try
++        {
++            if (Directory.Exists(legacyTasksDir))
++            {
++                foreach (var sourceFile in Directory.EnumerateFiles(legacyTasksDir, "*", SearchOption.AllDirectories))
++                {
++                    var relativePath = Path.GetRelativePath(legacyTasksDir, sourceFile);
++                    var destinationFile = Path.Combine(targetTasksDir, relativePath);
++                    var destinationDir = Path.GetDirectoryName(destinationFile);
++                    if (!string.IsNullOrWhiteSpace(destinationDir))
++                        Directory.CreateDirectory(destinationDir);
++                    File.Move(sourceFile, destinationFile, overwrite: true);
++                    movedFiles++;
++                }
++
++                Directory.Delete(legacyTasksDir, recursive: true);
++                var interfaceDir = Path.GetDirectoryName(legacyTasksDir);
++                if (!string.IsNullOrWhiteSpace(interfaceDir)
++                    && Directory.Exists(interfaceDir)
++                    && !Directory.EnumerateFileSystemEntries(interfaceDir).Any())
++                {
++                    Directory.Delete(interfaceDir);
++                }
++            }
++        }
++        catch (Exception ex)
++        {
++            LoggerHelper.Warning($"[Android] 重映射资源包 tasks 目录失败：原因={ex.Message}");
++        }
++
++        var importRewritten = false;
++        if (File.Exists(interfacePath))
++        {
++            try
++            {
++                var interfaceJson = JObject.Parse(File.ReadAllText(interfacePath));
++                if (interfaceJson["import"] is JArray imports)
++                {
++                    foreach (var item in imports.OfType<JValue>())
++                    {
++                        if (item.Value is string importPath
++                            && TryNormalizeAndroidTaskPath(importPath, out var normalizedImport))
++                        {
++                            item.Value = normalizedImport;
++                            importRewritten = true;
++                        }
++                    }
++                }
++
++                if (importRewritten)
++                    File.WriteAllText(interfacePath, interfaceJson.ToString(Formatting.Indented));
++            }
++            catch (Exception ex)
++            {
++                LoggerHelper.Warning($"[Android] 重写 interface.json import 路径失败：原因={ex.Message}");
++            }
++        }
++
++        var changesRewritten = false;
++        if (File.Exists(changesPath))
++        {
++            try
++            {
++                var changesJson = JObject.Parse(File.ReadAllText(changesPath));
++                foreach (var key in new[] { "added", "modified", "deleted", "added_dir", "deleted_dir" })
++                {
++                    if (changesJson[key] is not JArray entries)
++                        continue;
++
++                    foreach (var item in entries.OfType<JValue>())
++                    {
++                        if (item.Value is string entryPath
++                            && TryNormalizeAndroidTaskPath(entryPath, out var normalizedEntry))
++                        {
++                            item.Value = normalizedEntry;
++                            changesRewritten = true;
++                        }
++                    }
++                }
++
++                if (changesRewritten)
++                    File.WriteAllText(changesPath, changesJson.ToString(Formatting.Indented));
++            }
++            catch (Exception ex)
++            {
++                LoggerHelper.Warning($"[Android] 重写 changes.json 路径失败：原因={ex.Message}");
++            }
++        }
++
++        if (movedFiles > 0 || importRewritten || changesRewritten)
++        {
++            LoggerHelper.Info(
++                $"[Android] 资源包布局已适配 tasks/：移动文件={movedFiles}，改写 import={importRewritten}，改写 changes.json={changesRewritten}");
++        }
++    }
++
++    private static bool TryNormalizeAndroidTaskPath(string path, out string normalizedPath)
++    {
++        normalizedPath = path;
++        if (string.IsNullOrWhiteSpace(path))
++            return false;
++
++        const string prefix = "interface/tasks/";
++        var candidate = path.Replace('\\', '/');
++        if (candidate.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
++        {
++            normalizedPath = "tasks/" + candidate[prefix.Length..];
++            return true;
++        }
++
++        if (candidate.Equals("interface/tasks", StringComparison.OrdinalIgnoreCase))
++        {
++            normalizedPath = "tasks";
++            return true;
++        }
++
++        return false;
++    }
+ }
