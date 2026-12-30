@@ -110,7 +110,7 @@ def main():
     iface.update({
         "name": "MAATree",
         "custom_title": f"树批小助手{args.tag}",
-        "url": "https://github.com/caicai00001/MAATree",
+        "url": "https://github.com/MAATree/MAATree",
         "version": args.tag,
     })
     iface_path.write_text(json.dumps(iface, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")

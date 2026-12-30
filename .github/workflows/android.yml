@@ -130,7 +130,7 @@ jobs:
 
           jq --arg version "$DISPLAY_VERSION" \
              --arg custom_title "${LAUNCHER_LABEL} ${DISPLAY_VERSION}" \
-             --arg url "https://github.com/caicai00001/MAATree" \
+             --arg url "https://github.com/MAATree/MAATree" \
              '. + {"version": $version, "custom_title": $custom_title, "url": $url, "import": ((.import // []) | map(sub("^interface/tasks/"; "tasks/")))}' \
              "$resource_root/interface.json" > "$payload_root/interface.json"
 

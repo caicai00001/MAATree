@@ -7,7 +7,7 @@
 
 基于全新架构的 悠久之树小助手。图像技术 + 模拟控制，解放双手！  
 由 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 强力驱动！  
-<a href="https://github.com/caicai00001/MAATree" target="_blank" style="font-weight: bold;">🔗 本项目 GitHub 仓库</a>
+<a href="https://github.com/MAATree/MAATree" target="_blank" style="font-weight: bold;">🔗 本项目 GitHub 仓库</a>
 
 </div>
 
@@ -15,10 +15,10 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blueviolet">
   <br>
-  <img alt="license" src="https://img.shields.io/github/license/caicai00001/MAATree">
+  <img alt="license" src="https://img.shields.io/github/license/MAATree/MAATree">
   <img alt="Pipeline" src="https://img.shields.io/badge/Pipeline-%23454545?logo=paddypower&logoColor=%23FFFFFF">
-  <img alt="commit" src="https://img.shields.io/github/commit-activity/m/caicai00001/MAATree">
-  <img alt="stars" src="https://img.shields.io/github/stars/caicai00001/MAATree?style=social">
+  <img alt="commit" src="https://img.shields.io/github/commit-activity/m/MAATree/MAATree">
+  <img alt="stars" src="https://img.shields.io/github/stars/MAATree/MAATree?style=social">
 </p>
 
 <div align="center">
@@ -117,10 +117,10 @@ UI 由 [MFAAvalonia](https://github.com/SweetSmellFox/MFAAvalonia)大力支持�
 
 感谢以下开发者对本项目作出的贡献:
 
-[![Contributors](https://contrib.rocks/image?repo=caicai00001/MAATree&max=1000)](https://github.com/caicai00001/MAATree/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=MAATree/MAATree&max=1000)](https://github.com/MAATree/MAATree/graphs/contributors)
 
 ---
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=caicai00001/MAATree&type=Date)](https://www.star-history.com/#caicai00001/MAATree&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=MAATree/MAATree&type=Date)](https://www.star-history.com/#MAATree/MAATree&Date)

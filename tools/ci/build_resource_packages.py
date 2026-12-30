@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS_DIR = ROOT / "assets"
-DEFAULT_REPO_URL = "https://github.com/caicai00001/MAATree"
+DEFAULT_REPO_URL = "https://github.com/MAATree/MAATree"
 
 
 def render_interface_json(tag: str, repo_url: str) -> bytes:
