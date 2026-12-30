@@ -12,7 +12,7 @@ on:
 jobs:
   mirrorchyan:
     runs-on: macos-latest
-    if: ${{ github.repository_owner == 'MAATree' }}
+    if: ${{ github.repository_owner == 'caicai00001' }}
 
     steps:
       - id: uploading
@@ -21,7 +21,7 @@ jobs:
           mirrorchyan_rid: MAATree
           version_name: ${{ inputs.tag }}
 
-          owner: MAATree
+          owner: caicai00001
           repo: MAATree
           github_token: ${{ secrets.GITHUB_TOKEN }}
           upload_token: ${{ secrets.MirrorChyanUploadToken }}

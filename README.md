@@ -1,4 +1,12 @@
 <!-- markdownlint-disable MD033 MD041 -->
+> [!IMPORTANT]
+> **仓库迁移通知**：由于原仓库账号原因，本项目已正式迁移至新组织仓库 **[MAATree/MAATree](https://github.com/MAATree/MAATree)**，本仓库（`caicai00001/MAATree`）将不再继续维护。
+> - 新仓库主页：https://github.com/MAATree/MAATree
+> - 最新版下载：https://github.com/MAATree/MAATree/releases
+> - 问题反馈（Issues）：https://github.com/MAATree/MAATree/issues
+>
+> 老用户在客户端内更新至本仓库最后一个过渡版本后，后续检查更新将自动切换至新仓库。
+
 <div align="center">
 
 <img alt="LOGO" src="img/图标.png" width="256" height="256" />
