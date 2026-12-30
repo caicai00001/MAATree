@@ -80,8 +80,8 @@
         ],
         "action": "Click",
         "target": [
-            1010,
-            184,
+            1195,
+            91,
             1,
             1
         ],
@@ -98,9 +98,9 @@
         "recognition": "OCR",
         "expected": "战斗结算",
         "roi": [
-            70,
             25,
-            300,
+            15,
+            320,
             60
         ],
         "action": "DoNothing",
@@ -117,9 +117,9 @@
         "recognition": "OCR",
         "expected": "返回",
         "roi": [
-            1050,
-            610,
-            230,
+            800,
+            605,
+            260,
             110
         ],
         "action": "Click",
@@ -356,15 +356,15 @@
         "recognition": "TemplateMatch",
         "template": "Common/连战次数界面.png",
         "roi": [
-            521,
-            109,
-            255,
-            94
+            240,
+            210,
+            240,
+            60
         ],
         "action": "Click",
         "target": [
-            640,
-            237,
+            773,
+            241,
             1,
             1
         ],
@@ -789,9 +789,9 @@
         "recognition": "OCR",
         "expected": "战斗结算",
         "roi": [
-            70,
             25,
-            300,
+            15,
+            320,
             60
         ],
         "inverse": true,
